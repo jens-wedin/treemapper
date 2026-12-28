@@ -73,9 +73,9 @@ recorded in the birth book), his father into I500105 and mother into I500106.
 slip for 84: the household book it points to (A I/15b `C0030520`, p. 398 = image
 65) has her born 1789 and died 30/8 73. She came back from Tuna in 1871.
 
-Still open: I500594 Helena, Salomon Jernkrok's second wife, has the death date
-12 Dec 1868, which is also the first wife's (I503508 Carin). The same page shows
-Helena married in 1870, so hers must be wrong.
+I500594 Helena, Salomon Jernkrok's second wife, had the first wife's death date
+(12 Dec 1868, I503508 Carin). Removed: the same page has Helena marrying in 1870.
+Her real death date is not known.
 
 Settled from the books (S500539-S500541; backup
 `backups/wedin.db.before-jernkrok-children`): I500106 Brita Olofsdotter born

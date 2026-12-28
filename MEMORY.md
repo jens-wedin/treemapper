@@ -67,15 +67,15 @@ Seven pages are saved as S500532-S500538. Merged with the owner's approval
 (backup `backups/wedin.db.before-jernkrok-merge`): Jonas into I500097,
 Margareta/Greta into I500190, Anders into I500101 (born 11 Nov 1784, no father
 recorded in the birth book), his father into I500105 and mother into I500106.
-I500102 Katarina's death is now "AFT 1864"; "ABT 1900" was her daughter's.
 
-Still open:
+**Katarina (I500102) died 30 Aug 1873** in Strömbacka (S500542-S500544; backup
+`backups/wedin.db.before-katarina-1873`). The death book gives her age as 74, a
+slip for 84: the household book it points to (A I/15b `C0030520`, p. 398 = image
+65) has her born 1789 and died 30/8 73. She came back from Tuna in 1871.
 
-- **Katarina's real death date.** Last seen leaving Bjuråker for Tuna in 1864,
-  aged about 75. Not found in Tuna (deaths Sept 1862-1876, arrivals to Nov 1866)
-  or Galtström (deaths 1862-1885, arrivals 1862-1868). Unread: Tuna deaths from
-  1877 (F/1, `A0014232`) and Bjuråker deaths from 1864 (`C0030536` from image
-  230, `A0014562`).
+Still open: I500594 Helena, Salomon Jernkrok's second wife, has the death date
+12 Dec 1868, which is also the first wife's (I503508 Carin). The same page shows
+Helena married in 1870, so hers must be wrong.
 
 Settled from the books (S500539-S500541; backup
 `backups/wedin.db.before-jernkrok-children`): I500106 Brita Olofsdotter born

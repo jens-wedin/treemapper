@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { PersonListItem } from '../../lib/queries';
-import { t, displayName, plural } from '../lib/i18n';
+import { t, displayName, plural, limitedYear, yearLimit } from '../lib/i18n';
 import { fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import NewPersonDialog from '../components/edit/NewPersonDialog';
@@ -99,7 +99,7 @@ export default function PersonList() {
                   </Link>
                 </td>
                 <td className="py-2 pr-4">{p.birthYear ?? '–'}</td>
-                <td className="py-2 pr-4">{p.deathYear ?? '–'}</td>
+                <td className="py-2 pr-4">{p.deathYear == null ? '–' : limitedYear(p.deathYear, yearLimit(p.deathYearDate))}</td>
                 <td className="py-2 pr-4">{p.birthPlace ?? '–'}</td>
                 {/* two people can share a name and dates — the tree is often
                     the quickest way to tell which one you are looking at */}

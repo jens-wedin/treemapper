@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import type { AncestorNode, DescendantNode, TreePerson } from '../../lib/tree';
-import { t, displayName, lifespan } from '../lib/i18n';
+import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { useTreeUrl } from '../lib/treeUrl';
 
 function PersonLine({ person, depthQuery }: { person: TreePerson; depthQuery: string }) {
@@ -10,7 +10,7 @@ function PersonLine({ person, depthQuery }: { person: TreePerson; depthQuery: st
       <Link to={link(`/tree/${person.id}${depthQuery}`)} className="text-primary underline-offset-2 hover:underline">
         {displayName(person)}
       </Link>{' '}
-      <span className="text-sm text-muted-foreground">{lifespan(person.birthYear, person.deathYear)}</span>{' '}
+      <span className="text-sm text-muted-foreground">{lifespan(person.birthYear, person.deathYear, yearLimit(person.deathYearDate))}</span>{' '}
       <Link to={link(`/person/${person.id}`)} className="text-sm text-muted-foreground underline-offset-2 hover:underline">
         ({t('tree.goToPerson')})
       </Link>

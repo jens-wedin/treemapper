@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { PersonFull, FamilyMember } from '../../lib/queries';
 import type { PersonIssueMark } from '../../lib/issues';
-import { t, eventLabel, eventDescription, formatGedcomDate, lifespan, displayName } from '../lib/i18n';
+import { t, eventLabel, eventDescription, formatGedcomDate, lifespan, yearLimit, displayName } from '../lib/i18n';
 import { apiUrl, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import RichText from './RichText';
@@ -23,7 +23,7 @@ function MemberLinks({ people, onSelect }: { people: FamilyMember[]; onSelect: (
           >
             {displayName(p)}
           </button>{' '}
-          <span className="text-sm text-muted-foreground">{lifespan(p.birthYear, p.deathYear)}</span>
+          <span className="text-sm text-muted-foreground">{lifespan(p.birthYear, p.deathYear, yearLimit(p.deathYearDate))}</span>
         </li>
       ))}
     </ul>
@@ -108,7 +108,7 @@ export default function TreePersonPanel({ personId, issue, onClose, onFocusTree,
               />
             )}
             <div>
-              <p className="text-foreground">{lifespan(birth?.dateYear ?? null, death?.dateYear ?? null)}</p>
+              <p className="text-foreground">{lifespan(birth?.dateYear ?? null, death?.dateYear ?? null, yearLimit(death?.dateRaw))}</p>
               {person.marriedName && (
                 <p className="text-sm text-muted-foreground">{t('person.marriedName')} {person.marriedName}</p>
               )}

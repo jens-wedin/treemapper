@@ -6,8 +6,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runImport } from '../scripts/import';
 import { createDb, type Db } from '../db/client';
-import { persons, families, familyChildren } from '../db/schema';
+import { persons, families, familyChildren, events } from '../db/schema';
 import { searchPersons, getPersonFull } from './queries';
+import { getTree } from './tree';
 
 const fixture = fileURLToPath(new URL('./gedcom/fixtures/mini.ged', import.meta.url));
 let dir: string;
@@ -139,5 +140,28 @@ describe('getPersonFull — dubbla familjer', () => {
     const ids = full.parents.map(p => p.id);
     expect(ids).toEqual([...new Set(ids)]);
     expect(ids.sort()).toEqual(['DF1', 'DF2', 'DM']);
+  });
+});
+
+describe('the date behind a death year', () => {
+  it('travels with the year, so "after 1864" is not read as a death in 1864', () => {
+    const mem = createDb(':memory:');
+    mem.insert(persons).values([
+      { id: 'P1', givenName: 'Mor', surname: 'Limit', sex: 'F' },
+      { id: 'P2', givenName: 'Barn', surname: 'Limit', sex: 'M' },
+    ]).run();
+    mem.insert(families).values({ id: 'F1', wifeId: 'P1' }).run();
+    mem.insert(familyChildren).values({ familyId: 'F1', childId: 'P2', seq: 0 }).run();
+    // the later, exact row must not lend its date to the earlier year
+    mem.insert(events).values([
+      { ownerType: 'person', ownerId: 'P1', type: 'DEAT', dateRaw: '1900', dateYear: 1900 },
+      { ownerType: 'person', ownerId: 'P1', type: 'DEAT', dateRaw: 'AFT 1864', dateYear: 1864 },
+    ]).run();
+
+    const hit = searchPersons(mem, { q: 'Mor Limit' }).items[0]!;
+    expect(hit).toMatchObject({ deathYear: 1864, deathYearDate: 'AFT 1864' });
+    const mother = getPersonFull(mem, 'P2')!.parents[0]!;
+    expect(mother).toMatchObject({ deathYear: 1864, deathYearDate: 'AFT 1864' });
+    expect(getTree(mem, 'P1')!.focus).toMatchObject({ deathYear: 1864, deathYearDate: 'AFT 1864' });
   });
 });

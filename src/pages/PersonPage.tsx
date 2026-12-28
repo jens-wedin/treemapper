@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { PersonFull, CitationView, FamilyMember } from '../../lib/queries';
-import { t, lifespan, displayName } from '../lib/i18n';
+import { t, lifespan, yearLimit, displayName } from '../lib/i18n';
 import { ApiError, apiUrl, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import AddCitationToPerson from '../components/edit/AddCitationToPerson';
@@ -31,7 +31,7 @@ function MemberLinks({ people }: { people: FamilyMember[] }) {
           <Link to={link(`/person/${p.id}`)} className="text-primary underline-offset-2 hover:underline">
             {displayName(p)}
           </Link>{' '}
-          <span className="text-sm text-muted-foreground">{lifespan(p.birthYear, p.deathYear)}</span>
+          <span className="text-sm text-muted-foreground">{lifespan(p.birthYear, p.deathYear, yearLimit(p.deathYearDate))}</span>
         </li>
       ))}
     </ul>
@@ -124,7 +124,7 @@ export default function PersonPage() {
           )}
         </h1>
         <p className="mt-1 text-muted-foreground">
-          {lifespan(birth?.dateYear ?? null, death?.dateYear ?? null)}
+          {lifespan(birth?.dateYear ?? null, death?.dateYear ?? null, yearLimit(death?.dateRaw))}
           {birth?.place && <> · {birth.place}</>}
           {person.sex !== 'U' && (
             <Badge variant="outline" className="ml-2">

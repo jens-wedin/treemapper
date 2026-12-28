@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { TreeData } from '../../lib/tree';
-import { t, displayName, lifespan } from '../lib/i18n';
+import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { ApiError, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import { useIssueMarkPreference } from '../lib/chartPreferences';
@@ -181,7 +181,7 @@ export default function TreePage() {
             {displayName(data.focus)}
           </Link>
           {' '}
-          {lifespan(data.focus.birthYear, data.focus.deathYear)}
+          {lifespan(data.focus.birthYear, data.focus.deathYear, yearLimit(data.focus.deathYearDate))}
         </p>
       )}
 

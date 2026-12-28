@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { TreeData } from '../../lib/tree';
-import { t, displayName, lifespan } from '../lib/i18n';
+import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { flattenAncestors, BRANCH_COLORS } from '../lib/ahnentafel';
 import { layoutFan } from '../lib/fanLayout';
 import { useChartViewport } from '../lib/useChartViewport';
@@ -57,7 +57,7 @@ export default function FanChart({ data, generations, onSelect, selectedId }: {
 
   const centre = layout.centre;
   const centreMark = issueMarks[centre.person.id];
-  const centreWho = `${displayName(centre.person)}, ${lifespan(centre.person.birthYear, centre.person.deathYear) || '?'}`;
+  const centreWho = `${displayName(centre.person)}, ${lifespan(centre.person.birthYear, centre.person.deathYear, yearLimit(centre.person.deathYearDate)) || '?'}`;
   const centreLabel = centreMark ? `${centreWho}. ${issueLabel(centreMark)}` : centreWho;
 
   return (
@@ -78,7 +78,7 @@ export default function FanChart({ data, generations, onSelect, selectedId }: {
               const isSelected = s.person.id === selectedId;
               const isActive = s.key === activeKey;
               const mark = issueMarks[s.person.id];
-              const who = `${displayName(s.person)}, ${lifespan(s.person.birthYear, s.person.deathYear) || '?'}`;
+              const who = `${displayName(s.person)}, ${lifespan(s.person.birthYear, s.person.deathYear, yearLimit(s.person.deathYearDate)) || '?'}`;
               return (
                 <g
                   key={s.key}
@@ -133,7 +133,7 @@ export default function FanChart({ data, generations, onSelect, selectedId }: {
                       {s.showYears && (
                         <text className="fill-muted-foreground" fontSize={s.fontSize - 2} dy={13}>
                           <textPath href={`#lbl-${s.key}`} startOffset="50%" textAnchor="middle">
-                            {lifespan(s.person.birthYear, s.person.deathYear)}
+                            {lifespan(s.person.birthYear, s.person.deathYear, yearLimit(s.person.deathYearDate))}
                           </textPath>
                         </text>
                       )}
@@ -151,7 +151,7 @@ export default function FanChart({ data, generations, onSelect, selectedId }: {
                       {shorten(displayName(s.person), s.labelMaxChars)}
                       {s.showYears && (
                         <tspan className="fill-muted-foreground" fontSize={s.fontSize - 2}>
-                          {'  '}{lifespan(s.person.birthYear, s.person.deathYear)}
+                          {'  '}{lifespan(s.person.birthYear, s.person.deathYear, yearLimit(s.person.deathYearDate))}
                         </tspan>
                       )}
                     </text>
@@ -197,7 +197,7 @@ export default function FanChart({ data, generations, onSelect, selectedId }: {
                 {shorten(displayName(centre.person))}
               </text>
               <text y={centre.r * 0.55 + 15} textAnchor="middle" className="fill-muted-foreground text-[11px]">
-                {lifespan(centre.person.birthYear, centre.person.deathYear)}
+                {lifespan(centre.person.birthYear, centre.person.deathYear, yearLimit(centre.person.deathYearDate))}
               </text>
               {/* the middle is roomy enough for the badge the wedges cannot take */}
               {centreMark && <IssueBadge mark={centreMark} cx={centre.r * 0.6} cy={-centre.r * 0.6} r={11} />}

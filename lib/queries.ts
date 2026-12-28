@@ -11,11 +11,13 @@ export interface PersonListItem {
   marriedName: string | null;
   birthYear: number | null;
   deathYear: number | null;
+  /** The raw date behind `deathYear`; "AFT 1864" is a limit, not a year. */
+  deathYearDate: string | null;
   birthPlace: string | null;
 }
 export interface SearchParams { q?: string; birthYear?: number; place?: string; limit?: number; offset?: number }
 
-export interface FamilyMember { id: string; givenName: string; surname: string; birthYear: number | null; deathYear: number | null }
+export interface FamilyMember { id: string; givenName: string; surname: string; birthYear: number | null; deathYear: number | null; deathYearDate: string | null }
 export interface CitationView { id: number; sourceId: string; sourceTitle: string | null; page: string | null; quality: number | null; text: string | null }
 export interface EventView { id: number; type: string; dateRaw: string | null; dateYear: number | null; place: string | null; description: string | null; age: string | null; citations: CitationView[] }
 export interface MediaView { id: number; title: string | null; available: boolean }
@@ -41,6 +43,12 @@ export interface PersonFull {
 // events (e.owner_id = e.id) instead of the outer persons row.
 const birthYearSql = sql<number | null>`(select min(e.date_year) from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'BIRT')`;
 const deathYearSql = sql<number | null>`(select min(e.date_year) from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'DEAT')`;
+/**
+ * The raw date the death *year* was read from — the same row, so a second DEAT
+ * cannot lend its date to this one. "AFT 1864" is a limit, not a year of death,
+ * and only the raw date says so. On a tie the exact date wins.
+ */
+export const deathYearDateSql = sql<string | null>`(select e.date_raw from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'DEAT' and e.date_year is not null order by e.date_year, e.date_raw like 'AFT %' or e.date_raw like 'BEF %', e.id limit 1)`;
 const birthPlaceSql = sql<string | null>`(select e.place from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'BIRT' and e.place is not null limit 1)`;
 
 export function searchPersons(db: Db, p: SearchParams): { items: PersonListItem[]; total: number } {
@@ -73,7 +81,7 @@ export function searchPersons(db: Db, p: SearchParams): { items: PersonListItem[
   const items = db.select({
     id: persons.id, givenName: persons.givenName, surname: persons.surname,
     marriedName: persons.marriedName,
-    birthYear: birthYearSql, deathYear: deathYearSql, birthPlace: birthPlaceSql,
+    birthYear: birthYearSql, deathYear: deathYearSql, deathYearDate: deathYearDateSql, birthPlace: birthPlaceSql,
   }).from(persons).where(where)
     .orderBy(persons.surname, persons.givenName)
     .limit(limit).offset(offset).all();
@@ -121,7 +129,7 @@ export function getPersonFull(db: Db, id: string): PersonFull | null {
     if (!ids.length) return [];
     const rows = db.select({
       id: persons.id, givenName: persons.givenName, surname: persons.surname,
-      birthYear: birthYearSql, deathYear: deathYearSql,
+      birthYear: birthYearSql, deathYear: deathYearSql, deathYearDate: deathYearDateSql,
     }).from(persons).where(inArray(persons.id, ids)).all();
     const byId = new Map(rows.map(r => [r.id, r]));
     return ids.map(i => byId.get(i)).filter((x): x is FamilyMember => !!x);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import type { PersonListItem } from '../../lib/queries';
-import { t, displayName, lifespan } from '../lib/i18n';
+import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { fetchJson } from '../lib/api';
 
 /**
@@ -53,7 +53,7 @@ export default function PersonSearch({ id, label, picked, onPick }: {
                 onClick={() => onPick(h)}
               >
                 {displayName(h)}{' '}
-                <span className="text-sm text-muted-foreground">{lifespan(h.birthYear, h.deathYear)}</span>
+                <span className="text-sm text-muted-foreground">{lifespan(h.birthYear, h.deathYear, yearLimit(h.deathYearDate))}</span>
               </button>
             </li>
           ))}

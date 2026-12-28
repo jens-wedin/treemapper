@@ -2,6 +2,7 @@ import { and, asc, eq, inArray, or, sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { persons, families, familyChildren, media, events } from '../db/schema';
 import { countryFromPlace } from './places';
+import { deathYearDateSql } from './queries';
 
 export interface TreePerson {
   id: string;
@@ -9,6 +10,8 @@ export interface TreePerson {
   surname: string;
   birthYear: number | null;
   deathYear: number | null;
+  /** The raw date behind `deathYear`; "AFT 1864" is a limit, not a year. */
+  deathYearDate?: string | null;
   /** Raw GEDCOM dates, for views that show more than the year. */
   birthDate: string | null;
   deathDate: string | null;
@@ -111,7 +114,7 @@ function fetchPersons(db: Db, ids: string[]): Map<string, TreePerson> {
   if (!ids.length) return new Map();
   const rows = db.select({
     id: persons.id, givenName: persons.givenName, surname: persons.surname,
-    birthYear: birthYearSql, deathYear: deathYearSql,
+    birthYear: birthYearSql, deathYear: deathYearSql, deathYearDate: deathYearDateSql,
     birthDate: birthDateSql, deathDate: deathDateSql,
     sex: persons.sex,
   }).from(persons).where(inArray(persons.id, ids)).all();

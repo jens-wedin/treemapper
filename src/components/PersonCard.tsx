@@ -1,6 +1,6 @@
 import type { TreePerson } from '../../lib/tree';
 import type { PersonIssueMark } from '../../lib/issues';
-import { displayName, lifespan, formatGedcomDate, t } from '../lib/i18n';
+import { displayName, lifespan, yearLimit, formatGedcomDate, t } from '../lib/i18n';
 import { BRANCH_COLORS, type Branch } from '../lib/ahnentafel';
 import { apiUrl } from '../lib/api';
 import CountryFlag from './CountryFlag';
@@ -144,7 +144,7 @@ export default function PersonCard({
             {truncate(person.surname.trim(), COMPACT.maxName)}
           </text>
           <text x={COMPACT.w / 2} y={101} textAnchor="middle" className="fill-muted-foreground text-[12px]">
-            {lifespan(person.birthYear, person.deathYear)}
+            {lifespan(person.birthYear, person.deathYear, yearLimit(person.deathYearDate))}
           </text>
         </>
       )}
@@ -189,7 +189,7 @@ export default function PersonCard({
 }
 
 export const cardLabel = (person: TreePerson, issue?: PersonIssueMark): string => {
-  const who = `${displayName(person)}, ${lifespan(person.birthYear, person.deathYear) || '?'}`;
+  const who = `${displayName(person)}, ${lifespan(person.birthYear, person.deathYear, yearLimit(person.deathYearDate)) || '?'}`;
   return issue ? `${who}. ${issueLabel(issue)}` : who;
 };
 

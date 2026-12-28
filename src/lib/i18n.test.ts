@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import {
-  t, tf, format, formatNumber, eventLabel, eventDescription, lifespan, displayName,
+  t, tf, format, formatNumber, eventLabel, eventDescription, lifespan, yearLimit, displayName,
   formatGedcomDate, countryLabel, setLanguage, getLanguage, LANGUAGES,
 } from './i18n';
 import { DICTIONARIES } from './i18n/dictionaries';
@@ -154,6 +154,23 @@ describe('changing language', () => {
     expect(eventLabel('DEAT')).toBe('Defunción');
     expect(formatGedcomDate('BEF 1719')).toBe('antes de 1719');
     expect(lifespan(1942, 2014)).toBe('1942–2014');
+  });
+
+  it('says so when a death year is only a limit, not the year of death', () => {
+    expect(lifespan(1789, 1864, 'after')).toBe('1789 – after 1864');
+    expect(lifespan(1789, 1864, 'before')).toBe('1789 – before 1864');
+    expect(lifespan(null, 1864, 'after')).toBe('d. after 1864');
+    expect(lifespan(1789, 1864, null)).toBe('1789–1864');
+    setLanguage('sv');
+    expect(lifespan(1789, 1864, 'after')).toBe('1789 – efter 1864');
+  });
+
+  it('reads the limit from a raw GEDCOM date', () => {
+    expect(yearLimit('AFT 1864')).toBe('after');
+    expect(yearLimit('BEF 3 MAR 1719')).toBe('before');
+    expect(yearLimit('ABT 1864')).toBeNull();
+    expect(yearLimit('1864')).toBeNull();
+    expect(yearLimit(null)).toBeNull();
   });
 
   it('falls back to English for a key missing from a language', () => {

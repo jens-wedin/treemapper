@@ -143,10 +143,28 @@ export const plural = (n: number, oneKey: string, manyKey: string): string =>
 export const eventLabel = (type: string): string =>
   EVENT_LABELS[current][type] ?? EVENT_LABELS.en[type] ?? type;
 
-export function lifespan(birthYear: number | null, deathYear: number | null): string {
-  if (birthYear != null && deathYear != null) return `${birthYear}–${deathYear}`;
+/**
+ * Whether a date only sets a limit: "AFT 1864" says she was alive in 1864, not
+ * that she died that year.
+ */
+export function yearLimit(raw: string | null | undefined): 'after' | 'before' | null {
+  const qualifier = raw ? parseGedcomDate(raw)?.qualifier : null;
+  return qualifier === 'after' || qualifier === 'before' ? qualifier : null;
+}
+
+/** "1864" · "after 1864" */
+export const limitedYear = (year: number, limit: 'after' | 'before' | null): string =>
+  limit ? `${QUALIFIERS[current][limit]} ${year}` : String(year);
+
+/** "1789–1861" · "1789 – after 1864" · "b. 1789" · "d. after 1864" · "" */
+export function lifespan(
+  birthYear: number | null, deathYear: number | null, deathLimit: 'after' | 'before' | null = null,
+): string {
+  const death = deathYear != null ? limitedYear(deathYear, deathLimit) : null;
+  // a dash joins two numbers tightly, but needs air once one side is words
+  if (birthYear != null && death != null) return `${birthYear}${deathLimit ? ' – ' : '–'}${death}`;
   if (birthYear != null) return `${t('common.bornAbbr')} ${birthYear}`;
-  if (deathYear != null) return `${t('common.diedAbbr')} ${deathYear}`;
+  if (death != null) return `${t('common.diedAbbr')} ${death}`;
   return '';
 }
 

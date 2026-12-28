@@ -206,6 +206,11 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
   const allOf = (id: string, type: string) => personEvents.get(id)?.filter(e => e.type === type) ?? [];
   const birthYear = (id: string) => firstOf(id, 'BIRT')?.dateYear ?? null;
   const deathYear = (id: string) => firstOf(id, 'DEAT')?.dateYear ?? null;
+  // "BET 1700 AND 1799" and "AFT 1864" are limits, not years. A contradiction is
+  // only certain when it holds for every year the date could mean, so the checks
+  // compare the nearest ends of the two spans. A plain date is its own span.
+  const birthSpan = (id: string) => yearRange(firstOf(id, 'BIRT')?.dateRaw);
+  const deathSpan = (id: string) => yearRange(firstOf(id, 'DEAT')?.dateRaw);
   const birthDate = (id: string): FullDate | null => parseFullDate(firstOf(id, 'BIRT')?.dateRaw ?? null);
   const name = (id: string) => { const p = byId.get(id); return p ? fullName(p) || id : id; };
 
@@ -220,11 +225,13 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
     const by = birthYear(p.id);
     const dy = deathYear(p.id);
     const evts = personEvents.get(p.id) ?? [];
+    const earliestBirth = birthSpan(p.id).start;
+    const latestDeath = deathSpan(p.id).end;
 
     // 1. Death before birth
-    if (by != null && dy != null && dy < by) {
+    if (earliestBirth != null && latestDeath != null && latestDeath < earliestBirth) {
       add('death-before-birth', 'error',
-        { name: name(p.id), death: dy, birth: by }, [p.id], [by, dy]);
+        { name: name(p.id), death: latestDeath, birth: earliestBirth }, [p.id], [earliestBirth, latestDeath]);
     }
 
     // 4/5. A fact after death / before birth.
@@ -232,15 +239,15 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
     // the wrong side — otherwise the period encloses the birth or the death.
     for (const e of evts) {
       const span = yearRange(e.dateRaw);
-      if (dy != null && span.start != null && span.start > dy && !POST_MORTEM_OK.has(e.type)) {
+      if (latestDeath != null && span.start != null && span.start > latestDeath && !POST_MORTEM_OK.has(e.type)) {
         add('fact-after-death', 'error',
-          { event: e.type, name: name(p.id), date: e.dateRaw ?? '', year: dy },
-          [p.id], [e.type, span.start, dy]);
+          { event: e.type, name: name(p.id), date: e.dateRaw ?? '', year: latestDeath },
+          [p.id], [e.type, span.start, latestDeath]);
       }
-      if (by != null && span.end != null && span.end < by && e.type !== 'BIRT') {
+      if (earliestBirth != null && span.end != null && span.end < earliestBirth && e.type !== 'BIRT') {
         add('fact-before-birth', 'error',
-          { event: e.type, name: name(p.id), date: e.dateRaw ?? '', year: by },
-          [p.id], [e.type, span.end, by]);
+          { event: e.type, name: name(p.id), date: e.dateRaw ?? '', year: earliestBirth },
+          [p.id], [e.type, span.end, earliestBirth]);
       }
     }
 
@@ -307,7 +314,7 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
 
     for (const parentId of parents) {
       const pby = birthYear(parentId);
-      const pdy = deathYear(parentId);
+      const latestParentDeath = deathSpan(parentId).end;
       const isFather = f.husbandId === parentId;
       for (const childId of kids) {
         const cby = birthYear(childId);
@@ -323,13 +330,15 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
             [childId, parentId], [cby, pby]);
         }
         // 3. Child born after a parent died (the father gets a year's grace)
-        if (pdy != null && cby > pdy + (isFather ? 1 : 0)) {
+        const earliestChildBirth = birthSpan(childId).start;
+        if (latestParentDeath != null && earliestChildBirth != null
+          && earliestChildBirth > latestParentDeath + (isFather ? 1 : 0)) {
           add('child-born-after-parent-died', 'error',
             {
-              child: name(childId), childBirth: cby, role: isFather ? 'father' : 'mother',
-              parent: name(parentId), parentDeath: pdy,
+              child: name(childId), childBirth: earliestChildBirth, role: isFather ? 'father' : 'mother',
+              parent: name(parentId), parentDeath: latestParentDeath,
             },
-            [childId, parentId], [cby, pdy]);
+            [childId, parentId], [earliestChildBirth, latestParentDeath]);
         }
         // 9/10. Parent age
         if (pby != null) {

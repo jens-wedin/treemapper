@@ -61,6 +61,27 @@ builder function + one row in `researchLinks()`.
 - When a page is used, transcribe it into the source's `transcription` field
   (`[?]` marks a doubtful reading) and attach the screenshot to the person.
 
+## Consistency errors (2026-12-29)
+
+Started at 167 errors, now 135. 30 were false: the detector read `BET 1700 AND
+1799` as 1700. It now compares the nearest ends of the spans (`birthSpan` /
+`deathSpan` in `lib/issues.ts`); plain dates keep their old fingerprints. Two
+century slips corrected: Kerstin Jönsdotter I500763 (christened 1695) and
+Catharina Abrahamsdotter I502650 (baptised 1770).
+
+Rehearsed on a copy, **waiting for Jens** (clears 20 more errors): remove the
+death 13 OCT 1894 from I500712 and I500979 (it is their wedding day), 1 MAY 1813
+from I501873 (his son's birthday), 1706 from I500777 (her wedding year), 28 DEC
+1751 from I500365; the birth 7 AUG 1725 from I502376 (her younger namesake's);
+the christening 1 JUN 1735 from I502680.
+
+Merge candidates, also waiting: I500951 = I504669 Salomon Melin (a lodger, so
+unlink him from F500246); I501054 + I501056 = I503258 Brita Lisa Werme (drop the
+birth year 1839); I501376 = I504002 Ulrika Sophia Hedblom.
+
+Residences just outside a life are often the household book's period, not an
+error; those are dismissed with a note, not deleted.
+
 ## The Jernkrok/Fernlund family (2026-12-28)
 
 Seven pages are saved as S500532-S500538. Merged with the owner's approval

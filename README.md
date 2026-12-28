@@ -81,7 +81,9 @@ reserved.
 - **The consistency bench** — 28 deterministic detectors plus completeness
   checks flag problems (born before a parent, duplicates, missing dates …),
   grouped by severity with Fix / Dismiss. Issues are computed, never stored, so
-  fixing the data clears them. A side-by-side **duplicate merge** moves every
+  fixing the data clears them. A birth or death given as a span (`BET 1700 AND
+  1799`, `AFT 1864`) only counts as a contradiction when every year it could
+  mean is impossible. A side-by-side **duplicate merge** moves every
   event, citation and photo to the survivor in one transaction, and `npm run
   merge-duplicates` folds up a branch that was imported several times over.
 - **Sources** — a source list with citation counts; sources you can create,

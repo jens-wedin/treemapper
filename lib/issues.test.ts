@@ -82,6 +82,37 @@ describe('detectIssues — logical errors', () => {
     expect(hits.filter(h => h.personIds[0] === 'STRAX')[0].personIds[1]).toBe('MOR');
   });
 
+  it('reads a death given as a span by its last possible year', () => {
+    person('MUM', { sex: 'F' });
+    event('MUM', 'BIRT', '1707');
+    event('MUM', 'DEAT', 'BET 1700 AND 1799');
+    event('MUM', 'RESI', '1750');
+    human('KID', 1732, null);
+    family('F1', null, 'MUM', ['KID']);
+    expect(run().filter(i => i.severity === 'error')).toEqual([]);
+  });
+
+  it('does not hold an open-ended death or birth date against later or earlier facts', () => {
+    person('AFTER');
+    event('AFTER', 'DEAT', 'AFT 1864');
+    event('AFTER', 'RESI', '1870');
+    person('BEFORE');
+    event('BEFORE', 'BIRT', 'BEF 1690');
+    event('BEFORE', 'RESI', '1685');
+    expect(run().filter(i => i.severity === 'error')).toEqual([]);
+  });
+
+  it('still reports a clash when the whole span is impossible', () => {
+    person('MUM', { sex: 'F' });
+    event('MUM', 'DEAT', 'BET 1700 AND 1720');
+    person('KID');
+    event('KID', 'BIRT', 'BET 1730 AND 1740');
+    family('F1', null, 'MUM', ['KID']);
+    const hits = of(run(), 'child-born-after-parent-died');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]!.params).toMatchObject({ childBirth: 1730, parentDeath: 1720 });
+  });
+
   it('names its people in personIds order, so the queue links each to the right page', () => {
     human('DAD', 1750, 1800, { given: 'Abraham', surname: 'Abrahamsson', sex: 'M' });
     person('KID', { given: 'Maria Kristina', surname: 'Abrahamsson' });

@@ -63,24 +63,32 @@ builder function + one row in `researchLinks()`.
 
 ## Consistency errors (2026-12-29)
 
-Started at 167 errors, now 135. 30 were false: the detector read `BET 1700 AND
-1799` as 1700. It now compares the nearest ends of the spans (`birthSpan` /
-`deathSpan` in `lib/issues.ts`); plain dates keep their old fingerprints. Two
-century slips corrected: Kerstin Jönsdotter I500763 (christened 1695) and
-Catharina Abrahamsdotter I502650 (baptised 1770).
+Down from 167 errors to 98 (99 counting one dismissed).
 
-Rehearsed on a copy, **waiting for Jens** (clears 20 more errors): remove the
-death 13 OCT 1894 from I500712 and I500979 (it is their wedding day), 1 MAY 1813
-from I501873 (his son's birthday), 1706 from I500777 (her wedding year), 28 DEC
-1751 from I500365; the birth 7 AUG 1725 from I502376 (her younger namesake's);
-the christening 1 JUN 1735 from I502680.
+- 30 were false: the detector read `BET 1700 AND 1799` as 1700. It now compares
+  the nearest ends of the spans (`birthSpan` / `deathSpan` in `lib/issues.ts`);
+  plain dates keep their old fingerprints.
+- Century slips corrected: I500763 (christened 1695), I502650 (baptised 1770),
+  I503592 Selma Berglund (born 1868, S500545) and I501279 Anna Lovisa Ullström
+  (died 1959, S500546).
+- Dates copied from another event or person removed from I500712, I500979,
+  I501873, I500777, I500365, I502376 and I502680.
+- Merged: I500951 into I504669 (Salomon Melin, unlinked from F500246); I501054
+  and I501056 into I503258 (Brita Lisa Werme); I501376 into I504002 (Ulrika
+  Hedblom, still with two birthplaces and residences after her death).
 
-Merge candidates, also waiting: I500951 = I504669 Salomon Melin (a lodger, so
-unlink him from F500246); I501054 + I501056 = I503258 Brita Lisa Werme (drop the
-birth year 1839); I501376 = I504002 Ulrika Sophia Hedblom.
+Open: Brita Lisa Werme I503258 is a child of both F500275 (father and Brita
+Fernlund) and F500760 (father only). One old record called her "oäkta", so the
+mother may be someone else; the Enånger birth book for 1816 would settle it. She
+is also christened six days before her birth date.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.
+
+Where to look: `sok.riksarkivet.se` search now has a captcha, but its image
+viewer opens without one and `scan.py`'s OAI catalogue (`oai-pmh.riksarkivet.se`)
+turns a reference code into a volume id. Volumes under 110 years old need a
+login. SvenskaGravar.se covers Säbrå and gives dates for later deaths.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

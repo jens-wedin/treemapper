@@ -58,6 +58,24 @@ builder function + one row in `researchLinks()`.
   before concluding that it is missing.
 - An age at death in years, months and days gives a birth date to test. It found
   a date with day and month swapped, which the birth book then confirmed.
+- When a page is used, transcribe it into the source's `transcription` field
+  (`[?]` marks a doubtful reading) and attach the screenshot to the person.
+
+## Open: the Jernkrok/Fernlund family (2026-12-28)
+
+Seven pages are saved as S500532-S500538. Nothing has been merged yet; each of
+these waits for the owner's answer.
+
+- **I500102 Katarina.** "ABT 1900" (event 1324) came from her daughter's record.
+  Last seen leaving Bjuråker for Tuna in 1864, aged about 75. Not found in Tuna
+  (deaths Sept 1862-1876, arrivals to Nov 1866) or Galtström (deaths 1862-1885,
+  arrivals 1862-1868). Unread: Tuna deaths from 1877 (F/1, `A0014232`) and
+  Bjuråker deaths from 1864 (`C0030536` from image 230, `A0014562`).
+- **Same person:** I500097 = I500799 (Jonas), I500190 = I500911 (Margareta/Greta),
+  I500101 = I500794 = I502300 (Anders; born 11 Nov 1784, no father recorded).
+  Merging the Anders records leaves three sets of the same parents to fold too.
+- **Probably wrong:** F500153 makes N Winlöf Katarina's partner; he was her
+  daughter Brita's husband. Brita herself is I500590 and I500798.
 
 ## GEDCOM 7.0 export + per-tree format (2026-08-13)
 

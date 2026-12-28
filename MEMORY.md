@@ -63,7 +63,7 @@ builder function + one row in `researchLinks()`.
 
 ## Consistency errors (2026-12-29)
 
-Down from 167 errors to 66 outstanding (five more are dismissed with a note).
+Down from 167 errors to 54 outstanding (five more are dismissed with a note).
 
 - 30 were false: the detector read `BET 1700 AND 1799` as 1700. It now compares
   the nearest ends of the spans (`birthSpan` / `deathSpan` in `lib/issues.ts`);
@@ -93,10 +93,20 @@ Värmland), I501950 (born Skåne), I504533, I503918-I503921 (Grundel), I500366 a
 I502755. Five Valkoinen children recorded under both Olof I500347 (F500090) and
 his parents (F500547) were merged and kept under F500090.
 
-Still needs research: Valkoinen (I500347 has the birth and death
-dates of his son I502190, and I502594 Anders, born 1771, is still under F500547), Hedblom (I502894 looks like Anders
+Lidman sisters settled from the books (S500551-S500555): I503941 is Carolina
+*Lovisa*, born 1841 (nothing known after her birth); I503947 Carolina Gustafva
+lived nine days in 1854; I503944 is *Christina* Gustafva, born 16 May 1855, and
+all the 1881-1911 homes are hers. She married Johan Olof Granstedt (born 15 Feb
+1856) on 23 Oct 1877; he and the children Axel Ruben (23 Dec 1899) and Matilda
+Karolina (14 Jun 1891) are not in the tree. Olof I500347 died 17 May 1806 aged
+77 (S500556), so born about 1729. Östmark C I/1 image 165 has a wedding on
+26 Sep 1779, Olof Olsson of N. Åskogsberget and Annica Hansdotter of Arnsjön,
+probably his son I502190; not added.
+
+Still needs research: I502594 Anders Valkoinen, born 1771, is still under
+F500547; Hedblom (I502894 looks like Anders
 Olof's mother entered as his wife), the first Mineur generations, I501130 (died an
-infant in 1717 but has children in the 1760s), the two Lidman sisters.
+infant in 1717 but has children in the 1760s).
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

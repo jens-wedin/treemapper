@@ -77,10 +77,14 @@ Down from 167 errors to 98 (99 counting one dismissed).
   and I501056 into I503258 (Brita Lisa Werme); I501376 into I504002 (Ulrika
   Hedblom, still with two birthplaces and residences after her death).
 
-Open: Brita Lisa Werme I503258 is a child of both F500275 (father and Brita
-Fernlund) and F500760 (father only). One old record called her "oäkta", so the
-mother may be someone else; the Enånger birth book for 1816 would settle it. She
-is also christened six days before her birth date.
+Settled: Brita Lisa Werme I503258 was born in wedlock on 20 Nov 1816 (S500549).
+The clerk wrote her mother as "Torngren", aged 32; the 1821 entry for Greta
+(S500550) has the same wife as Brita Fernlund, 37. The father-only family F500760
+is now empty and can stay. Kajsa Brita Persdotter I501289 (died 1941) and Ruben
+Ullström I501280 (died 1992) dated from the grave register (S500547, S500548).
+
+Merge candidate: I501055 Greta Verme = I502808 Margareta Werme, same birth, death
+and parents.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

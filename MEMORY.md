@@ -96,12 +96,11 @@ his parents (F500547) were merged and kept under F500090.
 Lidman sisters settled from the books (S500551-S500555): I503941 is Carolina
 *Lovisa*, born 1841 (nothing known after her birth); I503947 Carolina Gustafva
 lived nine days in 1854; I503944 is *Christina* Gustafva, born 16 May 1855, and
-all the 1881-1911 homes are hers. She married Johan Olof Granstedt (born 15 Feb
-1856) on 23 Oct 1877; he and the children Axel Ruben (23 Dec 1899) and Matilda
-Karolina (14 Jun 1891) are not in the tree. Olof I500347 died 17 May 1806 aged
-77 (S500556), so born about 1729. Östmark C I/1 image 165 has a wedding on
-26 Sep 1779, Olof Olsson of N. Åskogsberget and Annica Hansdotter of Arnsjön,
-probably his son I502190; not added.
+all the 1881-1911 homes are hers. She married Johan Olof Granstedt
+(I504890) on 23 Oct 1877; he and two children, I504891 and I504892, were added
+from the same page (F501164). Olof I500347 died 17 May 1806 aged 77 (S500556),
+so born about 1729. His son I502190 married Annica Hansdotter (I504893,
+F501165) on 26 Sep 1779 (S500557); the book does not name the groom's parents.
 
 Still needs research: I502594 Anders Valkoinen, born 1771, is still under
 F500547; Hedblom (I502894 looks like Anders

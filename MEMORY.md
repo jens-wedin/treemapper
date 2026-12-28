@@ -76,12 +76,19 @@ Still open:
   or Galtström (deaths 1862-1885, arrivals 1862-1868). Unread: Tuna deaths from
   1877 (F/1, `A0014232`) and Bjuråker deaths from 1864 (`C0030536` from image
   230, `A0014562`).
-- **I500106 Brita Olofsdotter** has two birth dates, 16 and 18 Nov 1759.
-- **Duplicates left alone:** Brita I500590/I500798; unnamed children I500505,
-  I500804, I501048, I502842 in F500034; I502717/I502740 and I502718/I502741
-  (F500653/F500659).
-- **Probably wrong:** F500153 makes N Winlöf Katarina's partner; he was her
-  daughter Brita's husband.
+- **Waiting for the owner's answer** (evidence in S500539-S500541):
+  I500106 Brita Olofsdotter was born 18 Nov 1759, so the 16 Nov row can go;
+  I500590 = I500798 (one Brita, born 31 Jan 1816); the unnamed I500505, I500804,
+  I501048 and I502842 have no basis. Catharina was born alone in 1828, and the
+  1861 death book counts nine children, all of them already named.
+- **I500592 "N Winlöf"** is now linked to nobody (F500153 removed). He looks like
+  Brita's husband Nils Jonsson Winlöf, I500950.
+
+Done the same day: half-sisters merged into I502717 and I502718, F500659 removed
+(backup `backups/wedin.db.before-half-sisters-winlof`).
+
+Norrbo (`SE/HLA/1010144`): C/3 `C0031847` holds births (1816 = image 96, 1828 =
+image 116) and deaths (1830 = image 215); household book A I/8 is `C0031840`.
 
 ## GEDCOM 7.0 export + per-tree format (2026-08-13)
 

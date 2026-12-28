@@ -47,6 +47,18 @@ translated — only the heading (`person.researchElsewhere`) and the sr-only
 until clicked (matters for the living people in the tree). To add a site: one
 builder function + one row in `researchLinks()`.
 
+## Reading Riksarkivet's scans (2026-12-28)
+
+- Birth books (C series) answer 403 to scripts but open in an ordinary Chrome
+  window at `https://sok.riksarkivet.se/bildvisning/<volume>_<5-digit image>`.
+  Do not script around the block.
+- The viewer zooms from the address: append `?z=1#?cv=<image-1>&xywh=x,y,w,h`.
+  Changing only the part after `#` does not reload, hence the dummy `?z=`.
+- Series codes differ by parish (`C/3` here, `C I/4` there). Look a volume up
+  before concluding that it is missing.
+- An age at death in years, months and days gives a birth date to test. It found
+  a date with day and month swapped, which the birth book then confirmed.
+
 ## GEDCOM 7.0 export + per-tree format (2026-08-13)
 
 A tree now exports as **GEDCOM 5.5.1 or 7.0**, chosen by a per-tree setting

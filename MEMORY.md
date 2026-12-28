@@ -61,21 +61,27 @@ builder function + one row in `researchLinks()`.
 - When a page is used, transcribe it into the source's `transcription` field
   (`[?]` marks a doubtful reading) and attach the screenshot to the person.
 
-## Open: the Jernkrok/Fernlund family (2026-12-28)
+## The Jernkrok/Fernlund family (2026-12-28)
 
-Seven pages are saved as S500532-S500538. Nothing has been merged yet; each of
-these waits for the owner's answer.
+Seven pages are saved as S500532-S500538. Merged with the owner's approval
+(backup `backups/wedin.db.before-jernkrok-merge`): Jonas into I500097,
+Margareta/Greta into I500190, Anders into I500101 (born 11 Nov 1784, no father
+recorded in the birth book), his father into I500105 and mother into I500106.
+I500102 Katarina's death is now "AFT 1864"; "ABT 1900" was her daughter's.
 
-- **I500102 Katarina.** "ABT 1900" (event 1324) came from her daughter's record.
-  Last seen leaving Bjuråker for Tuna in 1864, aged about 75. Not found in Tuna
-  (deaths Sept 1862-1876, arrivals to Nov 1866) or Galtström (deaths 1862-1885,
-  arrivals 1862-1868). Unread: Tuna deaths from 1877 (F/1, `A0014232`) and
-  Bjuråker deaths from 1864 (`C0030536` from image 230, `A0014562`).
-- **Same person:** I500097 = I500799 (Jonas), I500190 = I500911 (Margareta/Greta),
-  I500101 = I500794 = I502300 (Anders; born 11 Nov 1784, no father recorded).
-  Merging the Anders records leaves three sets of the same parents to fold too.
+Still open:
+
+- **Katarina's real death date.** Last seen leaving Bjuråker for Tuna in 1864,
+  aged about 75. Not found in Tuna (deaths Sept 1862-1876, arrivals to Nov 1866)
+  or Galtström (deaths 1862-1885, arrivals 1862-1868). Unread: Tuna deaths from
+  1877 (F/1, `A0014232`) and Bjuråker deaths from 1864 (`C0030536` from image
+  230, `A0014562`).
+- **I500106 Brita Olofsdotter** has two birth dates, 16 and 18 Nov 1759.
+- **Duplicates left alone:** Brita I500590/I500798; unnamed children I500505,
+  I500804, I501048, I502842 in F500034; I502717/I502740 and I502718/I502741
+  (F500653/F500659).
 - **Probably wrong:** F500153 makes N Winlöf Katarina's partner; he was her
-  daughter Brita's husband. Brita herself is I500590 and I500798.
+  daughter Brita's husband.
 
 ## GEDCOM 7.0 export + per-tree format (2026-08-13)
 

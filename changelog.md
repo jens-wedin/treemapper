@@ -8,6 +8,13 @@ Releases are automated from [Conventional Commits](https://www.conventionalcommi
 with [release-please](https://github.com/googleapis/release-please); see
 [`RELEASING.md`](RELEASING.md).
 
+## [1.4.1](https://github.com/jens-wedin/treemapper/compare/v1.4.0...v1.4.1) (2026-12-28)
+
+
+### Fixed
+
+* **person:** show added and removed citations in the change history ([7f74864](https://github.com/jens-wedin/treemapper/commit/7f74864a82ef9191f6e6b6b9807b339321b2334d))
+
 ## [1.4.0](https://github.com/jens-wedin/treemapper/compare/v1.3.0...v1.4.0) (2026-08-17)
 
 

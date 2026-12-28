@@ -63,7 +63,7 @@ builder function + one row in `researchLinks()`.
 
 ## Consistency errors (2026-12-29)
 
-Down from 167 errors to 98 (99 counting one dismissed).
+Down from 167 errors to 80 outstanding (five more are dismissed with a note).
 
 - 30 were false: the detector read `BET 1700 AND 1799` as 1700. It now compares
   the nearest ends of the spans (`birthSpan` / `deathSpan` in `lib/issues.ts`);
@@ -83,8 +83,19 @@ The clerk wrote her mother as "Torngren", aged 32; the 1821 entry for Greta
 is now empty and can stay. Kajsa Brita Persdotter I501289 (died 1941) and Ruben
 Ullström I501280 (died 1992) dated from the grave register (S500547, S500548).
 
-Merge candidate: I501055 Greta Verme = I502808 Margareta Werme, same birth, death
-and parents.
+Merged I502808 into I501055 (Greta Werme). Removed stray facts belonging to
+namesakes or parents: I500122 (the 1878-1882 entry is about a sister Maria, born
+29 Apr and died 16 Sep 1882, who is not in the tree), I504064, I503192, I504505,
+I504435, I501304, and the death 1683 of I501576 (married 1701, eight children).
+
+Rehearsed, **waiting for Jens**: unlink nine people from impossible parents:
+I503391 (born Värmland), I501950 (born Skåne), I504533, I503918-I503921 (Grundel),
+I500366 and I502755. Clears 14 errors.
+
+Still needs research: Valkoinen (F500547 and F500090 hold the same children born
+1752-1761, and I500347 has his son's dates), Hedblom (I502894 looks like Anders
+Olof's mother entered as his wife), the first Mineur generations, I501130 (died an
+infant in 1717 but has children in the 1760s), the two Lidman sisters.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

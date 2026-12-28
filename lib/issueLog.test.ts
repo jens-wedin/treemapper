@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { createDb, type Db } from '../db/client';
 import { persons, events, families, familyChildren, issueDismissals } from '../db/schema';
-import { updatePerson, updateEvent, createEvent, deleteEvent, removeChildLink } from './mutations';
+import { updatePerson, updateEvent, createEvent, deleteEvent, removeChildLink, createSource, addCitation, removeCitation, deleteSource } from './mutations';
 import { mergePersons } from './merge';
 import { detectIssues } from './issues';
 import { addPhoto, removePhoto } from './media';
@@ -27,6 +27,13 @@ beforeEach(() => {
 });
 
 describe('buildIssueLog — edits', () => {
+  it('says whose citation was added, instead of an anonymous record change', () => {
+    const sourceId = createSource(db, { title: 'Bergsting 1769' }).data!.id;
+    addCitation(db, { ownerType: 'person', ownerId: 'I1', sourceId });
+    const entry = buildIssueLog(db).find(e => e.code.startsWith('log.citation'));
+    expect(entry).toMatchObject({ code: 'log.citationAddedNamed', personId: 'I1', params: { title: 'Bergsting 1769' } });
+  });
+
   it('names the field and both values when a person is corrected', () => {
     updatePerson(db, 'I1', { givenName: 'Jonas' });
     const [entry] = buildIssueLog(db);
@@ -137,6 +144,27 @@ describe('buildPersonLog', () => {
     expect(log[1]!.code).toBe('log.photoAddedNamed');
     // and it lands on the right person
     expect(buildPersonLog(db, 'I2')).toEqual([]);
+  });
+
+  it('includes citations added and removed, naming the source', () => {
+    const sourceId = createSource(db, { title: 'Bergsting 1769' }).data!.id;
+    const { id } = addCitation(db, { ownerType: 'person', ownerId: 'I1', sourceId }).data!;
+    removeCitation(db, id);
+
+    const log = buildPersonLog(db, 'I1');
+    expect(log.map(e => e.code)).toEqual(['log.citationRemovedNamed', 'log.citationAddedNamed']); // newest first
+    expect(log[0]!.params).toEqual({ name: 'jonas Larsson', title: 'Bergsting 1769' });
+    // and it lands on the right person
+    expect(buildPersonLog(db, 'I2')).toEqual([]);
+  });
+
+  it('still reports a citation whose source has since been deleted', () => {
+    const sourceId = createSource(db, { title: 'Bergsting 1769' }).data!.id;
+    const { id } = addCitation(db, { ownerType: 'person', ownerId: 'I1', sourceId }).data!;
+    removeCitation(db, id);
+    deleteSource(db, sourceId);
+
+    expect(buildPersonLog(db, 'I1').map(e => e.code)).toEqual(['log.citationRemoved', 'log.citationAdded']);
   });
 
   it('keeps other people\'s edits out', () => {

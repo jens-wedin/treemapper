@@ -1,6 +1,6 @@
 import { desc, ne } from 'drizzle-orm';
 import type { Db } from '../db/client';
-import { auditLog, issueDismissals, persons } from '../db/schema';
+import { auditLog, issueDismissals, persons, sources } from '../db/schema';
 import { detectIssues, type Issue, type Severity } from './issues';
 
 /**
@@ -78,8 +78,23 @@ interface AuditRow {
   after: string | null;
 }
 
-/** What one audit row says happened. `nameOf` falls back to the id it is given. */
-export function describeAudit(row: AuditRow, nameOf: (id: string) => string): {
+/** Looks a source's title up by id; empty when the source is gone or untitled. */
+function sourceTitles(db: Db): (id: string) => string {
+  const titles = new Map<string, string>(
+    db.select({ id: sources.id, title: sources.title }).from(sources).all().map(s => [s.id, s.title ?? '']),
+  );
+  return id => titles.get(id) ?? '';
+}
+
+/**
+ * What one audit row says happened. `nameOf` falls back to the id it is given;
+ * `titleOf` to an empty string, which drops the title from the sentence.
+ */
+export function describeAudit(
+  row: AuditRow,
+  nameOf: (id: string) => string,
+  titleOf: (sourceId: string) => string,
+): {
   code: string;
   params: Record<string, string | number>;
   changes: FieldChange[];
@@ -120,6 +135,19 @@ export function describeAudit(row: AuditRow, nameOf: (id: string) => string): {
     return { code: `log.photoChanged${suffix}`, params, changes: [], personId: ownerId };
   }
 
+  // Citations are only ever added or removed; there is no edit to describe.
+  if (row.entityType === 'citation' && (row.action === 'create' || row.action === 'delete')) {
+    const ownerId = (snapshot?.ownerId as string | undefined) ?? null;
+    const title = snapshot?.sourceId ? titleOf(String(snapshot.sourceId)) : '';
+    const verb = row.action === 'create' ? 'Added' : 'Removed';
+    return {
+      code: `log.citation${verb}${title ? 'Named' : ''}`,
+      params: { name: ownerId ? nameOf(ownerId) : '', title },
+      changes: [],
+      personId: ownerId,
+    };
+  }
+
   if (row.entityType === 'person') {
     return {
       code: 'log.personChanged',
@@ -158,6 +186,7 @@ export function buildIssueLog(db: Db, limit = 50): IssueLogEntry[] {
     id: persons.id, givenName: persons.givenName, surname: persons.surname,
   }).from(persons).all().map(p => [p.id, [p.givenName, p.surname].filter(Boolean).join(' ').trim()]));
   const nameOf = (id: string) => names.get(id) || id;
+  const titleOf = sourceTitles(db);
 
   // Typed on purpose: an untyped Map made every read of an issue `any`, which
   // is how a field that no longer existed went on compiling for a while.
@@ -168,7 +197,7 @@ export function buildIssueLog(db: Db, limit = 50): IssueLogEntry[] {
   const changed: IssueLogEntry[] = audits.map(row => ({
     at: row.timestamp,
     kind: 'changed' as const,
-    ...describeAudit(row, nameOf),
+    ...describeAudit(row, nameOf, titleOf),
     severity: null,
     note: null,
   }));
@@ -209,6 +238,7 @@ export function buildPersonLog(db: Db, personId: string, limit = 25): IssueLogEn
     id: persons.id, givenName: persons.givenName, surname: persons.surname,
   }).from(persons).all().map(p => [p.id, [p.givenName, p.surname].filter(Boolean).join(' ').trim()]));
   const nameOf = (id: string) => names.get(id) || id;
+  const titleOf = sourceTitles(db);
 
   const mentions = (row: { action: string; entityType: string; entityId: string; before: string | null; after: string | null }) => {
     if (row.action === 'import') return false;
@@ -220,9 +250,9 @@ export function buildPersonLog(db: Db, personId: string, limit = 25): IssueLogEn
 
     const snapshot = parse(row.after) ?? parse(row.before);
     if (!snapshot) return false;
-    // An event and a photo both belong to their owner, and a deleted one is
-    // only in the before-image — which is exactly when the log earns its keep.
-    if (row.entityType === 'event' || row.entityType === 'media') return snapshot.ownerId === personId;
+    // An event, a photo and a citation all belong to their owner, and a deleted
+    // one is only in the before-image — which is exactly when the log earns its keep.
+    if (['event', 'media', 'citation'].includes(row.entityType)) return snapshot.ownerId === personId;
     if (row.entityType === 'family') return snapshot.husbandId === personId || snapshot.wifeId === personId;
     return false;
   };
@@ -235,7 +265,7 @@ export function buildPersonLog(db: Db, personId: string, limit = 25): IssueLogEn
     .map(row => ({
       at: row.timestamp,
       kind: 'changed' as const,
-      ...describeAudit(row, nameOf),
+      ...describeAudit(row, nameOf, titleOf),
       personId,
       severity: null,
       note: null,

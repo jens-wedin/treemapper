@@ -530,6 +530,12 @@ parentDeath}`) and `src/lib/issueText.ts` builds the sentence. `role` resolves t
 both `{role}` and `{roleOwner}` because Swedish wants a possessive where English
 wants a preposition — do not simplify that away.
 
+**Citations are in the change history** since 2026-12-28. A new kind of audit row
+needs two things in `lib/issueLog.ts`: a sentence in `describeAudit` and a line in
+`buildPersonLog`'s `mentions`, or the person page silently leaves it out. Still
+missing: citations removed by deleting their source, which are logged only inside
+the source's own row.
+
 Not translated on purpose: record content — names, places, notes. That is
 genealogical data, not UI.
 

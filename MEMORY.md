@@ -63,7 +63,7 @@ builder function + one row in `researchLinks()`.
 
 ## Consistency errors (2026-12-29)
 
-Down from 167 errors to 80 outstanding (five more are dismissed with a note).
+Down from 167 errors to 66 outstanding (five more are dismissed with a note).
 
 - 30 were false: the detector read `BET 1700 AND 1799` as 1700. It now compares
   the nearest ends of the spans (`birthSpan` / `deathSpan` in `lib/issues.ts`);
@@ -88,12 +88,13 @@ namesakes or parents: I500122 (the 1878-1882 entry is about a sister Maria, born
 29 Apr and died 16 Sep 1882, who is not in the tree), I504064, I503192, I504505,
 I504435, I501304, and the death 1683 of I501576 (married 1701, eight children).
 
-Rehearsed, **waiting for Jens**: unlink nine people from impossible parents:
-I503391 (born Värmland), I501950 (born Skåne), I504533, I503918-I503921 (Grundel),
-I500366 and I502755. Clears 14 errors.
+Unlinked from impossible parents, so they now have none: I503391 (born
+Värmland), I501950 (born Skåne), I504533, I503918-I503921 (Grundel), I500366 and
+I502755. Five Valkoinen children recorded under both Olof I500347 (F500090) and
+his parents (F500547) were merged and kept under F500090.
 
-Still needs research: Valkoinen (F500547 and F500090 hold the same children born
-1752-1761, and I500347 has his son's dates), Hedblom (I502894 looks like Anders
+Still needs research: Valkoinen (I500347 has the birth and death
+dates of his son I502190, and I502594 Anders, born 1771, is still under F500547), Hedblom (I502894 looks like Anders
 Olof's mother entered as his wife), the first Mineur generations, I501130 (died an
 infant in 1717 but has children in the 1760s), the two Lidman sisters.
 

@@ -122,7 +122,7 @@ also settle whether his sisters Anna I502174 and Annika I504363, both born
 13 Feb 1715, are one person or twins.
 
 Still needs research: Erik Nordin's parents (I504787,
-the owner has his own notes there); I501833; I500886; I501248.
+the owner has his own notes there).
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a
@@ -139,10 +139,25 @@ de Fala I501625 (d. 1625) has his own family F501174. Merged: I501626 into I5016
 I504129 into Jacques Mineur I501541. Anthoine I501563 moved to the second wife Anna
 Joransdotter (F500417), probable only. Gunnilbo C/1 (A0011658) images 76 and 78 show
 the burials of "Phalanders moder" 1672 and "Jacob Phallan" 1673. Open:
-- Jakob de Fala I501629 is dated 1647, but Kjell Lindblom's study has him marrying in
-  Norrkoping 17 June 1653, so he was born about 1630 and his mother is uncertain.
-- The 1645 Fellingsbro marriage and the rival wife Malin Broms come from member trees;
-  the marriage book is unchecked (Riksarkivet's search asks for a robot check).
+- The rival wife Malin Broms comes from a member tree and is unproven.
+
+De Fala marriages, Ohrman, Holm and Torsaker, 2026-12-29 (backup
+`wedin.db.before-falaohrman`, sources S500641-S500644, errors 4 -> 1):
+- Fellingsbro C/1 (C0000217) image 76 has "Jacob Jacobss. och Johana Antonij dotter",
+  February 1645, day read as 16 (a Sunday; first digit faint). Norrkoping S:t Olai C I/1
+  (C0017418) image 43 has Jakob I501629 marrying Ingial Matzdotter 17 June 1653, father as
+  guarantor. She is the existing I502401 Ingegerd, so no new wife was added. Jakob is now
+  b. ABT 1630 in F501175 with only his father I501627; his mother is unknown.
+- Nameless Ohrman daughter I501833 deleted (not in Ore's 1716 births, father d. 1700);
+  duplicate Barbro I503843 merged into I501128.
+- Karin Olofsdotter I500886 has no known parents. Her former "mother" Karin Larsdotter
+  I502628 is probably her granddaughter through Lars Nilsson I502629 (member tree only;
+  Holm's books start in 1748).
+- Erik Jonsson I502007 and Cecilia I502008 were executed 1 June 1675 (Torsaker). His false
+  birth is gone. Elin I501248's parents are doubtful; she is not among the 1718 deaths.
+- The last error is Johan Erik Nordin I504787, where the owner has his own notes.
+- Volume ids without the search page: data.riksarkivet.se/api/records?text=<parish> gives
+  the archive code, and the OAI-PMH record for that code lists every volume's viewer id.
 
 Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
 `wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:

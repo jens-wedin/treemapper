@@ -133,8 +133,11 @@ The owner approved the four groups on 2026-12-29 (backup
   were on I503153. Eight facts belonging to others were removed.
 
 Left by those merges, for the owner to settle:
-- I501328 now has two husband records (I501327 in F500358, I502883 in F500684)
-  with the same ten children entered twice.
+- The second Forsman copy (I502883-I502893, F500684) was merged into I501327 and
+  F500358, also approved on 2026-12-29 (backup `wedin.db.before-forsman`). A third
+  copy remains, not yet approved: I504646, I504647 and ten children in F501099.
+  Johan Peter's birth is 21 Apr, 24 Jan or 21 Jan 1836; Karl Georg's 12 or 19 Oct
+  1860. Anna Lovisa's is 25 Jun 1834 by the book; I504647 still has 25 Jul.
 - I502958 has two sets of parents: Jon Olofsson twice (I502451, I503273) and two
   mothers (I500889, I501617). The 1712 book names only the father.
 - Differing dates kept side by side: I503725 born 11 (book) or 16 Mar 1787;

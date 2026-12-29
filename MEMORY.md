@@ -109,9 +109,33 @@ seen in the 1779-80 pages. The births of 1790-92, most of 1793-94 and after earl
 Still needs research: I502594 Anders Valkoinen, born 1771, is still under
 F500547, and may be the same man as I502197 Anders Olsson (1772-1810, F500090):
 the 1794-99 household book lists one Anders, born 1772, but the death years differ
-(1810 and 1845); Hedblom (I502894 looks like Anders
-Olof's mother entered as his wife), the first Mineur generations, I501130 (died an
-infant in 1717 but has children in the 1760s).
+(1810 and 1845); the first Mineur generations; Erik Nordin's parents (I504787,
+the owner has his own notes there); the Norwegian Raisainen children
+(I504869-I504871), whose mother died about 1694; I500376 (father died 1787, birth
+year only estimated); I502176; I501833; I500886; I501248.
+
+Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
+`wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:
+Annica Hansdotter 1815, Hindrik 1814, Johan 3 Jan 1847; Hans moved to Norway in
+1828 and Britta in 1808; Olof I504897 not found. Ostmark has no death book
+1811-1821. Birth dates corrected from the books: I503603, I502958, I502373,
+I500239, I501520 and I501328, I504794.
+
+Waiting for the owner's yes (evidence is already cited on each person):
+- Merge: I504517 into I502488 and I504519 into I502492 (father is Johan Hansson
+  I501134, not the infant I501130); I501520 into I501328; I503603 with I503725;
+  I502958, I502959 and I503284 (one Marta, born 17 Dec 1712); I502894 into I501179.
+- Move: I502995-I502997 to their unmarried mother Johanna I502988; I502895 and
+  I502896 to a new mother, Anna Charlotta Carlsdotter (born 8 Jun 1856); I501907
+  and I501908 to Michel Gudmundsson's second wife Kerstin Ersdotter (born 4 Dec
+  1731); I501230 to Eric Ersson and Cajsa Hansdotter; I504695 away from I504689.
+- Split I503153: add her sister Anna Josefina (born 12 Nov 1887), who has the
+  1900 home and the 1908 marriage.
+- Remove facts: I500239 death 1800 (sister I500562's), I502373 baptism 1692,
+  I500497 emigration 1895, I504002 death 1880, I502755 death 1844 (another man's
+  burial), I504267 home 1800-1820, I504261 home 1767, I503609 baptism 1744.
+- I503746: the 1843 bride is Greta *Stina*, born 1819; no death on 29 Aug 1819 in
+  Skelleftea. Which facts are hers is unclear.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

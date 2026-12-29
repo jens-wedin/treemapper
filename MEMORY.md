@@ -121,7 +121,7 @@ prove it, Fryksande C I/1 1707-1732 (C0037196), needs a Riksarkivet login; it wo
 also settle whether his sisters Anna I502174 and Annika I504363, both born
 13 Feb 1715, are one person or twins.
 
-Still needs research: the first Mineur generations; Erik Nordin's parents (I504787,
+Still needs research: Erik Nordin's parents (I504787,
 the owner has his own notes there); I501833; I500886; I501248.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
@@ -131,6 +131,18 @@ church book 1712-1748 (Digitalarkivet source 9149, open without login) proves on
 that Jens had a living, unnamed wife on 22 May 1712; Catrine's name and the marriage
 about 1700 come from member trees (FamilySearch), and some trees keep Margareta alive
 until 1712. FamilySearch also lists a son Jens b. 1705, not added.
+
+Mineur / de Fala, 2026-12-29 (backup `wedin.db.before-mineur`, sources
+S500639-S500640, errors 12 -> 4). F500432 had two generations in one marriage; it is
+now Collin Jacques de Fala I501627 and Johanna Mineur I501567, and the founder Jacques
+de Fala I501625 (d. 1625) has his own family F501174. Merged: I501626 into I501625,
+I504129 into Jacques Mineur I501541. Anthoine I501563 moved to the second wife Anna
+Joransdotter (F500417), probable only. Gunnilbo C/1 (A0011658) images 76 and 78 show
+the burials of "Phalanders moder" 1672 and "Jacob Phallan" 1673. Open:
+- Jakob de Fala I501629 is dated 1647, but Kjell Lindblom's study has him marrying in
+  Norrkoping 17 June 1653, so he was born about 1630 and his mother is uncertain.
+- The 1645 Fellingsbro marriage and the rival wife Malin Broms come from member trees;
+  the marriage book is unchecked (Riksarkivet's search asks for a robot check).
 
 Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
 `wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:

@@ -208,6 +208,9 @@ to the tree; the first id is not always the survivor:
   whole years. Sven Nilsson I500878 (Holm) unlinked from F500427:
   8 Dec 1639 is another Sven, baptised at Lot, Ostergotland. F500427 is now an unconnected
   family of six, left in the tree on purpose.
+- "Alive but too old" (backup `wedin.db.before-too-old`): 624 people born 1904 or earlier got
+  an undated death (`DEAT Y`), by age alone, not from a record. Left alive on purpose until
+  Jens decides: I500043, I500324, I502186, I502520 (born 1914-1915).
 - Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002

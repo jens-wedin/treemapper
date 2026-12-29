@@ -101,9 +101,15 @@ all the 1881-1911 homes are hers. She married Johan Olof Granstedt
 from the same page (F501164). Olof I500347 died 17 May 1806 aged 77 (S500556),
 so born about 1729. His son I502190 married Annica Hansdotter (I504893,
 F501165) on 26 Sep 1779 (S500557); the book does not name the groom's parents.
+Their seven children (I504894-I504900) were added from the birth, death and
+household books (S500558-S500569). Johan has only the year 1779: no baptism was
+seen in the 1779-80 pages. The births of 1790-92, most of 1793-94 and after early
+1798 were not read, and the adult children's deaths were not looked for.
 
 Still needs research: I502594 Anders Valkoinen, born 1771, is still under
-F500547; Hedblom (I502894 looks like Anders
+F500547, and may be the same man as I502197 Anders Olsson (1772-1810, F500090):
+the 1794-99 household book lists one Anders, born 1772, but the death years differ
+(1810 and 1845); Hedblom (I502894 looks like Anders
 Olof's mother entered as his wife), the first Mineur generations, I501130 (died an
 infant in 1717 but has children in the 1760s).
 

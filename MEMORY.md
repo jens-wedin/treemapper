@@ -131,6 +131,22 @@ full name is unknown. Three more children added, I504929-I504931.
 
 Still needs research: Nils Pehrsson's father, and Erik Nordin between 1834 and 1840.
 
+Undated deaths, 2026-12-29 (backup `wedin.db.before-forss`, sources
+S500652-S500653): 702 people had a bare "dead: Y" from the import. That says
+"dead, date unknown", so `death-without-date` is now `info`, not `warning`.
+Fixed: four empty death entries beside a dated one, three dates found in the
+tree's own text, and Ellen Rode (I500144, I503117), whose "death" read "Aktiv
+2013". Jon Larsson Forss I500597 was in the tree three times, his wife I500598
+three times and daughter Brita I500098 twice; all merged. The death book
+(C0030536 image 184) gives him other parents (F501179), birth 4 Jun 1810, death
+on the night of 24-25 Dec 1860 and a second wife I504934 (F501180).
+Open: his son Lars I500601 (b. 1840) is not in the household, while Lars Olof
+(b. 10 Jun 1843) is missing from the tree; the old parents I500600/I503568 are
+now unconnected. About 67 family pairs look imported twice; some are false
+(F500115/F500547 was separated on purpose). Not found: Stina Johansdotter
+I503413 (alive 1872, Mo) and Eric Hansson Backvall I502603 (alive ~1870,
+Hassela).
+
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a
 new second marriage of Jens I504865, F501173 with Catrine Lofhougen I504927. Grue

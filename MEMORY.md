@@ -150,8 +150,12 @@ Left by those merges, for the owner to settle:
   Franz I502897, probably Anders Olof's brother Frans Erik I501374.
 - F501071 (infant I501130 and a nameless wife I504518) and F500336 have no children.
 
-- I503746: the 1843 bride is Greta *Stina*, born 1819; no death on 29 Aug 1819 in
-  Skelleftea. Which facts are hers is unclear.
+- The two Gretas are split (approved 2026-12-29, backup `wedin.db.before-gretas`,
+  S500608-S500613, errors 19 -> 18): I503746 is Greta *Lisa*, died 29 Mar 1819 aged
+  1 year 19 days; her sister Greta Stina I504905, born 29 May 1819, married Östen
+  Andersson I504906 in 1843 (F501170). Not added: that couple's seven children
+  (1843-1857) and five more sisters, all on the cited household pages. Neither
+  spouse's death has been looked for; both are in Holmselet in the 1853-63 book.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

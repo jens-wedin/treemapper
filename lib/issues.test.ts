@@ -232,6 +232,16 @@ describe('detectIssues — luckor', () => {
     expect(of(issues, 'birth-without-date').map(i => i.personIds[0])).toEqual(['UTAN_DATUM']);
     expect(of(issues, 'death-without-date').map(i => i.personIds[0])).toEqual(['DÖD']);
   });
+
+  it('reports a death without a date as information, since "dead, date unknown" contradicts nothing', () => {
+    person('DÖD'); event('DÖD', 'BIRT', '1800'); event('DÖD', 'DEAT', null);
+    expect(of(run(), 'death-without-date').map(i => i.severity)).toEqual(['info']);
+  });
+
+  it('still warns about a birth without a date', () => {
+    person('UTAN_DATUM'); event('UTAN_DATUM', 'BIRT', null);
+    expect(of(run(), 'birth-without-date').map(i => i.severity)).toEqual(['warning']);
+  });
 });
 
 describe('detectIssues — family and names', () => {

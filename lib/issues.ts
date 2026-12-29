@@ -280,7 +280,7 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
       add('birth-without-date', 'warning', { name: name(p.id) }, [p.id], []);
     }
     if (deaths.length > 0 && !deaths[0]!.dateRaw) {
-      add('death-without-date', 'warning', { name: name(p.id) }, [p.id], []);
+      add('death-without-date', 'info', { name: name(p.id) }, [p.id], []);
     }
 
     // 25/26. Name formatting

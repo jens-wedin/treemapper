@@ -209,8 +209,13 @@ to the tree; the first id is not always the survivor:
   8 Dec 1639 is another Sven, baptised at Lot, Ostergotland. F500427 is now an unconnected
   family of six, left in the tree on purpose.
 - "Alive but too old" (backup `wedin.db.before-too-old`): 624 people born 1904 or earlier got
-  an undated death (`DEAT Y`), by age alone, not from a record. Left alive on purpose until
-  Jens decides: I500043, I500324, I502186, I502520 (born 1914-1915).
+  an undated death (`DEAT Y`), by age alone, not from a record.
+- The last four, born 1914-1915 (backup `wedin.db.before-karin-sundberg`, sources
+  S500698-S500705, mostly dellenportalen.se): Karin Sundberg I500324 d. 5 Apr 2007, new
+  husband Johan Einar Berglund I504936 (F501181). Hildegard I500043, Tore Sjogren I502520 and
+  Gurli I502186 have undated deaths, inferred because Sweden's oldest living person was born
+  later. Open: I502792 Per Daniel Hammarstedt's birth (23 Jul 1939) is his wedding day; the
+  source says 27 Mar 1916.
 - Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002

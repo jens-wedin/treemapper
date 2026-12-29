@@ -122,8 +122,15 @@ also settle whether his sisters Anna I502174 and Annika I504363, both born
 13 Feb 1715, are one person or twins.
 
 Still needs research: the first Mineur generations; Erik Nordin's parents (I504787,
-the owner has his own notes there); the Norwegian Raisainen children
-(I504869-I504871), whose mother died about 1694; I501833; I500886; I501248.
+the owner has his own notes there); I501833; I500886; I501248.
+
+Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
+errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a
+new second marriage of Jens I504865, F501173 with Catrine Lofhougen I504927. Grue
+church book 1712-1748 (Digitalarkivet source 9149, open without login) proves only
+that Jens had a living, unnamed wife on 22 May 1712; Catrine's name and the marriage
+about 1700 come from member trees (FamilySearch), and some trees keep Margareta alive
+until 1712. FamilySearch also lists a son Jens b. 1705, not added.
 
 Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
 `wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:

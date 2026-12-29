@@ -135,9 +135,12 @@ The owner approved the four groups on 2026-12-29 (backup
 Left by those merges, for the owner to settle:
 - The Forsman family had been entered three times. Both extra copies are merged into
   I501327, I501328 and F500358 with ten children (approved 2026-12-29, backups
-  `wedin.db.before-forsman` and `-3`). Still open: Johan Peter's birth is 21 Apr,
-  24 Jan or 21 Jan 1836 and Karl Georg's (I501329) 12 or 19 Oct 1860; several
-  children have the same birth date with two different places.
+  `wedin.db.before-forsman` and `-3`). Births settled from the books the same day
+  (S500600-S500606, backup `wedin.db.before-forsman-births`). Waiting for the owner:
+  I501334 is *Axel Petrus* in the birth and household books (tree: Axel Fredrik);
+  I501333 Anna Olivia was born on Sandon (Nora 1865 no. 84, volume A0017350 image
+  47), not in Byske. Hilma I501331 is not in Nora's 1868 birth book; her place rests
+  on the household book. Karl Georg I501329 was baptised Carl Theodor [?].
 - I502958 has two sets of parents: Jon Olofsson twice (I502451, I503273) and two
   mothers (I500889, I501617). The 1712 book names only the father.
 - Differing dates kept side by side: I503725 born 11 (book) or 16 Mar 1787;

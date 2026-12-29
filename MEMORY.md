@@ -167,7 +167,9 @@ with their twice-entered parents, plus Ellen Naslund, Ellen Rode and the parents
 I500989. Where two copies disagreed both values were kept, so some people now show two
 dates, places or sets of parents. Siblings inside the merged families are still doubled.
 
-Church-book findings NOT YET WRITTEN to the tree (shown to Jens 2026-12-29, awaiting a yes):
+Church books, 2026-12-29 (backup `wedin.db.before-churchbooks`, sources S500673-S500693,
+30 duplicate people removed, persons 4304 -> 4274, possible duplicates 121 -> 74). Written
+to the tree; the first id is not always the survivor:
 - Nils Erik Naslund I502333=I504658: b. 3 Nov 1874, illegitimate son of Stina Erika
   Strandberg I501381 (Timra C/3, A0003852 img 59). F500565 are his grandparents.
 - Anders Ericsson I501363=I501366: mother Cajsa, so F500364, as are Ingrid 1767 and
@@ -189,7 +191,14 @@ Church-book findings NOT YET WRITTEN to the tree (shown to Jens 2026-12-29, awai
   1845 (Torso C0052941 img 52). Her death (19 Jul or 17 Aug 1902) needs a login.
 - Karin Eriksdotter is two sisters: b. 6 Feb 1708 (bapt. 9), d. 1715, I503371=I503379;
   b. 8 Nov 1718, d. 1793, I503374=I503378=I503380 (Odensvi C0028382 img 92, 123).
-  I503377 mixes them: 1708 birth, 1793 death.
+  I503377 mixed them (1708 birth, 1793 death) and went into the 1718 sister.
+- Survivors that differ from the first id: I502849 (Daniel Werme), I502464 (Anders).
+- Left over: Anna Thomsdotter I501069 now has three copies of one husband (I500289,
+  I502247, I504300; F500077, F500555, F501013) and doubled children, not merged. The death
+  of Brita I501071 is also on Britta Sikainen I503010, wrongly. F500490 and F500678
+  (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
+  Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002
+  is not linked to her.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a

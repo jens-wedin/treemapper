@@ -204,7 +204,8 @@ to the tree; the first id is not always the survivor:
   persons 4244 -> 4242): Anna Werme I502431 into I501637; Carl Reinhold Hellberg I502574
   into I500826. His birth date stays uncertain (1 May 1813 from the age at death, Jan 1812
   in the household book) and no baptism was found in Hedemora, Norrbarke, Soderbarke or
-  Norberg, so do not search those again. Sven Nilsson I500878 (Holm) unlinked from F500427:
+  Norberg. Only the pages around late Jan 1812 and 1 May 1813 were read there, not the
+  whole years. Sven Nilsson I500878 (Holm) unlinked from F500427:
   8 Dec 1639 is another Sven, baptised at Lot, Ostergotland. F500427 is now an unconnected
   family of six, left in the tree on purpose.
 - Left over: F500490 and F500678

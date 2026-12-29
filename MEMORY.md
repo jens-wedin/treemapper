@@ -106,10 +106,17 @@ household books (S500558-S500569). Johan has only the year 1779: no baptism was
 seen in the 1779-80 pages. The births of 1790-92, most of 1793-94 and after early
 1798 were not read, and the adult children's deaths were not looked for.
 
+Britta Nilsdotter I500376 was attached to the wrong family (backup
+`wedin.db.before-britta`). The 1792 birth book makes her the child of Nils Persson
+(I504925) and Karin Arvidsdotter (I504926, F501172) in Bastvalen, not of Nils
+Olofson in Rosastorp, who died in 1787. Those three are now an island. Catrina
+I500364 does belong to Rosastorp: her mother is her husband's "svarmor" in 1811-15
+(S500630). Her birth is now just 1786, because the 1 March 1786 baptism is a Karin
+in Mellmark (S500633). Sources S500626-S500633.
+
 Still needs research: the first Mineur generations; Erik Nordin's parents (I504787,
 the owner has his own notes there); the Norwegian Raisainen children
-(I504869-I504871), whose mother died about 1694; I500376 (father died 1787, birth
-year only estimated); I502176; I501833; I500886; I501248.
+(I504869-I504871), whose mother died about 1694; I502176; I501833; I500886; I501248.
 
 Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
 `wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:

@@ -159,10 +159,37 @@ Westberg (F500901) couples, and F500611's four children into F500609.
 - Maria I501755 was four records. Her death, 19 Oct 1860, is unconfirmed: not in Voxna's
   book. The Asby burial of 1 Apr 1837 was an unmarried maid of 59 and is removed.
 - The wedding of Abraham I500547 was 11 Oct 1767, not April.
-- Left over, not merged: I503116/I500009 (Elin/Ellen Elvira Naslund) with
-  I503117/I500144; I502596/I504017 and I502597/I504018 (parents of I500989);
-  F500131/F500639 (parents of Daniel I500272).
 - Not duplicates: I502396/I502397 and I503569/I503570 are husband and wife.
+
+Seven branches, 2026-12-29 (backup `wedin.db.before-branches`, 75 duplicate people
+removed, persons 4379 -> 4304, possible duplicates 245 -> 121): branches imported twice,
+with their twice-entered parents, plus Ellen Naslund, Ellen Rode and the parents of
+I500989. Where two copies disagreed both values were kept, so some people now show two
+dates, places or sets of parents. Siblings inside the merged families are still doubled.
+
+Church-book findings NOT YET WRITTEN to the tree (shown to Jens 2026-12-29, awaiting a yes):
+- Nils Erik Naslund I502333=I504658: b. 3 Nov 1874, illegitimate son of Stina Erika
+  Strandberg I501381 (Timra C/3, A0003852 img 59). F500565 are his grandparents.
+- Anders Ericsson I501363=I501366: mother Cajsa, so F500364, as are Ingrid 1767 and
+  Lars 1779 (Flistad C/3, C0050145 img 57, 50, 60).
+- Hans Hansson I500516=I502661: 8 Apr 1700 - 5 Apr 1782; Anna Hansdotter
+  I500517=I502662: 19 Mar 1718 - 27 Nov 1797 (Ore C0013519 img 58, C0013525 img 18, 42).
+- Thomsdotter sisters: Lisa, Christina and Anna belong to F500132, not F500476. Indirect
+  evidence only: no book names their parents. Christina d. 24 Mar 1794, wife of Henrik
+  Jansson; Anna d. 18 Nov 1809, 74, Homna (Voxna C0032443 img 165, C0032444 img 156).
+- Anders Johansson I500293/294/297/I502464: d. 21 Oct 1781 (C0032443 img 153).
+- Daniel Werme I501946=I502849: b. 16 Oct 1762 (Enanger C0030703 img 48).
+- Hans Olofsson I503677=I503960: d. 29 Mar 1837 (Skelleftea C0034392 img 56).
+- Margareta Svensdotter I500739=I500877: b. 1 Aug 1749 (Holm C0032930 img 9).
+- Jon Eriksson I502083=I502675: d. 28 Dec 1816 (Liden C0033115 img 207).
+- Olof Jonsson I501996=I502452=I503283: b. 17 Apr 1721, mother Sara Svensdotter, d. 27
+  Aug 1786 (Liden C0033114 img 59, 122). 4 Aug 1774 (img 114) is Olof Pehrsson.
+- Johan Ludvig Grundel I503914=I503915: b. 5 Jun 1809 (Forshem 00192782 img 29).
+- Johanna Lovisa Creutzer I501927=I501928 and her stillborn twin I501926=I501929: 8 Jun
+  1845 (Torso C0052941 img 52). Her death (19 Jul or 17 Aug 1902) needs a login.
+- Karin Eriksdotter is two sisters: b. 6 Feb 1708 (bapt. 9), d. 1715, I503371=I503379;
+  b. 8 Nov 1718, d. 1793, I503374=I503378=I503380 (Odensvi C0028382 img 92, 123).
+  I503377 mixes them: 1708 birth, 1793 death.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a

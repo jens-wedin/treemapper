@@ -193,9 +193,11 @@ to the tree; the first id is not always the survivor:
   b. 8 Nov 1718, d. 1793, I503374=I503378=I503380 (Odensvi C0028382 img 92, 123).
   I503377 mixed them (1708 birth, 1793 death) and went into the 1718 sister.
 - Survivors that differ from the first id: I502849 (Daniel Werme), I502464 (Anders).
-- Left over: Anna Thomsdotter I501069 now has three copies of one husband (I500289,
-  I502247, I504300; F500077, F500555, F501013) and doubled children, not merged. The death
-  of Brita I501071 is also on Britta Sikainen I503010, wrongly. F500490 and F500678
+- Follow-up (backup `wedin.db.before-jan-jansson`, persons 4274 -> 4267): Anna's husband Jan
+  Jansson I500289 was three records and four children were doubled; all in F500077 now. Jan
+  keeps two birth dates (24 / 28 Jun 1729). Britta Sikainen I503010 keeps an undated death;
+  8 Oct 1760 was Brita Thomsdotter's I501071.
+- Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002
   is not linked to her.

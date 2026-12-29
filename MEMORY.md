@@ -106,10 +106,7 @@ household books (S500558-S500569). Johan has only the year 1779: no baptism was
 seen in the 1779-80 pages. The births of 1790-92, most of 1793-94 and after early
 1798 were not read, and the adult children's deaths were not looked for.
 
-Still needs research: I502594 Anders Valkoinen, born 1771, is still under
-F500547, and may be the same man as I502197 Anders Olsson (1772-1810, F500090):
-the 1794-99 household book lists one Anders, born 1772, but the death years differ
-(1810 and 1845); the first Mineur generations; Erik Nordin's parents (I504787,
+Still needs research: the first Mineur generations; Erik Nordin's parents (I504787,
 the owner has his own notes there); the Norwegian Raisainen children
 (I504869-I504871), whose mother died about 1694; I500376 (father died 1787, birth
 year only estimated); I502176; I501833; I500886; I501248.
@@ -153,9 +150,18 @@ Left by those merges, for the owner to settle:
 - The two Gretas are split (approved 2026-12-29, backup `wedin.db.before-gretas`,
   S500608-S500613, errors 19 -> 18): I503746 is Greta *Lisa*, died 29 Mar 1819 aged
   1 year 19 days; her sister Greta Stina I504905, born 29 May 1819, married Östen
-  Andersson I504906 in 1843 (F501170). Not added: that couple's seven children
-  (1843-1857) and five more sisters, all on the cited household pages. Neither
-  spouse's death has been looked for; both are in Holmselet in the 1853-63 book.
+  Andersson I504906 in 1843 (F501170).
+- Anders Valkoinen and the Holmselet and Klutmark families (approved 2026-12-29,
+  backup `wedin.db.before-anders-greta-kin`, S500614-S500625, errors 18 -> 17):
+  I502594 is merged into I502197, born 17 Nov 1771, died in Närke 1810, son of
+  I500347 and I500348. The 1845 death was another Anders Olsson, of Svenskkärn
+  (wife Marit Ersdotter). Added: his wife Gertrud Nilsdotter I504907 and four
+  children (F501171); Greta Stina's death 30 Mar 1876 and Östen's 21 Jan 1878; their
+  eight children I504912-I504919; five Klutmark sisters I504920-I504924. Anna Maria
+  I504920 was born before the marriage, so Lars may not be her father (noted on her).
+  Not added: three sons-in-law (Jonas Nilsson Marklund, Per Anton Renlund, Johan
+  Anton Zakrisson) and the grandchildren, all in S500620 and the 1881-90 book
+  (C0034364, images 54-55). Lisa Cajsa's birth day differs between the books.
 
 Residences just outside a life are often the household book's period, not an
 error; those are dismissed with a note, not deleted.

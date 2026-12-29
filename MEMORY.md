@@ -114,9 +114,16 @@ I500364 does belong to Rosastorp: her mother is her husband's "svarmor" in 1811-
 (S500630). Her birth is now just 1786, because the 1 March 1786 baptism is a Karin
 in Mellmark (S500633). Sources S500626-S500633.
 
+Olof Persson Sikainen I502176 lost his 1744 marriage (backup
+`wedin.db.before-olof`): it probably belongs to another Olof Persson in Ostmark
+village (S500634-S500636). His 1726 death is only from Geni. The book that would
+prove it, Fryksande C I/1 1707-1732 (C0037196), needs a Riksarkivet login; it would
+also settle whether his sisters Anna I502174 and Annika I504363, both born
+13 Feb 1715, are one person or twins.
+
 Still needs research: the first Mineur generations; Erik Nordin's parents (I504787,
 the owner has his own notes there); the Norwegian Raisainen children
-(I504869-I504871), whose mother died about 1694; I502176; I501833; I500886; I501248.
+(I504869-I504871), whose mother died about 1694; I501833; I500886; I501248.
 
 Night of 2026-12-29 (backups `wedin.db.before-valkoinen-deaths` and
 `wedin.db.before-night-1` to `-4`, sources S500570-S500599, errors 54 -> 44). Deaths:

@@ -214,8 +214,8 @@ to the tree; the first id is not always the survivor:
   S500698-S500705, mostly dellenportalen.se): Karin Sundberg I500324 d. 5 Apr 2007, new
   husband Johan Einar Berglund I504936 (F501181). Hildegard I500043, Tore Sjogren I502520 and
   Gurli I502186 have undated deaths, inferred because Sweden's oldest living person was born
-  later. Open: I502792 Per Daniel Hammarstedt's birth (23 Jul 1939) is his wedding day; the
-  source says 27 Mar 1916.
+  later. I502792 Per Daniel Hammarstedt's birth corrected from his wedding day to 27 Mar 1916
+  (backup `wedin.db.before-per-daniel`).
 - Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002

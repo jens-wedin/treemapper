@@ -121,8 +121,15 @@ prove it, Fryksande C I/1 1707-1732 (C0037196), needs a Riksarkivet login; it wo
 also settle whether his sisters Anna I502174 and Annika I504363, both born
 13 Feb 1715, are one person or twins.
 
-Still needs research: Erik Nordin's parents (I504787,
-the owner has his own notes there).
+Nordin, 2026-12-29 (backup `wedin.db.before-nordin`, sources S500645-S500651,
+errors 1 -> 0): Johan Erik Nordin I504787 was born out of wedlock on 9 Jan 1821 to
+the widow Stina Hansdotter I504802 (Natra C/1, image 71), father unknown; now in his
+own family F501177. That he is the Erik Nordin of Hemso is probable, not proven: no
+move after Norrtjarn is found. Nils Pehrsson I504801 was the son of the widow Anna
+Pehrsdotter in Skule (new, I504928), not of the Resele couple F501142; his father's
+full name is unknown. Three more children added, I504929-I504931.
+
+Still needs research: Nils Pehrsson's father, and Erik Nordin between 1834 and 1840.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a
@@ -155,7 +162,7 @@ De Fala marriages, Ohrman, Holm and Torsaker, 2026-12-29 (backup
   Holm's books start in 1748).
 - Erik Jonsson I502007 and Cecilia I502008 were executed 1 June 1675 (Torsaker). His false
   birth is gone. Elin I501248's parents are doubtful; she is not among the 1718 deaths.
-- The last error is Johan Erik Nordin I504787, where the owner has his own notes.
+- The issues page has no errors left (2026-12-29); only warnings remain.
 - Volume ids without the search page: data.riksarkivet.se/api/records?text=<parish> gives
   the archive code, and the OAI-PMH record for that code lists every volume's viewer id.
 

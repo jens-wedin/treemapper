@@ -140,12 +140,28 @@ tree's own text, and Ellen Rode (I500144, I503117), whose "death" read "Aktiv
 three times and daughter Brita I500098 twice; all merged. The death book
 (C0030536 image 184) gives him other parents (F501179), birth 4 Jun 1810, death
 on the night of 24-25 Dec 1860 and a second wife I504934 (F501180).
-Open: his son Lars I500601 (b. 1840) is not in the household, while Lars Olof
-(b. 10 Jun 1843) is missing from the tree; the old parents I500600/I503568 are
-now unconnected. About 67 family pairs look imported twice; some are false
-(F500115/F500547 was separated on purpose). Not found: Stina Johansdotter
-I503413 (alive 1872, Mo) and Eric Hansson Backvall I502603 (alive ~1870,
-Hassela).
+Follow-up (backup `wedin.db.before-forsman-nyberg`, sources S500654-S500658): Lars
+I500601 is Jon's son after all (b. 18 Mar 1840, d. 30 Mar 1840); Lars Olof I504935
+(b. 10 Jun 1843) added; the unconnected old parents I500600/I503568 and F500838
+deleted. The Forsman (F500405) and Nyberg (F500609) families, imported twice, are
+merged. Possible duplicates 307 -> 291. About 65 family pairs still look imported
+twice; some are false (F500115/F500547 was separated on purpose). Not found: Stina
+Johansdotter I503413 (alive 1872, Mo) and Eric Hansson Backvall I502603 (alive
+~1870, Hassela).
+
+Three Voxna families, looked up but NOT yet merged (F500142/F500637,
+F500075/F500616, F500256/F500457). Dates read in the books; C0032443 unless noted:
+- Helena b. 10 Aug 1774 (img 60); Maria b. 1 Feb 1777, one child, so "Maja" is the
+  same person (68); Anna Greta b. 1 Apr 1779 (72); Stina b. 25 Sep 1781, both tree
+  dates wrong (77); Sara b. 8 Apr 1787 (91); Hans Abrahamsson d. 8 Jan 1867
+  (A0017487 img 13).
+- Hans Danielsson b. 28 Nov 1772 (58); Lisa Thomsdotter d. 25 Jan 1813 (C0032444
+  img 158).
+- Henric b. 28 Jan 1732 (Knista C0002030 img 29); Maria/Maja d. 26 Dec 1766 (137);
+  Anna d. 2 May 1795, b. Knista Aug 1740 (167).
+- Unproven: Maria b. 1777's death. Voxna has no entry for her in 1837 or on 19 Oct
+  1860. The Asby burial of 1 Apr 1837 (C0014638 img 260) is an unmarried maid of 59,
+  while ours is said to have married in 1805.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a

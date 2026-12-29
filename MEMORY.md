@@ -199,9 +199,14 @@ to the tree; the first id is not always the survivor:
   8 Oct 1760 was Brita Thomsdotter's I501071.
 - Doubled siblings (backup `wedin.db.before-siblings`, persons 4267 -> 4244) merged in F500203,
   F500446, F500433, F500425, F500623, F500229 and F500189. Mikael, Gregor, Susanna and Simon
-  Gropp keep two birth years each. Not merged, need a church book: Carl Reinhold Hellberg
-  I502574 (31 Jan 1812) / I500826 (1 May 1813), maybe brothers; Anna Werme I502431
-  (13 Sep 1774) against I501637 (18 Aug 1774).
+  Gropp keep two birth years each.
+- Church-book check (backup `wedin.db.before-hellberg-werme`, sources S500694-S500697,
+  persons 4244 -> 4242): Anna Werme I502431 into I501637; Carl Reinhold Hellberg I502574
+  into I500826. His birth date stays uncertain (1 May 1813 from the age at death, Jan 1812
+  in the household book) and no baptism was found in Hedemora, Norrbarke, Soderbarke or
+  Norberg, so do not search those again. Sven Nilsson I500878 (Holm) unlinked from F500427:
+  8 Dec 1639 is another Sven, baptised at Lot, Ostergotland. F500427 is now an unconnected
+  family of six, left in the tree on purpose.
 - Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002

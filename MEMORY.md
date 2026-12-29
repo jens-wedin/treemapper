@@ -121,19 +121,29 @@ Annica Hansdotter 1815, Hindrik 1814, Johan 3 Jan 1847; Hans moved to Norway in
 1811-1821. Birth dates corrected from the books: I503603, I502958, I502373,
 I500239, I501520 and I501328, I504794.
 
-Waiting for the owner's yes (evidence is already cited on each person):
-- Merge: I504517 into I502488 and I504519 into I502492 (father is Johan Hansson
-  I501134, not the infant I501130); I501520 into I501328; I503603 with I503725;
-  I502958, I502959 and I503284 (one Marta, born 17 Dec 1712); I502894 into I501179.
-- Move: I502995-I502997 to their unmarried mother Johanna I502988; I502895 and
-  I502896 to a new mother, Anna Charlotta Carlsdotter (born 8 Jun 1856); I501907
-  and I501908 to Michel Gudmundsson's second wife Kerstin Ersdotter (born 4 Dec
-  1731); I501230 to Eric Ersson and Cajsa Hansdotter; I504695 away from I504689.
-- Split I503153: add her sister Anna Josefina (born 12 Nov 1887), who has the
-  1900 home and the 1908 marriage.
-- Remove facts: I500239 death 1800 (sister I500562's), I502373 baptism 1692,
-  I500497 emigration 1895, I504002 death 1880, I502755 death 1844 (another man's
-  burial), I504267 home 1800-1820, I504261 home 1767, I503609 baptism 1744.
+The owner approved the four groups on 2026-12-29 (backup
+`wedin.db.before-four-groups`, errors 44 -> 19):
+- Merged: I504517 into I502488, I504519 into I502492, I501520 into I501328,
+  I503603 into I503725, I502959 and I503284 into I502958, I502894 into I501179.
+- Moved: I502995-I502997 to their mother Johanna I502988 (F501166); I502895 and
+  I502896 to I502972 (F500697); I501907 and I501908 to the new second wife
+  Kerstin Ersdotter I504901 (F501167); I501230 to the new Eric Ersson I504902 and
+  Cajsa Hansdotter I504903 (F501168); I504695 to her mother only (F501169).
+- Split: Anna Josefina Soderlund I504904 has the 1900 home and 1908 marriage that
+  were on I503153. Eight facts belonging to others were removed.
+
+Left by those merges, for the owner to settle:
+- I501328 now has two husband records (I501327 in F500358, I502883 in F500684)
+  with the same ten children entered twice.
+- I502958 has two sets of parents: Jon Olofsson twice (I502451, I503273) and two
+  mothers (I500889, I501617). The 1712 book names only the father.
+- Differing dates kept side by side: I503725 born 11 (book) or 16 Mar 1787;
+  I502958 born 17 Dec (book) or 4 Apr 1712, died 30 Sep or 30 Dec 1787; I501179
+  born 3 or 13 Apr 1825, died 1895 or 26 Jan 1898.
+- I502894 had been entered as her own son's wife. F500685 now has no wife and only
+  Franz I502897, probably Anders Olof's brother Frans Erik I501374.
+- F501071 (infant I501130 and a nameless wife I504518) and F500336 have no children.
+
 - I503746: the 1843 bride is Greta *Stina*, born 1819; no death on 29 Aug 1819 in
   Skelleftea. Which facts are hers is unclear.
 

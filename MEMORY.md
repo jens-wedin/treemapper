@@ -165,7 +165,7 @@ Seven branches, 2026-12-29 (backup `wedin.db.before-branches`, 75 duplicate peop
 removed, persons 4379 -> 4304, possible duplicates 245 -> 121): branches imported twice,
 with their twice-entered parents, plus Ellen Naslund, Ellen Rode and the parents of
 I500989. Where two copies disagreed both values were kept, so some people now show two
-dates, places or sets of parents. Siblings inside the merged families are still doubled.
+dates, places or sets of parents.
 
 Church books, 2026-12-29 (backup `wedin.db.before-churchbooks`, sources S500673-S500693,
 30 duplicate people removed, persons 4304 -> 4274, possible duplicates 121 -> 74). Written
@@ -197,6 +197,11 @@ to the tree; the first id is not always the survivor:
   Jansson I500289 was three records and four children were doubled; all in F500077 now. Jan
   keeps two birth dates (24 / 28 Jun 1729). Britta Sikainen I503010 keeps an undated death;
   8 Oct 1760 was Brita Thomsdotter's I501071.
+- Doubled siblings (backup `wedin.db.before-siblings`, persons 4267 -> 4244) merged in F500203,
+  F500446, F500433, F500425, F500623, F500229 and F500189. Mikael, Gregor, Susanna and Simon
+  Gropp keep two birth years each. Not merged, need a church book: Carl Reinhold Hellberg
+  I502574 (31 Jan 1812) / I500826 (1 May 1813), maybe brothers; Anna Werme I502431
+  (13 Sep 1774) against I501637 (18 Aug 1774).
 - Left over: F500490 and F500678
   (Werme) are probably one couple. Grundel keeps two deaths (before 1820 / 20 Jul 1859),
   Hans Olofsson two birthplaces. Christina Thomsdotter's husband Henrik Jansson I502002

@@ -149,19 +149,20 @@ twice; some are false (F500115/F500547 was separated on purpose). Not found: Sti
 Johansdotter I503413 (alive 1872, Mo) and Eric Hansson Backvall I502603 (alive
 ~1870, Hassela).
 
-Three Voxna families, looked up but NOT yet merged (F500142/F500637,
-F500075/F500616, F500256/F500457). Dates read in the books; C0032443 unless noted:
-- Helena b. 10 Aug 1774 (img 60); Maria b. 1 Feb 1777, one child, so "Maja" is the
-  same person (68); Anna Greta b. 1 Apr 1779 (72); Stina b. 25 Sep 1781, both tree
-  dates wrong (77); Sara b. 8 Apr 1787 (91); Hans Abrahamsson d. 8 Jan 1867
-  (A0017487 img 13).
-- Hans Danielsson b. 28 Nov 1772 (58); Lisa Thomsdotter d. 25 Jan 1813 (C0032444
-  img 158).
-- Henric b. 28 Jan 1732 (Knista C0002030 img 29); Maria/Maja d. 26 Dec 1766 (137);
-  Anna d. 2 May 1795, b. Knista Aug 1740 (167).
-- Unproven: Maria b. 1777's death. Voxna has no entry for her in 1837 or on 19 Oct
-  1860. The Asby burial of 1 Apr 1837 (C0014638 img 260) is an unmarried maid of 59,
-  while ours is said to have married in 1805.
+Voxna, 2026-12-29 (backup `wedin.db.before-voxna`, sources S500659-S500672, 48
+duplicate people removed, possible duplicates 291 -> 245, which is 126 distinct pairs
+since most are reported from both sides). F500637 folded into F500142, F500616 into
+F500075, F500457 into F500256; also the Per Erik Nyberg (F500053), Warja (F500592) and
+Westberg (F500901) couples, and F500611's four children into F500609.
+- Read each date against a second record. Anna Greta I501757 looked like 1 Apr 1779;
+  page order and her age in the 1862 death book both give 7 Apr.
+- Maria I501755 was four records. Her death, 19 Oct 1860, is unconfirmed: not in Voxna's
+  book. The Asby burial of 1 Apr 1837 was an unmarried maid of 59 and is removed.
+- The wedding of Abraham I500547 was 11 Oct 1767, not April.
+- Left over, not merged: I503116/I500009 (Elin/Ellen Elvira Naslund) with
+  I503117/I500144; I502596/I504017 and I502597/I504018 (parents of I500989);
+  F500131/F500639 (parents of Daniel I500272).
+- Not duplicates: I502396/I502397 and I503569/I503570 are husband and wife.
 
 Raisainen, 2026-12-29 (backup `wedin.db.before-raisainen`, sources S500637-S500638,
 errors 15 -> 12): Ole I504869, Elin I504870 and Kari I504871 moved from F501161 to a

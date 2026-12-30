@@ -494,6 +494,16 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   I503876, born 12 Apr 1761 in Vårberg (C/3 C0001435 img 13, S500821). Umeå: I503606 and Maja Stina I503607, who keep
   only Anna Maria I503597; Maja Stina's own birth and parents are unknown.
 
+**Karl Petter Jonsson's parents** (2026-12-31, backup `before-karl-petter`, S500822-S500828). Hissjön had two boys
+  called Carl Petter in Feb 1814. I503591 (b. 6 Feb) is the son of Jon Andersson I504990 and Johanna Johansdotter
+  I504991, not of Jon Jonsson and Anna Maria Pehrsdotter (their boy was born on the 14th). Family F500851 is deleted;
+  Anna Maria I503597 died a baby on 15 Dec 1793, so Jan Jonsson's real wife is still unknown. Maja Stina I503607 got
+  her birth (1761, day not in the book), her marriage (9 Mar 1788) and parents I504992/I504993. Seven children from a
+  Smart Match left Olof Mattsson's family F500260: Chersten I503818 and Marit I503820 (Nås, book not checked, no
+  parents now) and five Hagans from Foldereid, Norway, now under Ole Hagan I504994, whose name is only inferred.
+  Not added: Pehr Olofsson I503606's parents Olof Persson 1731 and Anna Persdr 1728, and his children Olof 1788,
+  Nils Petter 1790, Johannes 1795, Maja Stina 1797 (Stöcke no. 8, S500828).
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

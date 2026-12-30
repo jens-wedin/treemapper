@@ -316,6 +316,37 @@ viewer opens without one and `scan.py`'s OAI catalogue (`oai-pmh.riksarkivet.se`
 turns a reference code into a volume id. Volumes under 110 years old need a
 login. SvenskaGravar.se covers Säbrå and gives dates for later deaths.
 
+## Night review of the remaining issues (2026-12-30, nothing changed yet)
+
+Read-only: the tree still has 4243 persons, 945 families, 14092 events. These are
+findings waiting for Jens's yes or no.
+
+**Settled in church books** (screenshots 529, 531, 533, 535-538 are saved, not attached):
+
+- *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden
+  C/1 C0033114: image 54, born 17 Dec 1712 in Åsen, father Jon Olofsson; image 32,
+  Jon in Åsen married Sara Svensdotter of Vike in 1711; image 31, Margreta
+  Svensdotter married Olof Vincentsson in Boda 22 Oct 1705. F500764 is therefore wrong.
+- *Eric Werme I501945 = I502844*. Enånger C/3 C0030703 image 173: died 27 May 1781,
+  buried 4 June, born 15 May 1716 (the tree says 19 Feb 1717), parents Hinric
+  Henricsson Werme and Carin Eriksdotter, married 1745, five children: three sons,
+  two daughters. That fits F500678; Jonas I502762 and Cathrina I502761 do not fit.
+- *Peter Eriksson and Maria Eriksdotter are two couples.* Flistad C/4 C0050146
+  image 16: Anders, 9 Oct 1817, mother Anna Maria Arvidsdotter, Råvelsgården. Torsö
+  C/3 C0052940 image 121: Erik, 2 June 1817, mother Maria Eriksdotter, 22, Bromö. So
+  the wife in F500362 is wrong; do not merge I501354's family into F500385.
+- *Lars Larsson's children*: Säbrå C/2 C0033629 image 122, Lars, 10 Mar 1792, mother
+  Christina Olofsdotter. The second wife I504377 was born 1787, so this is the first
+  wife I504384 (d. 1809, F501037). The five after him (1794-1805) follow by date only.
+
+**Looked for and not found:** Jonas Westerström in Ljusdal on 29 Apr or 1 June 1751
+(C0031668 images 80-81; his parents lived in Älvkarleby, look there); Nils Olofsson
+I502545 in Timrå in December 1833 (C0033665 image 14; the theory was 1813 for 1833).
+
+**From the household records already cited:** I500256/I500436, I501224/I501226 and
+I500181/I504102 are each one child, entered once under the grandparents and once
+under the parent.
+
 ## The Jernkrok/Fernlund family (2026-12-28)
 
 Seven pages are saved as S500532-S500538. Merged with the owner's approval

@@ -489,9 +489,10 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
 - 21 children from the same book pages added, I504969-I504989 (backup `wedin.db.before-book-children`, S500819 and
   S500820). Kajsa and Lisa I504988-I504989 are Johannes Olsson I502555's from before Catharina: own family F501199,
   mother unknown.
-- Open: Albrecht, Ingrid, Catharina and Olof (I503881-I503884) belong to Pehr Olsson I504952 and Stina Nilsdotter
-  I504953 in Gryssätter, Tysslinge (S500812), but hang on the Umeå couple I503606/I503607 through a Smart Match.
-  I503607's birth, 12 Apr 1761, is Stina's too. Only their sister Maria was missing.
+- Two Pehr and Stina couples were mixed up by a Smart Match (backup `wedin.db.before-tysslinge`). Tysslinge: Pehr Olsson
+  I504952 and Stina Nilsdotter I504953, with I503881-I503884 moved to them. Stina is the daughter of I503875 and
+  I503876, born 12 Apr 1761 in Vårberg (C/3 C0001435 img 13, S500821). Umeå: I503606 and Maja Stina I503607, who keep
+  only Anna Maria I503597; Maja Stina's own birth and parents are unknown.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

@@ -425,9 +425,19 @@ screenshots 731-737, 739-745, 747-749). Backup `backups/wedin.db.before-multiple
   I502745 and I502743; I502476, I502477, I500777, I501975, I500879.
 - Mikael Gropp I501992 (1645) now gives a new "parents too young" warning: his mother Susanna I502743 is down as
   born 1630, and the parents' marriage as about 1646. Unsourced years, so one of them is probably wrong.
-- Leads: Sara Catarina Berg I502400's parents were the soldier Eric Berg and Stina Ericsdotter in Arbrå, not in
-  the tree. Norrbo reads Ulrica Hedblom I504002's father as "Frans [?] Ol.", the tree has Jonas Olof.
-  Indal A I/9 gives the Nyberg marriage as 22 June 1852, the tree 20 June.
+- Lead: Indal A I/9 gives the Nyberg marriage as 22 June 1852, the tree 20 June.
+
+**More than one death date (2026-12-30).** 16 of 19 cleared (S500766-S500770, screenshots 750, 752-756).
+Backup `backups/wedin.db.before-multiple-deaths`. What is not obvious from the data:
+- Three left open on purpose: Karin Jonsdotter I500779 (about 1710 or 1737; no Holm book found before 1748),
+  Elisabet Valkoinen I502200 (1761 or 1772; not seen in Fryksände F I/1, images 28-30 and 49-50) and Johanna
+  Creutzer I501927 (1902; not in Halmstad F I/3 for August, Steninge C I/6 `00138205` needs a login).
+- Dora Wicklund I504402 rests on the FamilySearch tree, Johan Ludvig Grundel I503914 on logic (a master tailor
+  did not die before 1820). No Filipstad town death book for 1859 was found.
+- Hindrik Werme I502398's death entry of 1745 is a life story: it gave his parents, his birth year and a second
+  wife. It counts 4 children with the first wife and 6 with the second; the tree has only Eric Anders.
+- Hedblom I501368 is Frans Olof in Norrbo A I/11 (pages 126 and 334); the tree had Jonas Olof.
+- Sara Catarina Berg I502400 got her parents, I504955 and I504956 (backup `wedin.db.before-berg-parents`).
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

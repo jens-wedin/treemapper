@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { addFixtures } from './fixtures';
 
 /**
  * e2e must never mutate the real family data.
@@ -34,6 +35,8 @@ export default function globalSetup() {
       fs.copyFileSync(`trees/wedin.db${suffix}`, `.e2e/trees/wedin.db${suffix}`);
     }
   }
+
+  if (fs.existsSync('.e2e/trees/wedin.db')) addFixtures('.e2e/trees/wedin.db');
 
   // Mirrors the real layout, one folder per tree, because that is what the app
   // resolves against — photos loose in the root would simply not be found.

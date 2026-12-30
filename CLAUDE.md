@@ -150,6 +150,8 @@ tell you the answer is implausible. So once the suite is green:
   `e2e/global-setup.ts`) on ports 5199/3199, `workers: 1` because the specs
   share one SQLite file. `/api/health` reports which database is being served
   and a test asserts it is the copy.
+- A test that needs a consistency problem uses the invented people in
+  `e2e/fixtures.ts`, never a real one: the real errors get fixed.
 - It takes ~2 minutes, so it is a verification step rather than a TDD loop. Run
   one spec while iterating: `npx playwright test e2e/sources.spec.ts`.
 - Playwright `.check()`/`.uncheck()` fight React checkboxes driven by URL state.

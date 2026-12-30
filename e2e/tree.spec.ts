@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { FATHER } from './fixtures';
 
 /** Generations and the card toggles now live behind the settings icon. */
 const openSettings = async (page: import('@playwright/test').Page) => {
@@ -254,9 +255,9 @@ test('the person page links to the tree', async ({ page }) => {
 });
 
 test.describe('problem marks', () => {
-  // I503910 has eight problems, one of them an error — a convenient starting point
-  const url = '/tree/I503910?up=1&down=1&view=family';
-  const card = (page: import('@playwright/test').Page) => page.locator('[data-tree-node="I503910"]');
+  // an invented father with four problems, all of them errors
+  const url = `/tree/${FATHER.id}?up=1&down=1&view=family`;
+  const card = (page: import('@playwright/test').Page) => page.locator(`[data-tree-node="${FATHER.id}"]`);
 
   test('are off until asked for, and the choice is remembered', async ({ page }) => {
     await page.goto(url);
@@ -267,7 +268,7 @@ test.describe('problem marks', () => {
     const toggle = page.getByLabel('Show inconsistencies');
     await toggle.check();
     await expect(card(page).locator('[data-issue-severity="error"]')).toBeVisible();
-    await expect(card(page).locator('[data-issue-count="8"]')).toBeVisible();
+    await expect(card(page).locator('[data-issue-count="4"]')).toBeVisible();
 
     // the choice carries to the next visit and to the other views
     await page.reload();
@@ -275,10 +276,10 @@ test.describe('problem marks', () => {
     await expect(toggle).toBeChecked();
     await expect(card(page).locator('[data-issue-severity]')).toBeVisible();
 
-    await page.goto('/wedin/tree/I503910?up=2&view=pedigree');
+    await page.goto(`/wedin/tree/${FATHER.id}?up=2&view=pedigree`);
     await expect(card(page).locator('[data-issue-severity]')).toBeVisible();
 
-    await page.goto('/wedin/tree/I503910?up=2&view=fan');
+    await page.goto(`/wedin/tree/${FATHER.id}?up=2&view=fan`);
     await expect(page.locator('[data-issue-severity]').first()).toBeVisible();
   });
 
@@ -289,7 +290,7 @@ test.describe('problem marks', () => {
     await expect(card(page).locator('[data-issue-severity]')).toBeVisible();
 
     // a screen reader gets the same message the dot gives the eye
-    await expect(card(page)).toHaveAttribute('aria-label', /8 inconsistencies: .+/);
+    await expect(card(page)).toHaveAttribute('aria-label', /4 inconsistencies: .+/);
 
     await openSettings(page);
 
@@ -314,7 +315,7 @@ test.describe('problem marks', () => {
     const group = panel.getByRole('listitem').filter({ hasText: 'Child born after a parent died' });
     await expect(group).toHaveCount(1);
     await expect(group).toContainText('(4)');
-    await expect(group).toContainText('after their father Franz Joseph Grundel died in 1840');
+    await expect(group).toContainText(`after their father ${FATHER.name} died in ${FATHER.died}`);
 
     // a person with no problems gets no section
     await page.goto('/wedin/tree/I500001?up=1&down=1&view=family');
@@ -327,15 +328,15 @@ test.describe('problem marks', () => {
     await page.goto(url);
     await openSettings(page);
     await page.getByLabel('Show inconsistencies').check();
-    await expect(card(page).locator('[data-issue-count="8"]')).toBeVisible();
+    await expect(card(page).locator('[data-issue-count="4"]')).toBeVisible();
 
-    // dismiss one of the eight, as the queue would
+    // dismiss one of the four, as the queue would
     const queue = await (await page.request.get('/api/issues?limit=500')).json();
-    const mine = queue.items.find((i: { personIds: string[] }) => i.personIds.includes('I503910'));
+    const mine = queue.items.find((i: { personIds: string[] }) => i.personIds.includes(FATHER.id));
     await page.request.post('/api/issues/dismiss', { data: { fingerprint: mine.fingerprint } });
 
     await page.reload();
-    await expect(card(page).locator('[data-issue-count="7"]')).toBeVisible();
+    await expect(card(page).locator('[data-issue-count="3"]')).toBeVisible();
   });
 });
 

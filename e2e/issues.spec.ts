@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { FATHER } from './fixtures';
 
 // Mutating tests — these run against the .e2e.db copy (see e2e/global-setup.ts).
 test.skip(!fs.existsSync('trees/wedin.db'), 'trees/wedin.db is missing — run npm run import first');
@@ -125,8 +126,8 @@ test('Home shows the consistency scoreboard', async ({ page }) => {
 });
 
 test('the person page ends with that person\'s problems', async ({ page }) => {
-  // I503910 has four children born after his own death, plus more problems
-  await page.goto('/wedin/person/I503910');
+  // an invented father with four children born after his own death
+  await page.goto(`/wedin/person/${FATHER.id}`);
   const section = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Inconsistencies' }) });
   await expect(section).toBeVisible();
 
@@ -138,7 +139,7 @@ test('the person page ends with that person\'s problems', async ({ page }) => {
   const group = section.getByRole('listitem').filter({ hasText: 'Child born after a parent died' });
   await expect(group).toHaveCount(1);
   await expect(group).toContainText('(4)');
-  await expect(group).toContainText('after their father Franz Joseph Grundel died in 1840');
+  await expect(group).toContainText(`after their father ${FATHER.name} died in ${FATHER.died}`);
 
   // and no heading at all for somebody with nothing flagged
   await page.goto('/wedin/person/I500001');

@@ -362,13 +362,15 @@ and pictures):
   I504941 at Långvind, not Eric Enlund. Two mothers: Karin Pädersdotter I504942 (1743)
   and Margeta Larsdotter I504943 (1747, 1749). That it is one and the same Erich with
   two wives is likely, not proven.
-- Daniel Olofsson I503728 and Johan Johansson I501857 unlinked from impossible parents;
-  their real parents are not looked up (Daniel: try Skinnskatteberg, 1729).
+- Daniel Olofsson I503728 and Johan Johansson I501857 unlinked from impossible parents.
+  Daniel's real ones, Olof Svensson I504944 + Elisabet Jacobsdotter I504945 of Fantbo,
+  come from Skinnskatteberg C/4 image 34 (S500725; backup `before-daniel-parents`);
+  he had been given a Skellefteå couple of the same names. Johan's are not looked up.
+- The undated Gustaf Larsson I504105 merged into I504101 (backup `before-gustaf-larsson`).
 
 Still open: Jon Jonsson I503600 was not born in 1752; his parents F500859 fit, but
 Arnäs has a gap in births from June 1782 to Feb 1786. I501223's parents need a login
-(Harmånger C I/10). F500961 is an undated marriage of I500176 to a nameless-looking
-second Gustaf Larsson I504105, probably the same man as I504101.
+(Harmånger C I/10).
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

@@ -415,6 +415,20 @@ I501900 (1796-1840) and I501421 (born about 1818). Do not merge them.
 Four sibling warnings remain: Gropp (Danzig/Wunsiedel), Creutzer (Norway), Beck/Vaill (Illinois),
 and one pair only the family can settle. F500647's marriage needs Gnarp E I/4 (login).
 
+**More than one birth date (2026-12-30).** All 45 cleared; 15 people settled in church books (S500749-S500765,
+screenshots 731-737, 739-745, 747-749). Backup `backups/wedin.db.before-multiple-births`. What is not obvious from the data:
+- Erik Olof Nyberg was two brothers: I504691 is the one born 1865, I504954 the one who died aged 6 in 1858.
+- Catharina I500295 moved from Anna Thomsdotter (F500077) to the first wife I504357 (F501023), because the
+  father's death entry gives 7 children with the first wife and 10 with Anna. Six of the first wife's seven
+  children are still missing from the tree.
+- No book found, so judgement calls with the other value in the person's note: the Gropps I501992, I501986,
+  I502745 and I502743; I502476, I502477, I500777, I501975, I500879.
+- Mikael Gropp I501992 (1645) now gives a new "parents too young" warning: his mother Susanna I502743 is down as
+  born 1630, and the parents' marriage as about 1646. Unsourced years, so one of them is probably wrong.
+- Leads: Sara Catarina Berg I502400's parents were the soldier Eric Berg and Stina Ericsdotter in Arbrå, not in
+  the tree. Norrbo reads Ulrica Hedblom I504002's father as "Frans [?] Ol.", the tree has Jonas Olof.
+  Indal A I/9 gives the Nyberg marriage as 22 June 1852, the tree 20 June.
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

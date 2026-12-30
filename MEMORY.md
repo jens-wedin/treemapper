@@ -330,12 +330,22 @@ into Sophia I503599; Johan August Lund I501346 unlinked from Peter Eriksson's fa
 F500362 (he stays Beata's husband, F500361, parents unknown); the Bromö residence
 1856-62 and its household citation moved from Peter I501353 to Petter I501428.
 
-Still open: Sophia I503599 has births 25 and 28 May 1784 and a baptism 25 May (check
-the Umeå landsförsamling birth book); Petter I501428 is born 27 May 1786 and dead 18
-Nov 1861 in the tree, but 24 May and 10 Nov in the household record; Jonas Werme
-I502762 fits no fifth child; Sara Catarina Berg born 1726 or 1727; Jonas Westerstrom
-born 29 Apr or 1 June 1751; Svea Maria I500182 (3 Apr 1889) and I504103 (31 July 1889)
-are probably one. F500715 is an empty family left under Per Persson Mellberg.
+Then 31 groups of duplicates merged (backup `backups/wedin.db.before-31-duplicates`,
+4196 -> 4164 persons, 931 -> 926 families): one record per person, one event per date.
+Anna Elisabet Werme I502807 is now only under Erik Werme + Lisa Lindberg; the nameless
+husbands I501242/I501246 of Lisa Jönsdotter I500761 were folded into Jöns Mårtensson
+I500760 (a third, I501244 with child I501243, is left). Sources S500713-S500715:
+Sophia I503599 baptised 25 May 1784, birth day unreadable (28 May removed); Petter
+I501428 born 27 May 1786 in Karlskoga, died 18 Nov 1861 (the household record's 24 May
+and 10 Nov are wrong), parents Eric Ersson I504937 and Annika Pehrsdotter I504938 added.
+
+Left apart: Anders Hansson I501135/I503842 (same birth 24 Mar 1737, deaths in Grebbestad
+Dec 1807 and Ore Mar 1807); I500042/I500475 (same birth date, perhaps twins, ask Jens).
+
+Still open: Jonas Werme I502762 fits no fifth child; Sara Catarina Berg born 1726 or
+1727; Jonas Westerstrom born 29 Apr or 1 June 1751; Svea Maria I500182 (3 Apr 1889) and
+I504103 (31 July 1889) are probably one. F500715 is an empty family left under Per
+Persson Mellberg.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

@@ -345,9 +345,30 @@ Left apart: Anders Hansson I501135/I503842 (same birth 24 Mar 1737, deaths in Gr
 Dec 1807 and Ore Mar 1807).
 
 Still open: Jonas Werme I502762 fits no fifth child; Sara Catarina Berg born 1726 or
-1727; Jonas Westerstrom born 29 Apr or 1 June 1751; Svea Maria I500182 (3 Apr 1889) and
+1727; Jonas Westerstrom (since settled, below); Svea Maria I500182 (3 Apr 1889) and
 I504103 (31 July 1889) are probably one. F500715 is an empty family left under Per
 Persson Mellberg.
+
+Then eight corrections from the birth books (backup `backups/wedin.db.before-eight-fixes`,
+4161 -> 4163 persons, 925 -> 928 families, sources S500716-S500724 with transcriptions
+and pictures):
+- Nils Einar Winlöf I501039 is Gerda Kristina's (I501038) son, no father named.
+- Oskar Albin Hugo I500197 merged into I500163; Svea Maria I500182 into I504103 (born
+  31 July 1889); nameless I500180 into I500176, and the then empty F500059 deleted.
+- Jonas Westerström I501166 born 1 June 1751 at Västanån, Älvkarleby, not Ljusdal.
+- Karl Johan I501505 and Frans Ludvig Samuelsson I501504 (born 1868) are brothers;
+  new parents I504939 + I504940 (her birth, abt 1840, comes from her stated ages).
+- Jonas, Lars and Erik I500472-I500474 belong to the works shoemaker Erich Jonsson
+  I504941 at Långvind, not Eric Enlund. Two mothers: Karin Pädersdotter I504942 (1743)
+  and Margeta Larsdotter I504943 (1747, 1749). That it is one and the same Erich with
+  two wives is likely, not proven.
+- Daniel Olofsson I503728 and Johan Johansson I501857 unlinked from impossible parents;
+  their real parents are not looked up (Daniel: try Skinnskatteberg, 1729).
+
+Still open: Jon Jonsson I503600 was not born in 1752; his parents F500859 fit, but
+Arnäs has a gap in births from June 1782 to Feb 1786. I501223's parents need a login
+(Harmånger C I/10). F500961 is an undated marriage of I500176 to a nameless-looking
+second Gustaf Larsson I504105, probably the same man as I504101.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

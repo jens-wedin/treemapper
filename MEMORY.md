@@ -396,9 +396,9 @@ persons, 932 -> 934 families, sources S500734-S500738):
   Lars Kindberg, Erik Källman, Lars Hultberg.
 - The check itself was wrong for ranges: it now uses the latest birth year the date allows,
   which cleared four warnings about "BET 1600 AND 1699" parents.
-**Five tests in `e2e/issues.spec.ts` fail because the data was cleaned**, not because of code:
-they expect undismissed "Logical error" cards and problems on I503910, and all 8 errors are
-now dismissed. They need fixture data of their own.
+The three confirmed fathers are dismissed with a note naming the book. The e2e tests about
+problems no longer lean on real errors: `e2e/fixtures.ts` adds invented people (I9900xx) to
+the `.e2e/` copy, because nine tests broke once the real ones had been cleaned up.
 
 Still open: Olof Nilsson I503511 (1704, mother would be 57), Pehr Berglund I503594 (father's
 1752 is wrong), Lars Helmer Persson I504633 (no parish), Carl Ludvig Bertling I503891 (Norway).

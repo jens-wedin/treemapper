@@ -372,6 +372,20 @@ Still open: Jon Jonsson I503600 was not born in 1752; his parents F500859 fit, b
 Arnäs has a gap in births from June 1782 to Feb 1786. I501223's parents need a login
 (Harmånger C I/10).
 
+Then six of the remaining "parents too young" children (backup
+`backups/wedin.db.before-young-parents`, 4164 -> 4168 persons, 928 -> 932 families,
+sources S500726-S500733):
+- Sigfrid Nikolaus Nyberg I504461 merged into I502069: born 1899, not 1889.
+- Vilhelmina Amanda I502019 born 1844, Wilhelm Wassberg I502016 born 1820 (parents
+  I504946 + I504947 added); Christina Mathilda I502018 has no named father.
+- Lars Pehrsson I503412 born 1804. Martha, Jacob, Brita and Katharina (I503825-I503827,
+  I503690) are Olof Jacobsson's (I504948); for Brita and Katharina that is inferred.
+- Nils Olofsson I503817 belongs to an Ekshärad couple, I504949 + I504950.
+
+What is left cannot be checked in birth books: seven people born 1600-1645, Jan Jansson
+I500988 (Knista's start in 1769), Ingrid Karlsdotter I502928 (no birthplace). Mikael and
+Gregorius Gropp (I501992, I501986) each carry a second, later birth year that would fit.
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

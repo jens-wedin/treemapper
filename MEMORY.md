@@ -324,13 +324,18 @@ merged. 4243 -> 4198 persons, 945 -> 931 families, sources S500706-S500712 with
 transcriptions and page pictures. I501354 was renamed from Maria Eriksdotter to Anna
 Maria Arvidsdotter. Merging kept one event per date and left real conflicts in place.
 
-Still open: Cathrina Werme I502761 (baptised 1 Aug 1746) is surely Karin I502760
-(born 29 July 1746), and Jonas I502762 fits no fifth child; Sara Catarina Berg born
-1726 or 1727; Jonas Westerstrom born 29 Apr or 1 June 1751; Johan August Lund I501346
-is Beata's husband but is listed as Peter Eriksson's son; Peter I501353 carries a
-Bromo residence that belongs to the other Petter I501428; Svea Maria I500182 (3 Apr
-1889) and I504103 (31 July 1889) are probably one; Sofia Jacobsdotter I503765 = I503599.
-F500715 is an empty family left under Per Persson Mellberg.
+Applied afterwards (backup `backups/wedin.db.before-werme-lund`, 4198 -> 4196 persons):
+Cathrina Werme I502761 merged into Karin I502760; Sofia Jacobsdotter I503765 merged
+into Sophia I503599; Johan August Lund I501346 unlinked from Peter Eriksson's family
+F500362 (he stays Beata's husband, F500361, parents unknown); the Bromö residence
+1856-62 and its household citation moved from Peter I501353 to Petter I501428.
+
+Still open: Sophia I503599 has births 25 and 28 May 1784 and a baptism 25 May (check
+the Umeå landsförsamling birth book); Petter I501428 is born 27 May 1786 and dead 18
+Nov 1861 in the tree, but 24 May and 10 Nov in the household record; Jonas Werme
+I502762 fits no fifth child; Sara Catarina Berg born 1726 or 1727; Jonas Westerstrom
+born 29 Apr or 1 June 1751; Svea Maria I500182 (3 Apr 1889) and I504103 (31 July 1889)
+are probably one. F500715 is an empty family left under Per Persson Mellberg.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
@@ -341,7 +346,7 @@ F500715 is an empty family left under Per Persson Mellberg.
 - *Eric Werme I501945 = I502844*. Enånger C/3 C0030703 image 173: died 27 May 1781,
   buried 4 June, born 15 May 1716 (the tree says 19 Feb 1717), parents Hinric
   Henricsson Werme and Carin Eriksdotter, married 1745, five children: three sons,
-  two daughters. That fits F500678; Jonas I502762 and Cathrina I502761 do not fit.
+  two daughters. That fits F500678; Jonas I502762 does not fit (Cathrina I502761 was Karin).
 - *Peter Eriksson and Maria Eriksdotter are two couples.* Flistad C/4 C0050146
   image 16: Anders, 9 Oct 1817, mother Anna Maria Arvidsdotter, Råvelsgården. Torsö
   C/3 C0052940 image 121: Erik, 2 June 1817, mother Maria Eriksdotter, 22, Bromö. So

@@ -334,13 +334,15 @@ Then 31 groups of duplicates merged (backup `backups/wedin.db.before-31-duplicat
 4196 -> 4164 persons, 931 -> 926 families): one record per person, one event per date.
 Anna Elisabet Werme I502807 is now only under Erik Werme + Lisa Lindberg; the nameless
 husbands I501242/I501246 of Lisa Jönsdotter I500761 were folded into Jöns Mårtensson
-I500760 (a third, I501244 with child I501243, is left). Sources S500713-S500715:
+I500760. Afterwards (backup `wedin.db.before-lisbetha-irma`, 4161 persons) the third,
+I501244, went the same way, and Lisbetha I501243 into I501834 and I500475 into I500042
+(one person, confirmed by Jens). Sources S500713-S500715:
 Sophia I503599 baptised 25 May 1784, birth day unreadable (28 May removed); Petter
 I501428 born 27 May 1786 in Karlskoga, died 18 Nov 1861 (the household record's 24 May
 and 10 Nov are wrong), parents Eric Ersson I504937 and Annika Pehrsdotter I504938 added.
 
 Left apart: Anders Hansson I501135/I503842 (same birth 24 Mar 1737, deaths in Grebbestad
-Dec 1807 and Ore Mar 1807); I500042/I500475 (same birth date, perhaps twins, ask Jens).
+Dec 1807 and Ore Mar 1807).
 
 Still open: Jonas Werme I502762 fits no fifth child; Sara Catarina Berg born 1726 or
 1727; Jonas Westerstrom born 29 Apr or 1 June 1751; Svea Maria I500182 (3 Apr 1889) and

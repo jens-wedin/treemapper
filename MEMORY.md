@@ -316,12 +316,23 @@ viewer opens without one and `scan.py`'s OAI catalogue (`oai-pmh.riksarkivet.se`
 turns a reference code into a volume id. Volumes under 110 years old need a
 login. SvenskaGravar.se covers Säbrå and gives dates for later deaths.
 
-## Night review of the remaining issues (2026-12-30, nothing changed yet)
+## Night review of the remaining issues (2026-12-30)
 
-Read-only: the tree still has 4243 persons, 945 families, 14092 events. These are
-findings waiting for Jens's yes or no.
+Approved and applied the same day (backup `backups/wedin.db.before-night-review`):
+the four church-book fixes below, seven doubled families and three grandchildren
+merged. 4243 -> 4198 persons, 945 -> 931 families, sources S500706-S500712 with
+transcriptions and page pictures. I501354 was renamed from Maria Eriksdotter to Anna
+Maria Arvidsdotter. Merging kept one event per date and left real conflicts in place.
 
-**Settled in church books** (screenshots 529, 531, 533, 535-538 are saved, not attached):
+Still open: Cathrina Werme I502761 (baptised 1 Aug 1746) is surely Karin I502760
+(born 29 July 1746), and Jonas I502762 fits no fifth child; Sara Catarina Berg born
+1726 or 1727; Jonas Westerstrom born 29 Apr or 1 June 1751; Johan August Lund I501346
+is Beata's husband but is listed as Peter Eriksson's son; Peter I501353 carries a
+Bromo residence that belongs to the other Petter I501428; Svea Maria I500182 (3 Apr
+1889) and I504103 (31 July 1889) are probably one; Sofia Jacobsdotter I503765 = I503599.
+F500715 is an empty family left under Per Persson Mellberg.
+
+**Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden
   C/1 C0033114: image 54, born 17 Dec 1712 in Åsen, father Jon Olofsson; image 32,

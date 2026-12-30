@@ -453,6 +453,23 @@ screenshots 759, 765-770, 772-776, 778. Backup `backups/wedin.db.before-hindrik-
 - The 12 left have no book that settles them. Gunnilbo starts in 1660, no Knista book was found for 1704-1709, and
   Nils Olofsson I502545 (1813, probably 1833) is not in Timrå in December 1833.
 
+**Births without a date**, 2026-12-30 (backup `wedin.db.before-undated-births`, sources S500784-S500796, 38
+pictures, screenshots 779-801). 59 -> 45 `birth-without-date`, 345 -> 331 warnings. Ten got a date, four were duplicates.
+- Dated: I500495, I500496, I500839, I502324-I502326, I503232 (obituary), I503484 (day 28-30 Nov is hard to read),
+  I504294, and I504642 (year only: the month is lost in the page edge).
+- Merged: I500840 into I503340, I503983 into I501178, I504099 into I501669, I504100 into I501671.
+- Added Anna Strandberg I504966, born and died 1 Nov 1834. Anna Johansdotter I502459 is 26 Aug 1739, very likely;
+  the Knista book does not name the mother.
+- Ulrika Grundel I503482 is not among the seven children of I503480/I502425 born 1827-1840 in Torsö (C0052940,
+  C0052941). She may be the mother entered twice, or Georg Wilhelm Grundel's Ulrica, born 8 Jan 1836.
+- Susanna Gropp I501991: the burial of 4 Jul 1742 (C0009123 img 57) is "Eric Stockhus hustru", 65, which would put
+  her birth after her father's death. Not used.
+- Isaac, Brita and Anders Jansson I502645-I502647 are not on the Knista pages read for 1738 to early 1741
+  (C0002030); Voxna starts in 1759.
+- Not looked up: I501997, I500438, I500439. The rest are placeholders, too early, or have nothing to search on.
+- Riksarkivet's census search asks for a robot check; the page viewer does not. Hudiksvall birth entries give the
+  household book page (`Hf. p.`), which is the quick way to a whole family.
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

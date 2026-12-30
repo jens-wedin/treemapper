@@ -471,17 +471,18 @@ pictures, screenshots 779-801). 59 -> 45 `birth-without-date`, 345 -> 331 warnin
   household book page (`Hf. p.`), which is the quick way to a whole family.
 
 **People without a birth entry**, 2026-12-30 (backup `wedin.db.before-births-261`, sources S500797-S500816, 67
-pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 319 warnings (7 are new `alive-too-old`).
+pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
 - Births added to 17: I501354, I502084, I502555, I502556, I502803, I502804, I503927, I504117, I504118, I504275,
   I504889, I504939, I504953; year only for I501834, I502938 (baptism only), I503926 and I504952.
 - I502632 is 11 Jan 1833 and I504940 16 Sep 1839. I502060 merged into I502059. Anders Winlöf I500953 died 28 May 1855.
 - Ten burial dates moved out of the place text. I501542 "Midsommardagen 1692" is 24 June. I504851 was buried 14 Sep
   1712 but has a death of 11 Mar 1712: unresolved. I502938's death, 24 Apr 1737, is the burial date in the book.
-- Anna Stina I501276 has the wrong parents (I501726, I501727, from an index hit for a girl in Ovansjö). Nianfors C/1
-  says Erik Ersson and Lisa Palm in Näcksjö. Not changed yet.
+- Anna Stina I501276 had the wrong parents, from an index hit for a girl in Ovansjö. Nianfors C/1 says Erik Ersson and
+  Lisa Palm in Näcksjö. I501726 and I501727 were renamed to them, because there is no audited way to delete a person.
 - Chersten I503818 and Marit I503820 (Nås) and the Foldereid children in the same family look wrongly linked.
-- Hans Wiklander I504951 found, not added yet: Hans Petter, born 7 May 1834 in Wike, Stigsjö (C/4 C0033529 img 37;
-  household A I/6 C0033521 img 223). Parents Gudmund Ersson (13 Apr 1794 - 16 Jun 1863) and Stina Brita Hansdotter.
+- Hans Petter Wiklander I504951, born 7 May 1834 in Wike, Stigsjö (S500817 C/4 C0033529 img 37; S500818 household
+  A I/6 C0033521 img 223). Parents added: Gudmund Ersson I504967 (13 Apr 1794 - 16 Jun 1863), Stina Brita Hansdotter
+  I504968. His siblings Ingrid Märta and Olof (9 Nov 1835) are not in the tree. Backup `wedin.db.before-wiklander-palm`.
 - Not found: Eric Ersson I504902 (Häverö A I/7a and
   A I/8, not on the Västernäs pages read); the Nyland family I500675 (not in Indal A I/4). Karin Källman is not in Bjuråker C/3.
 - About 69 have nothing to search on. The same book pages list siblings missing from the tree in the Tysslinge,

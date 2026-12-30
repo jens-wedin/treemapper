@@ -347,11 +347,16 @@ export function detectIssues(db: Db, opts: DetectOptions = {}): Issue[] {
             add('parents-too-young', 'warning',
               { parent: name(parentId), age: gap, child: name(childId), childBirth: cby },
               [parentId, childId], [gap, cby]);
-          } else if (gap >= PARENT_MAX_GAP) {
-            add('parent-too-old', 'warning',
-              { parent: name(parentId), age: gap, child: name(childId), childBirth: cby },
-              [parentId, childId], [gap, cby]);
           }
+        }
+        // Too old only if it holds for the latest birth the date allows: a parent
+        // born "BET 1600 AND 1699" may be 38 in 1737, not certainly 137.
+        const latestParentBirth = birthSpan(parentId).end;
+        if (latestParentBirth != null && cby - latestParentBirth >= PARENT_MAX_GAP) {
+          const age = cby - latestParentBirth;
+          add('parent-too-old', 'warning',
+            { parent: name(parentId), age, child: name(childId), childBirth: cby },
+            [parentId, childId], [age, cby]);
         }
       }
     }

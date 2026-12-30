@@ -185,6 +185,22 @@ describe('detectIssues — age warnings', () => {
     expect(of(issues, 'parent-too-old')).toHaveLength(1); // 90 years
   });
 
+  it('counts a parent\'s age from the latest year a birth range allows', () => {
+    // 1600–1699 allows a parent of 38, so nothing is certain about the age.
+    person('VID', { sex: 'M' }); event('VID', 'BIRT', 'BET 1600 AND 1699');
+    // Open-ended: born some time after 1650, which could be any later year.
+    person('OPPEN', { sex: 'F' }); event('OPPEN', 'BIRT', 'AFT 1650');
+    human('BARN', 1737, null);
+    family('F1', 'VID', 'OPPEN', ['BARN']);
+    // Even the last year of this range leaves 87 years between them.
+    person('SMAL', { sex: 'M' }); event('SMAL', 'BIRT', 'BET 1640 AND 1650');
+    human('BARN2', 1737, null);
+    family('F2', 'SMAL', null, ['BARN2']);
+    const hits = of(run(), 'parent-too-old');
+    expect(hits.map(i => i.personIds)).toEqual([['SMAL', 'BARN2']]);
+    expect(hits[0].params.age).toBe(87);
+  });
+
   it('siblings born close together — full dates required, twins excepted', () => {
     person('A'); event('A', 'BIRT', '30 DEC 1934');
     person('B'); event('B', 'BIRT', '1 JUN 1935');   // 153 dagar → flaggas

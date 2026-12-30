@@ -403,6 +403,18 @@ the `.e2e/` copy, because nine tests broke once the real ones had been cleaned u
 Still open: Olof Nilsson I503511 (1704, mother would be 57), Pehr Berglund I503594 (father's
 1752 is wrong), Lars Helmer Persson I504633 (no parish), Carl Ludvig Bertling I503891 (Norway).
 
+**Siblings too close and married too young** (backup `before-siblings-married`, sources
+S500739-S500748): Kerstin Eriksdotter I501689 born 7 Jan 1745, Anna Fernlund I502438 24 Nov 1789;
+Margreta/Karin I502607/I502608 (now Ersdotter) and Olof/Matts Hansson I502273/I502274 are twins.
+Nils Persson I503880 moved to new parents I504952 + I504953 (Tysslinge). Elna Westman I500167 is
+1909 and Hertha I501446 "AFT 1911", both from household book AIIa:5 p. 1526; the birth entries were
+not found. Anders Persson I501713 and Lars Valkoinen I502194 were unlinked and have no parents.
+Impossible dates removed, old values kept in notes: births of Susanna Gropp I501991 and Anders
+I501897, marriages F500276 and F500647. Erik Källman I501420 had two wives called Anna Larsdotter:
+I501900 (1796-1840) and I501421 (born about 1818). Do not merge them.
+Four sibling warnings remain: Gropp (Danzig/Wunsiedel), Creutzer (Norway), Beck/Vaill (Illinois),
+and one pair only the family can settle. F500647's marriage needs Gnarp E I/4 (login).
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

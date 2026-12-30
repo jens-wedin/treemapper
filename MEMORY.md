@@ -424,7 +424,8 @@ screenshots 731-737, 739-745, 747-749). Backup `backups/wedin.db.before-multiple
 - No book found, so judgement calls with the other value in the person's note: the Gropps I501992, I501986,
   I502745 and I502743; I502476, I502477, I500777, I501975, I500879.
 - Mikael Gropp I501992 (1645) now gives a new "parents too young" warning: his mother Susanna I502743 is down as
-  born 1630, and the parents' marriage as about 1646. Unsourced years, so one of them is probably wrong.
+  born 1630, and the parents' marriage as about 1646. Her burial entry supports 1630, so his 1645 is
+  the doubtful one.
 - Lead: Indal A I/9 gives the Nyberg marriage as 22 June 1852, the tree 20 June.
 
 **More than one death date (2026-12-30).** 16 of 19 cleared (S500766-S500770, screenshots 750, 752-756).
@@ -435,9 +436,22 @@ Backup `backups/wedin.db.before-multiple-deaths`. What is not obvious from the d
 - Dora Wicklund I504402 rests on the FamilySearch tree, Johan Ludvig Grundel I503914 on logic (a master tailor
   did not die before 1820). No Filipstad town death book for 1859 was found.
 - Hindrik Werme I502398's death entry of 1745 is a life story: it gave his parents, his birth year and a second
-  wife. It counts 4 children with the first wife and 6 with the second; the tree has only Eric Anders.
+  wife. It counts 4 children with the first wife and 6 with the second; six more were added
+  afterwards, see the next section.
 - Hedblom I501368 is Frans Olof in Norrbo A I/11 (pages 126 and 334); the tree had Jonas Olof.
 - Sara Catarina Berg I502400 got her parents, I504955 and I504956 (backup `wedin.db.before-berg-parents`).
+
+**Hindrik Werme's children and the last "parents too young" (2026-12-30).** Sources S500771-S500783,
+screenshots 759, 765-770, 772-776, 778. Backup `backups/wedin.db.before-hindrik-children`. 346 -> 345 warnings.
+- Six children added, I504960-I504965. Enånger C/2 was read for October 1714 - March 1745; two sons and a daughter
+  of the second marriage are not there. Päder I504962 is uncertain: the book calls his mother Karin Jonsdotter.
+  Another Hindrich Werme in the same book is Hindrich Olofsson, married to Karin Michelsdotter.
+- Eric Anders Werme I501945 is back to 19 February 1717, from the birth book; 1716 came from his death entry.
+- Karl Jonsson Dresk I502926 and his wife I502927 are "before 1692", an estimate: he was a godparent in 1706.
+- The baptism of 20 May 1666 belonged to Gert Gropp, not Mikael. Susanna I502743 is called the widow of *Simon*
+  Gropp in 1680; Simon was probably her son.
+- The 12 left have no book that settles them. Gunnilbo starts in 1660, no Knista book was found for 1704-1709, and
+  Nils Olofsson I502545 (1813, probably 1833) is not in Timrå in December 1833.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

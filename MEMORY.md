@@ -386,6 +386,23 @@ What is left cannot be checked in birth books: seven people born 1600-1645, Jan 
 I500988 (Knista's start in 1769), Ingrid Karlsdotter I502928 (no birthplace). Mikael and
 Gregorius Gropp (I501992, I501986) each carry a second, later birth year that would fit.
 
+Then the "parent too old" list (backup `backups/wedin.db.before-old-parents`, 4168 -> 4169
+persons, 932 -> 934 families, sources S500734-S500738):
+- Gustaf Elof Ossian Hammarstedt I502391 is Selma Matilda's (I502389) son, no named father.
+- Gudmund Wiklander I501283 is the son of Hans Wiklander I504951 and, by inference (age,
+  godmother, her married name), Anna Catharina I504595 -- not of her parents.
+- Sara Kindberg I502182 born 22 Feb 1791; Erik Olof Källman I501891 born 7 Sep 1856.
+- Fathers of about 66 confirmed in the books, so these warnings are real but harmless:
+  Lars Kindberg, Erik Källman, Lars Hultberg.
+- The check itself was wrong for ranges: it now uses the latest birth year the date allows,
+  which cleared four warnings about "BET 1600 AND 1699" parents.
+**Five tests in `e2e/issues.spec.ts` fail because the data was cleaned**, not because of code:
+they expect undismissed "Logical error" cards and problems on I503910, and all 8 errors are
+now dismissed. They need fixture data of their own.
+
+Still open: Olof Nilsson I503511 (1704, mother would be 57), Pehr Berglund I503594 (father's
+1752 is wrong), Lars Helmer Persson I504633 (no parish), Carl Ludvig Bertling I503891 (Norway).
+
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 
 - *Marta Jonsdotter I502958* belongs only to F500494 (Jon Olofsson + Sara). Liden

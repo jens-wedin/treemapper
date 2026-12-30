@@ -482,11 +482,16 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
 - Chersten I503818 and Marit I503820 (Nås) and the Foldereid children in the same family look wrongly linked.
 - Hans Petter Wiklander I504951, born 7 May 1834 in Wike, Stigsjö (S500817 C/4 C0033529 img 37; S500818 household
   A I/6 C0033521 img 223). Parents added: Gudmund Ersson I504967 (13 Apr 1794 - 16 Jun 1863), Stina Brita Hansdotter
-  I504968. His siblings Ingrid Märta and Olof (9 Nov 1835) are not in the tree. Backup `wedin.db.before-wiklander-palm`.
+  I504968. Backup `wedin.db.before-wiklander-palm`.
 - Not found: Eric Ersson I504902 (Häverö A I/7a and
   A I/8, not on the Västernäs pages read); the Nyland family I500675 (not in Indal A I/4). Karin Källman is not in Bjuråker C/3.
-- About 69 have nothing to search on. The same book pages list siblings missing from the tree in the Tysslinge,
-  Harmånger, Ljustorp, Flistad, Torsö and Laxarby families.
+- About 69 have nothing to search on.
+- 21 children from the same book pages added, I504969-I504989 (backup `wedin.db.before-book-children`, S500819 and
+  S500820). Kajsa and Lisa I504988-I504989 are Johannes Olsson I502555's from before Catharina: own family F501199,
+  mother unknown.
+- Open: Albrecht, Ingrid, Catharina and Olof (I503881-I503884) belong to Pehr Olsson I504952 and Stina Nilsdotter
+  I504953 in Gryssätter, Tysslinge (S500812), but hang on the Umeå couple I503606/I503607 through a Smart Match.
+  I503607's birth, 12 Apr 1761, is Stina's too. Only their sister Maria was missing.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

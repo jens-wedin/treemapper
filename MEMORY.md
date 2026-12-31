@@ -572,15 +572,18 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   14 Apr 1857 (looks like Gideå, 1010044); A I/8 p. 45 (Jonas), p. 59 (Cathrina Sophia), p. 505 (Sara Maglena).
   Next cluster Umeå lfs: Håkan's children in Överboda I503699-I503712. I503699 Jakob b. 1733 and I503703 Margareta b. 1738 have
   younger siblings of the same name, so look for their deaths before Sep 1740 and Nov 1746.
-  Umeå lfs C/1 is C0034531 (1733 deaths img 185, 1734 img 186), C/2 is C0034532 (births 1738 img 52; deaths 1736 img 201,
-  1737 img 203, 1738 img 205, 1740 img 212). Paused halfway, NOTHING WRITTEN YET. Read at page scale, to be checked before use:
-  - C/1 img 185: "11. Håkan Jacobs barn" in Öfverboda, August 1733 = twin Sven I503700.
-  - C/2 img 203: Håkan's mother Dordi Håkansdotter, buried 16 Jan 1737. The tree has it as her death date (I504073) and
-    gives her husband I504072 the same date, which the page does not support.
-  - C/2 img 206: Håkan's daughter Margareta, d. 7 and bur. 15 Apr 1738, aged about 11 weeks [?]. I503703 has birth 26 Jun
-    1738, so one of the two is wrong: read the 1738 births (img 52-59) and the late 1737 ones.
-  - C/2 img 215: Jacob in Öfverboda, December 1740, 12 weeks = I503704.
-  - Jakob I503699 not found in 1736-1740; mid 1734 and 1735 (C/1 from img 188) are unread.
+  Håkan Jakobsson I503697's children in Överboda (backup `before-hakan-overboda`, S500886-S500890). Umeå lfs C/1 is
+  C0034531 (deaths 1733 img 185, 1734 img 186, 1735 img 189-191), C/2 is C0034532 (births 1738 img 53-58; deaths 1736
+  img 201, 1737 img 203, 1738 img 205, 1739 img 207, 1740 img 212, 1741 img 216, 1742 img 217, 1743 img 219, 1744 img 223,
+  1745 img 225, 1746 img 226, 1747 img 227, 1748 img 229, 1749 img 231, 1750 img 233, 1751 img 241, 1752 img 243,
+  1753 img 244-245, where the deaths end). Settled: Margareta I503703's birth, Sven I503700, Jakob I503704,
+  Catarina I503709 (d. 29 Dec 1750), Dordea I504073 (listed 16 Jan 1737).
+  - Open: C/2 img 206 has Håkan's daughter Margareta d. 7, bur. 15 April on the 1738 page, before I503703 was born
+    (26 Jun 1738). Probably April 1739 on the wrong page: 15 April was a Sunday in 1739, not 1738, and the blotted age
+    can be 41 weeks. But I503703 has the married name Matsson, without a husband; it may belong to I503708. Ask first.
+  - Open: I504072 has his wife's date, 16 Jan 1737, which img 203 does not support; hers is probably a burial.
+  - Not found, at page scale: Jakob I503699 1733-1740; Helena I503707 and Catarina I503710 to autumn 1753. Next:
+    C/3 C0034533 (from 1756) and the marriages, also for Magdalena I503711.
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
 - About 1,330 deaths without a date remain. Most need one church book each.
 

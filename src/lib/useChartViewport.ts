@@ -93,10 +93,22 @@ export function computeFit(bounds: ChartBounds, size: { w: number; h: number }, 
 }
 
 /**
- * Pan, zoom and fit for an SVG chart — shared by the family, pedigree and fan
- * views so they all behave the same way.
+ * Opens at full size on the chart's first corner. For a chart far larger than
+ * the screen, where fitting it whole would make every name unreadable.
  */
-export function useChartViewport(bounds: ChartBounds) {
+export function computeStart(bounds: ChartBounds, _size: { w: number; h: number }): Viewport {
+  return { k: 1, x: -bounds.minX, y: -bounds.minY };
+}
+
+/**
+ * Pan, zoom and fit for an SVG chart — shared by every chart view so they all
+ * behave the same way. `home` decides where the chart opens and resets to; pass
+ * a function defined outside the component, as its identity is a dependency.
+ */
+export function useChartViewport(
+  bounds: ChartBounds,
+  home: (bounds: ChartBounds, size: { w: number; h: number }) => Viewport = computeFit,
+) {
   const reduced = usePrefersReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -147,7 +159,7 @@ export function useChartViewport(bounds: ChartBounds) {
     return () => observer.disconnect();
   }, []);
 
-  const fit = useMemo(() => computeFit(bounds, size), [bounds, size]);
+  const fit = useMemo(() => home(bounds, size), [home, bounds, size]);
 
   // Fit on new content or a resize, but never yank the view out from under
   // someone who has already zoomed or panned.

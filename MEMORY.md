@@ -13,6 +13,14 @@ you can write out and cite by hand, several rounds of data repair, the move to
 English, GEDCOM 7.0 export, per-person research links to the external archives —
 and the project is now published open-source on GitHub._
 
+
+## Direct line view (2026-12-31)
+
+Fifth tab on the tree page, `?view=line`: every known father and mother, 16 generations and 455 people from I500003
+(560 cards, as cousins married). `src/lib/lineLayout.ts` and `LineChart.tsx`; design in `docs/superpowers/specs/`.
+`up=all` on `/api/tree/:id` stops at 30 generations. `getTree` now reads parents and dates a generation at a time: `events`
+has no index on `owner_id`, so per-person subqueries scan the whole table (2.2 s before, 0.06 s after).
+
 ## Change history on the start page (2026-12-31)
 
 `lib/history.ts` groups `audit_log` by local day; `/api/history`, `/history`.

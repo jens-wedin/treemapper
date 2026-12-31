@@ -66,10 +66,11 @@ reserved.
   search for the person — by given name, maiden surname, birth year and place —
   at Riksarkivet (husförhörslängder), FamilySearch, Geneanet and Google. Plain
   links: nothing about a living person leaves the app until you click.
-- **The tree** — four views switched in the toolbar and remembered in the URL:
+- **The tree** — five views switched in the toolbar and remembered in the URL:
   **Family** (ancestors up, descendants down, partners as couples), **Pedigree**
   and **Fan chart** (ancestors only, colour-coded by the four grandparent lines,
-  unfoldable one branch at a time), and **List** (the accessible equivalent).
+  unfoldable one branch at a time), **Direct line** (every known father and
+  mother in one chart, to the end of every line), and **List** (the accessible equivalent).
   Pan/zoom, a person panel, country flags and full keyboard navigation
   throughout; the pedigree morphs into the fan on a view change.
 - **Editing** — in-place editing of fields, events and relations on the person

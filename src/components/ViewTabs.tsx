@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { t } from '../lib/i18n';
 
 /**
- * The four ways of looking at the tree, as tabs.
+ * The ways of looking at the tree, as tabs.
  *
  * Hand-rolled rather than a Tabs primitive because the panel is not a sibling
  * this component can own: it is the animated chart switcher, which has to stay

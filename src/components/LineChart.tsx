@@ -1,0 +1,184 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { TreeData } from '../../lib/tree';
+import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
+import { BRANCH_COLORS, branchOf, flattenAncestors } from '../lib/ahnentafel';
+import { layoutLine, lineDownFrom, LINE_H, LINE_W, type LineNode } from '../lib/lineLayout';
+import { computeStart, useChartViewport } from '../lib/useChartViewport';
+import { useIssueMarkPreference } from '../lib/chartPreferences';
+import { useIssueMarks } from '../lib/issueMarks';
+import { cardLabel } from './PersonCard';
+import IssueBadge from './IssueBadge';
+import ChartZoom from './ChartZoom';
+
+const PAD = 10;
+/** Average width of a character at each text size, for cutting long names. */
+const NAME_CHAR = 7.6;
+const YEARS_CHAR = 6.2;
+
+const cut = (text: string, max: number) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+
+/** What sits at the right end of a card: "×2  1789–1861". */
+const rightText = (node: LineNode): string => [
+  node.places > 1 ? `×${node.places}` : '',
+  lifespan(node.person.birthYear, node.person.deathYear, yearLimit(node.person.deathYearDate)),
+].filter(Boolean).join('  ');
+
+/** Every known father and mother of the focus person, as far back as they go. */
+export default function LineChart({ data, onSelect, selectedId }: {
+  data: TreeData;
+  onSelect: (personId: string) => void;
+  selectedId: string | null;
+}) {
+  const layout = useMemo(() => layoutLine(flattenAncestors(data.ancestors, Infinity)), [data]);
+  const viewport = useChartViewport(layout.bounds, computeStart);
+  const [showIssues] = useIssueMarkPreference();
+  const issueMarks = useIssueMarks(showIssues);
+  const [activeKey, setActiveKey] = useState('a1');
+  const byKey = useMemo(() => new Map(layout.nodes.map(n => [n.key, n])), [layout]);
+
+  const { ensureVisible } = viewport;
+  const bringIntoView = useCallback((node: LineNode) => {
+    // Both ends of the card, so the whole of it comes into view.
+    ensureVisible(node.x + LINE_W / 2, node.y);
+    ensureVisible(node.x - LINE_W / 2, node.y);
+  }, [ensureVisible]);
+
+  // The person panel takes a third of the width as it opens, and may have been
+  // opened from a card in just that third. `ensureVisible` is new for each size.
+  useEffect(() => {
+    const active = byKey.get(activeKey);
+    if (active && active.person.id === selectedId) bringIntoView(active);
+    // Only a selection or a new width may move the chart, not the arrow keys.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId, bringIntoView]);
+
+  function moveFocus(key: string | undefined) {
+    const target = key ? byKey.get(key) : undefined;
+    if (!target) return;
+    setActiveKey(target.key);
+    // The browser's own scroll to a focused element would fight the pan.
+    viewport.svgRef.current?.querySelector<SVGGElement>(`[data-node-key="${target.key}"]`)
+      ?.focus({ preventScroll: true });
+    bringIntoView(target);
+  }
+
+  function onKeyDown(e: React.KeyboardEvent, node: LineNode) {
+    const nav = layout.nav[node.key] ?? {};
+    const actions: Record<string, () => void> = {
+      ArrowUp: () => moveFocus(nav.up),
+      ArrowDown: () => moveFocus(nav.down),
+      ArrowLeft: () => moveFocus(nav.left),
+      ArrowRight: () => moveFocus(nav.right),
+      Enter: () => onSelect(node.person.id),
+      ' ': () => onSelect(node.person.id),
+    };
+    const action = actions[e.key];
+    if (!action) return;
+    e.preventDefault();
+    action();
+  }
+
+  /** From the active person back to the start, to show how they are related. */
+  const path = new Set(lineDownFrom(byKey.get(activeKey)?.ahnentafel ?? 1));
+  const { x: panX, k } = viewport.view;
+  const oldest = layout.generations.at(-1)?.generation ?? 0;
+  const people = new Set(layout.nodes.map(n => n.person.id)).size - 1;
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <p id="line-summary" className="mb-2 text-sm text-muted-foreground">
+        {t('tree.lineSummary').replace('{people}', String(people)).replace('{generations}', String(oldest))}
+      </p>
+      <p id="chart-instructions" className="sr-only">{t('tree.instructionsLine')}</p>
+      <div ref={viewport.wrapRef} className="chart-canvas relative min-h-[320px] w-full flex-1 overflow-hidden rounded-lg border">
+        <svg
+          ref={viewport.svgRef}
+          role="group"
+          aria-label={t('tree.lineLabel')}
+          aria-describedby="line-summary chart-instructions"
+          className="cursor-grab touch-none active:cursor-grabbing"
+          {...viewport.svgProps}
+        >
+          <g transform={viewport.transform} className={viewport.transformClass}>
+            {/* The way down from the active person is drawn last, on top. */}
+            {[false, true].flatMap(onPath => layout.links.filter(l => path.has(l.parent) === onPath).map(l => (
+              <path
+                key={l.parent}
+                aria-hidden
+                data-on-path={onPath || undefined}
+                d={l.path}
+                className="fill-none"
+                style={{ stroke: onPath ? 'var(--card-stroke-active)' : BRANCH_COLORS[branchOf(l.parent)].stroke }}
+                strokeWidth={onPath ? 3 : 1.25}
+              />
+            )))}
+            {layout.nodes.map(n => {
+              const colors = BRANCH_COLORS[n.branch];
+              const active = n.key === activeKey;
+              const selected = n.person.id === selectedId;
+              const issue = issueMarks[n.person.id];
+              const right = rightText(n);
+              const nameEnd = right.length * YEARS_CHAR + PAD * 2 + (issue ? 18 : 0);
+              const repeated = n.places > 1 ? t('tree.linePlaces').replace('{n}', String(n.places)) : '';
+              const label = [cardLabel(n.person, issue), repeated].filter(Boolean).join('. ');
+              return (
+                <g
+                  key={n.key}
+                  data-tree-node={n.person.id}
+                  data-node-key={n.key}
+                  tabIndex={active ? 0 : -1}
+                  role="button"
+                  aria-label={label}
+                  transform={`translate(${n.x - LINE_W / 2} ${n.y - LINE_H / 2})`}
+                  className="chart-node chart-card cursor-pointer outline-none"
+                  onClick={() => onSelect(n.person.id)}
+                  onFocus={() => setActiveKey(n.key)}
+                  onKeyDown={e => onKeyDown(e, n)}
+                >
+                  <title>{label}</title>
+                  <rect
+                    width={LINE_W}
+                    height={LINE_H}
+                    rx={5}
+                    strokeWidth={active || selected ? 2.5 : 1}
+                    style={{
+                      fill: selected ? 'var(--card-fill-selected)' : colors.fill,
+                      stroke: active ? 'var(--card-stroke-active)' : selected ? 'var(--card-stroke-selected)' : colors.stroke,
+                    }}
+                  />
+                  <text x={PAD} y={LINE_H / 2 + 4.5} fontSize={13} fontWeight={n.key === 'a1' ? 700 : 500} className="fill-foreground">
+                    {cut(displayName(n.person), Math.floor((LINE_W - nameEnd) / NAME_CHAR))}
+                  </text>
+                  <text x={LINE_W - PAD - (issue ? 18 : 0)} y={LINE_H / 2 + 4} textAnchor="end" fontSize={11.5} className="fill-foreground/80 tabular-nums">
+                    {right}
+                  </text>
+                  {issue && <IssueBadge mark={issue} cx={LINE_W - 13} cy={LINE_H / 2} />}
+                </g>
+              );
+            })}
+          </g>
+        </svg>
+
+        {/* Headings follow the columns sideways but stay put at the top, or
+            three screens down nobody could tell which generation it is. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-7 overflow-hidden border-b bg-background text-xs text-muted-foreground">
+          {layout.generations.map(g => (
+            <span
+              key={g.generation}
+              className="absolute top-1.5 -translate-x-1/2 whitespace-nowrap"
+              style={{ left: g.x * k + panX }}
+            >
+              {k > 0.35 ? t('tree.lineGeneration').replace('{n}', String(g.generation)) : g.generation}
+            </span>
+          ))}
+        </div>
+        <ChartZoom
+          zoomPercent={viewport.zoomPercent}
+          onZoom={factor => viewport.zoomBy(factor, byKey.get(activeKey))}
+          onReset={viewport.reset}
+        />
+      </div>
+    </div>
+  );
+}

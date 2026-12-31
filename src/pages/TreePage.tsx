@@ -21,14 +21,17 @@ import TreeList from '../components/TreeList';
 import TreePersonPanel from '../components/TreePersonPanel';
 import PedigreeChart from '../components/PedigreeChart';
 import FanChart from '../components/FanChart';
+import LineChart from '../components/LineChart';
 
 // Tree owner — the natural default root for /tree without an id.
 const DEFAULT_FOCUS = 'I500001';
+/** Where the direct line starts when nobody has been picked: Jens. */
+const LINE_FOCUS = 'I500003';
 // Five generations is as much as stays readable at once; beyond that the
 // pedigree's expander buttons continue a single line instead.
 const DEPTHS = [1, 2, 3, 4, 5];
 const UP_DEPTHS = [1, 2, 3, 4, 5];
-const VIEWS = ['family', 'pedigree', 'fan', 'list'] as const;
+const VIEWS = ['family', 'pedigree', 'fan', 'line', 'list'] as const;
 type View = (typeof VIEWS)[number];
 /** What the tabs point at: one panel, whichever view is showing. */
 const PANEL_ID = 'tree-vy';
@@ -44,7 +47,6 @@ function clamp(raw: string | null, allowed: readonly number[]): number {
 export default function TreePage() {
   const link = useTreeUrl();
   const { id: routeId } = useParams<{ id: string }>();
-  const id = routeId ?? DEFAULT_FOCUS;
   const [params, setParams] = useSearchParams();
   // The API accepts deeper requests than the page offers; these clamps are
   // what the dropdowns promise.
@@ -54,8 +56,13 @@ export default function TreePage() {
 
   const viewParam = params.get('view') as View | null;
   const view: View = VIEWS.includes(viewParam as View) ? (viewParam as View) : 'family';
+  const id = routeId ?? (view === 'line' ? LINE_FOCUS : DEFAULT_FOCUS);
+  // The direct line has no generation setting: it runs until the records do.
+  const query = view === 'line' ? '?up=all&down=0' : `?up=${up}&down=${down}`;
 
   const [data, setData] = useState<TreeData | null>(null);
+  /** Whether `data` holds every ancestor. The other views must not draw that. */
+  const [isWholeLine, setIsWholeLine] = useState(false);
   const [state, setState] = useState<'loading' | 'ok' | 'error' | 'empty' | 'missing'>('loading');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -116,10 +123,11 @@ export default function TreePage() {
   useEffect(() => {
     let stale = false;
     setState('loading');
-    fetchJson<TreeData>(`/api/tree/${id}?up=${up}&down=${down}`)
+    fetchJson<TreeData>(`/api/tree/${id}${query}`)
       .then(d => {
         if (stale) return;
         setData(d);
+        setIsWholeLine(view === 'line');
         setState('ok');
         document.title = `${t('tree.title')}: ${displayName(d.focus)} – ${t('appTitle')}`;
       })
@@ -142,7 +150,7 @@ export default function TreePage() {
         }
       });
     return () => { stale = true; };
-  }, [id, up, down, routeId, depthQuery, view, navigate, reloadKey]);
+  }, [id, query, routeId, depthQuery, view, navigate, reloadKey]);
 
   // Functional form: changing view and depth in quick succession must not have
   // the second change read a snapshot taken before the first.
@@ -154,6 +162,8 @@ export default function TreePage() {
     });
   }
   const setDepth = (key: 'up' | 'down', value: string) => setParam(key, value);
+
+  const ready = data !== null && isWholeLine === (view === 'line');
 
   if (state === 'error') return <p role="alert">{t('common.error')}</p>;
   if (state === 'empty' || state === 'missing') {
@@ -193,14 +203,15 @@ export default function TreePage() {
           upOptions={UP_DEPTHS}
           downOptions={DEPTHS}
           showDown={view === 'family' || view === 'list'}
+          wholeLine={view === 'line'}
           onUp={value => setDepth('up', value)}
           onDown={value => setDepth('down', value)}
         />
       </div>
 
       {/* only the very first load has nothing to show; a reload keeps the chart */}
-      {state === 'loading' && !data && <p className="mt-4 text-muted-foreground">{t('common.loading')}</p>}
-      {data && (
+      {state === 'loading' && !ready && <p className="mt-4 text-muted-foreground">{t('common.loading')}</p>}
+      {data && ready && (
         <div
           id={PANEL_ID}
           role="tabpanel"
@@ -209,7 +220,7 @@ export default function TreePage() {
           // person panel share one top edge.
           className="mt-4 flex min-h-0 flex-1 gap-3"
         >
-          {/* One switcher across all four views, so every combination fades —
+          {/* One switcher across all the views, so every combination fades —
               including to and from the list, which is HTML rather than SVG. */}
           <ChartSwitcher
             viewKey={view}
@@ -232,6 +243,8 @@ export default function TreePage() {
               <TreeChart data={data} onSelect={setSelectedId} selectedId={selectedId} onAddRelative={setRelativeFor} />
             ) : view === 'pedigree' ? (
               <PedigreeChart data={data} generations={up} onSelect={setSelectedId} selectedId={selectedId} onAddRelative={setRelativeFor} />
+            ) : view === 'line' ? (
+              <LineChart data={data} onSelect={setSelectedId} selectedId={selectedId} />
             ) : (
               <FanChart data={data} generations={up} onSelect={setSelectedId} selectedId={selectedId} />
             )}

@@ -13,7 +13,7 @@ import { useAddRelativePreference, useFlagPreference, useIssueMarkPreference } f
  * the URL, so a link still carries them.
  */
 export default function TreeSettings({
-  up, down, upOptions, downOptions, showDown, onUp, onDown,
+  up, down, upOptions, downOptions, showDown, wholeLine, onUp, onDown,
 }: {
   up: number;
   down: number;
@@ -21,6 +21,8 @@ export default function TreeSettings({
   downOptions: readonly number[];
   /** Descendants only matter where they are drawn. */
   showDown: boolean;
+  /** The direct line has no depth to choose, and no room for flags or a plus. */
+  wholeLine: boolean;
   onUp: (value: string) => void;
   onDown: (value: string) => void;
 }) {
@@ -39,17 +41,19 @@ export default function TreeSettings({
         <h2 className="text-sm font-semibold">{t('tree.settings')}</h2>
 
         <div className="mt-3 space-y-3">
-          <div>
-            <label htmlFor="gen-upp" className="block text-sm font-medium">{t('tree.generationsUp')}</label>
-            <select
-              id="gen-upp"
-              value={up}
-              onChange={e => onUp(e.target.value)}
-              className="mt-1 w-full rounded-md border px-2 py-1.5"
-            >
-              {upOptions.map(d => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </div>
+          {!wholeLine && (
+            <div>
+              <label htmlFor="gen-upp" className="block text-sm font-medium">{t('tree.generationsUp')}</label>
+              <select
+                id="gen-upp"
+                value={up}
+                onChange={e => onUp(e.target.value)}
+                className="mt-1 w-full rounded-md border px-2 py-1.5"
+              >
+                {upOptions.map(d => <option key={d} value={d}>{d}</option>)}
+              </select>
+            </div>
+          )}
 
           {showDown ? (
             <div>
@@ -64,23 +68,27 @@ export default function TreeSettings({
               </select>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">{t('tree.ancestorsOnly')}</p>
+            <p className="text-sm text-muted-foreground">{t(wholeLine ? 'tree.lineOnly' : 'tree.ancestorsOnly')}</p>
           )}
         </div>
 
         <div className="mt-4 space-y-2 border-t pt-3">
-          <label className="flex items-center gap-2 text-sm text-foreground">
-            <input type="checkbox" checked={showFlags} onChange={e => setShowFlags(e.target.checked)} />
-            {t('tree.showFlags')}
-          </label>
+          {!wholeLine && (
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" checked={showFlags} onChange={e => setShowFlags(e.target.checked)} />
+              {t('tree.showFlags')}
+            </label>
+          )}
           <label className="flex items-center gap-2 text-sm text-foreground" title={t('tree.showIssuesHint')}>
             <input type="checkbox" checked={showIssues} onChange={e => setShowIssues(e.target.checked)} />
             {t('tree.showIssues')}
           </label>
-          <label className="flex items-center gap-2 text-sm text-foreground">
-            <input type="checkbox" checked={addRelatives} onChange={e => setAddRelatives(e.target.checked)} />
-            {t('tree.addRelatives')}
-          </label>
+          {!wholeLine && (
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" checked={addRelatives} onChange={e => setAddRelatives(e.target.checked)} />
+              {t('tree.addRelatives')}
+            </label>
+          )}
         </div>
       </PopoverContent>
     </Popover>

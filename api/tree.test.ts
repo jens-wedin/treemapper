@@ -35,6 +35,16 @@ describe('GET /api/tree/:id', () => {
     expect((await api.request('/api/tree/I999')).status).toBe(404);
   });
 
+  it('follows every line to its end when asked for all ancestors', async () => {
+    const res = await api.request('/api/tree/I3?up=all&down=0');
+    expect(res.status).toBe(200);
+    const ends = (n: { parents: never[]; hasMoreAncestors?: boolean }): boolean =>
+      !n.hasMoreAncestors && n.parents.every(ends);
+    const { ancestors } = await res.json();
+    expect(ancestors.parents).toHaveLength(2);
+    expect(ends(ancestors)).toBe(true);
+  });
+
   it('allows deep ancestors, for the fan chart', async () => {
     expect((await api.request('/api/tree/I3?up=8&down=0')).status).toBe(200);
   });

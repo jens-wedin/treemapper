@@ -222,6 +222,68 @@ test('the fan chart renders, and can be navigated by keyboard', async ({ page })
     .not.toBe('I500001');
 });
 
+test.describe('the direct line', () => {
+  const card = (page: import('@playwright/test').Page, slot: number) => page.locator(`[data-node-key="a${slot}"]`);
+
+  test('starts from Jens and goes past the five generations of the other charts', async ({ page }) => {
+    await page.goto('/wedin/tree');
+    await page.getByRole('tab', { name: 'Direct line' }).click();
+    await expect(page.getByRole('group', { name: 'Direct line' })).toBeVisible();
+    await expect(card(page, 1)).toHaveAttribute('data-tree-node', 'I500003');
+    await expect(page.locator('#line-summary')).toHaveText(/^\d{3} ancestors in 1\d generations$/);
+    // The tenth generation back is numbered from 1024.
+    const oldest = await page.locator('[data-node-key]').evaluateAll(
+      nodes => Math.max(...nodes.map(n => Number(n.getAttribute('data-node-key')!.slice(1)))),
+    );
+    expect(oldest).toBeGreaterThan(1024);
+  });
+
+  test('keeps to the person in the address', async ({ page }) => {
+    await page.goto('/wedin/tree/I500001?view=line');
+    await expect(card(page, 1)).toHaveAttribute('data-tree-node', 'I500001');
+  });
+
+  test('is walked by arrow keys, showing the way back to the start', async ({ page }) => {
+    await page.goto('/wedin/tree?view=line');
+    await card(page, 1).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(card(page, 2)).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(card(page, 3)).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(card(page, 6)).toBeFocused();
+    await expect(page.locator('[data-on-path]')).toHaveCount(2);
+    await page.keyboard.press('ArrowLeft');
+    await expect(card(page, 3)).toBeFocused();
+  });
+
+  test('keeps the chosen person in view when the panel opens beside the chart', async ({ page }) => {
+    await page.goto('/wedin/tree?view=line');
+    await card(page, 1).focus();
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    await expect(card(page, 32)).toBeFocused();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('complementary');
+    await expect(panel).toBeVisible();
+    const chart = page.locator('.chart-canvas');
+    await expect.poll(async () => {
+      const box = (await card(page, 32).boundingBox())!;
+      const frame = (await chart.boundingBox())!;
+      return box.x >= frame.x && box.x + box.width <= frame.x + frame.width;
+    }).toBe(true);
+  });
+
+  test('offers no generation setting, and the other charts get theirs back', async ({ page }) => {
+    await page.goto('/wedin/tree?view=line');
+    await openSettings(page);
+    await expect(page.locator('#gen-upp')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.getByRole('tab', { name: 'Pedigree' }).click();
+    await openSettings(page);
+    await expect(page.locator('#gen-upp')).toBeVisible();
+  });
+});
+
 test('the person panel works in both the pedigree and the fan chart', async ({ page }) => {
   for (const [view, label] of [['pedigree', 'Pedigree'], ['fan', 'Fan chart']] as const) {
     await page.goto(`/wedin/tree/I500003?up=3&view=${view}`);

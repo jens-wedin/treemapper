@@ -1,8 +1,7 @@
-import { and, asc, eq, inArray, or, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, or } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { persons, families, familyChildren, media, events } from '../db/schema';
 import { countryFromPlace } from './places';
-import { deathYearDateSql } from './queries';
 
 export interface TreePerson {
   id: string;
@@ -47,11 +46,39 @@ export interface DescendantNode {
 }
 export interface TreeData { focus: TreePerson; ancestors: AncestorNode; descendants: DescendantNode }
 
-// Raw persons.id qualifier — see the drizzle-rendering gotcha in lib/queries.ts.
-const birthYearSql = sql<number | null>`(select min(e.date_year) from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'BIRT')`;
-const deathYearSql = sql<number | null>`(select min(e.date_year) from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'DEAT')`;
-const birthDateSql = sql<string | null>`(select e.date_raw from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'BIRT' and e.date_raw is not null limit 1)`;
-const deathDateSql = sql<string | null>`(select e.date_raw from events e where e.owner_id = persons.id and e.owner_type = 'person' and e.type = 'DEAT' and e.date_raw is not null limit 1)`;
+type Dates = Pick<TreePerson, 'birthYear' | 'birthDate' | 'deathYear' | 'deathDate' | 'deathYearDate'>;
+
+/**
+ * Birth and death per person, read in one pass. As subqueries on each person
+ * they scanned the whole events table five times over for everyone in the chart.
+ */
+function fetchDates(db: Db, ids: string[]): Map<string, Dates> {
+  const rows = db.select({ ownerId: events.ownerId, type: events.type, year: events.dateYear, raw: events.dateRaw })
+    .from(events)
+    .where(and(eq(events.ownerType, 'person'), inArray(events.ownerId, ids), inArray(events.type, ['BIRT', 'DEAT'])))
+    .orderBy(asc(events.id))
+    .all();
+
+  const byPerson = new Map<string, Dates>();
+  // An exact date beats a limit in the same year, as in deathYearDateSql.
+  const isLimit = (raw: string | null) => /^(AFT|BEF) /i.test(raw ?? '');
+  for (const { ownerId, type, year, raw } of rows) {
+    const d = byPerson.get(ownerId)
+      ?? { birthYear: null, birthDate: null, deathYear: null, deathDate: null, deathYearDate: null };
+    byPerson.set(ownerId, d);
+    if (type === 'BIRT') {
+      d.birthDate ??= raw;
+      if (year != null && (d.birthYear == null || year < d.birthYear)) d.birthYear = year;
+      continue;
+    }
+    d.deathDate ??= raw;
+    if (year == null) continue;
+    const better = d.deathYear == null || year < d.deathYear
+      || (year === d.deathYear && isLimit(d.deathYearDate ?? null) && !isLimit(raw));
+    if (better) { d.deathYear = year; d.deathYearDate = raw; }
+  }
+  return byPerson;
+}
 
 /**
  * Picks one photo per person for the chart: MyHeritage's primary photo
@@ -114,24 +141,34 @@ function fetchPersons(db: Db, ids: string[]): Map<string, TreePerson> {
   if (!ids.length) return new Map();
   const rows = db.select({
     id: persons.id, givenName: persons.givenName, surname: persons.surname,
-    birthYear: birthYearSql, deathYear: deathYearSql, deathYearDate: deathYearDateSql,
-    birthDate: birthDateSql, deathDate: deathDateSql,
     sex: persons.sex,
   }).from(persons).where(inArray(persons.id, ids)).all();
+  const dates = fetchDates(db, ids);
   const photos = fetchPhotoIds(db, ids);
   const countries = fetchCountries(db, ids);
   return new Map(rows.map(r => [r.id, {
     ...r,
+    birthYear: null, birthDate: null, deathYear: null, deathDate: null, deathYearDate: null,
+    ...dates.get(r.id),
     photoId: photos.get(r.id) ?? null,
     country: countries.get(r.id) ?? null,
   }]));
 }
 
-function parentIdsOf(db: Db, id: string): string[] {
-  const links = db.select().from(familyChildren).where(eq(familyChildren.childId, id)).all();
-  if (!links.length) return [];
-  const fams = db.select().from(families).where(inArray(families.id, links.map(l => l.familyId))).all();
-  return fams.flatMap(f => [f.husbandId, f.wifeId]).filter((x): x is string => !!x);
+/** Everyone's parents, father first within a family, in two queries however many are asked for. */
+function parentIdsOfAll(db: Db, ids: string[]): Map<string, string[]> {
+  const parents = new Map<string, string[]>(ids.map(id => [id, []]));
+  if (!ids.length) return parents;
+  const links = db.select().from(familyChildren).where(inArray(familyChildren.childId, ids)).all();
+  if (!links.length) return parents;
+  const fams = db.select().from(families).where(inArray(families.id, [...new Set(links.map(l => l.familyId))])).all();
+  const familiesByChild = new Map<string, Set<string>>();
+  for (const l of links) familiesByChild.set(l.childId, (familiesByChild.get(l.childId) ?? new Set()).add(l.familyId));
+  for (const [child, own] of familiesByChild) {
+    parents.set(child, fams.filter(f => own.has(f.id))
+      .flatMap(f => [f.husbandId, f.wifeId]).filter((x): x is string => !!x));
+  }
+  return parents;
 }
 
 /** Each family the person is a spouse in: the partner and that family's children. */
@@ -160,16 +197,23 @@ export function getTree(db: Db, id: string, up = 3, down = 3): TreeData | null {
   const focus = fetchPersons(db, [id]).get(id);
   if (!focus) return null;
 
+  // Gathered a generation at a time before anything is assembled: asking for
+  // each person separately took over two seconds for a line of sixteen.
+  const parentsOf = new Map<string, string[]>();
+  let level = [id];
+  for (let depth = 0; depth <= up && level.length; depth++) {
+    const found = parentIdsOfAll(db, level);
+    for (const [child, parents] of found) parentsOf.set(child, parents);
+    level = [...new Set([...found.values()].flat())].filter(p => !parentsOf.has(p));
+  }
+  const people = fetchPersons(db, [...parentsOf.keys()]);
+
   const ancestors = (person: TreePerson, depth: number, pathIds: Set<string>): AncestorNode => {
-    if (depth <= 0) {
-      const beyond = parentIdsOf(db, person.id).filter(p => !pathIds.has(p));
-      return { person, parents: [], hasMoreAncestors: beyond.length > 0 };
-    }
-    const ids = parentIdsOf(db, person.id).filter(p => !pathIds.has(p));
-    const byId = fetchPersons(db, ids);
+    const ids = (parentsOf.get(person.id) ?? []).filter(p => !pathIds.has(p));
+    if (depth <= 0) return { person, parents: [], hasMoreAncestors: ids.length > 0 };
     return {
       person,
-      parents: ids.map(pid => byId.get(pid)).filter((p): p is TreePerson => !!p)
+      parents: ids.map(pid => people.get(pid)).filter((p): p is TreePerson => !!p)
         .map(p => ancestors(p, depth - 1, new Set([...pathIds, person.id]))),
     };
   };

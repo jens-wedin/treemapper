@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeFit, MIN_K, MAX_K } from './useChartViewport';
+import { computeFit, MIN_K, MAX_K, computeStart } from './useChartViewport';
 
 const size = { w: 1000, h: 600 };
 
@@ -34,5 +34,12 @@ describe('computeFit', () => {
     const fit = computeFit({ minX: 0, maxX: 0, minY: 0, maxY: 0 }, size);
     expect(Number.isFinite(fit.k)).toBe(true);
     expect(Number.isFinite(fit.x)).toBe(true);
+  });
+});
+
+describe('computeStart', () => {
+  it('opens a long chart at full size on its first corner instead of shrinking it', () => {
+    const bounds = { minX: -100, maxX: 9000, minY: -40, maxY: 5000 };
+    expect(computeStart(bounds, { w: 1000, h: 600 })).toEqual({ k: 1, x: 100, y: 40 });
   });
 });

@@ -530,7 +530,12 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   (1888-1894, images 105 on, unread); Timrå C/2 deaths 1842-1863 for Jon Strandberg I502314 and Anna Märta Persdotter
   I500678 (before 1842, and 1864 on, unread); Timrå births 1840-1845 for Nils Olofsson I502545; Sättna deaths 1761-1776
   for Magdalena Nilsdotter I500731.
-- *Merges waiting for the user*: Sikainen I503011 = I504355 and I503012 = I504356 (F500476).
+- *Merged after the user's yes* (backup `before-kersti`): Sikainen I503011 into I504355, I503012 into I504356 (F500476).
+- *Ålén, not Åhlen/Åhlin*: Karl Ålén I502694's four children (F500647, F500648) now carry his spelling.
+- *Added* (backup `before-new-people`, S500842, S500843, S500850, S500851): Westerström daughters I505018 and I505019,
+  birth months worked out from age at death; Lars Viktor Söder I505020 (F501206) with I505021-I505023; Jon Jonsson
+  I503600's nine children I505024-I505032, years from the household book only. Brita Greta I505025 is probably a
+  daughter: the book does not say so. Their exact births are in Arnäs, 1810-1835, not looked up.
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
 - About 1,330 deaths without a date remain. Most need one church book each.
 

@@ -525,7 +525,7 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   I500157 d. 1873; Samuel Strandberg I502319 d. 1851 (day unreadable); Inga Sophia Strandberg I502321 d. 16 Mar 1858,
   not 1857; Per Ersson I500266 and Sigrid I500267 alive in 1909.
 - *Karl Johan Edvard Westerström I500118* d. 14 Jan 1908, only from "änka 1908-01-14" in his wife's death place. Not in
-  Gällivare F/3 for Jan-Feb 1908; the Hassela and Bjuråker books for 1908 were not opened.
+  Gällivare F/3 for Jan-Feb 1908; the Hassela and Bjuråker books for 1908 need a login.
 - *Read without result*: Hassela F/2 deaths Jan 1868-1887 for Christina Hellberg I500156 and Eric Hansson I502603
   (1888-1894, images 105 on, unread); Timrå C/2 deaths 1842-1863 for Jon Strandberg I502314 and Anna Märta Persdotter
   I500678 (before 1842, and 1864 on, unread); Timrå births 1840-1845 for Nils Olofsson I502545; Sättna deaths 1761-1776

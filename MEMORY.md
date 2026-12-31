@@ -552,10 +552,14 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   C/4 C0032644 also holds deaths and weddings before 1862 (use its table of contents: deaths 1850 img 294, 1855 img 308-309,
   weddings 1854 img 304); deaths from 1862 are F/1 A0012758 (1871 img 54).
   *Added after the user's yes* (S500870-S500879, backup `before-johan-martensson`): I505031's husband Johan Mårtensson I505033 and
-  his seven children. He married twice: I505034 and I505035 are from his first marriage (F501207, no wife entered), I505036-I505040
+  his seven children. He married twice: I505034 and I505035 are from his first marriage (F501207), I505036-I505040
   are I505031's (F501208, wedding 12 Nov 1852). Household books are wrong on I505034's birth year (1846, not 1847).
-  Not added, needs a yes: first wife Maja Cajsa Olofsdotter (16 Oct 1821 - 24 Oct 1849, married 17 Sep 1843), their son Mårten
-  (14 Oct - 2 Nov 1845), Johan's parents Mårten Mårtensson (1784) and Anna Stina Johansdotter (1786); all on A I/8 img 383, p. 350.
+  *Then added after a yes* (S500880-S500885, backup `before-maja-cajsa`): first wife Maja Cajsa Olofsdotter I505041 (baptised Maria
+  Catharina, 16 Oct 1821 in Täfra; married 17 Sep 1843, died 24 Oct 1849), their son Mårten I505042 (12 Oct - 15 Nov 1845; the
+  household book's dates are wrong) and Johan's parents I505043 and I505044 (F501209, proved by his 1816 birth entry, C/3 img 215).
+  Not added, needs a yes: Maja Cajsa's parents Olof Andersson and Maria Johansdotter in Täfra (C/3 img 260); a likely sister of
+  Johan, Anna Lisa Mårtensdotter in Smedsbyn, married 1843 to Johannes Andersson in Brunsnäs (C/4 img 244, no. 15).
+  C/3 1815 Oct is img 206, 1816 Apr img 215 (new film roll between), 1821 Oct img 260. C/4 weddings 1843 start at img 243.
   F/1 A0012758: Dec 1862 img 10, Dec 1863 img 15, Dec 1864 img 22, Dec 1865 img 26. Unread: where I503594 moved
   14 Apr 1857 (looks like Gideå, 1010044); A I/8 p. 45 (Jonas), p. 59 (Cathrina Sophia), p. 505 (Sara Maglena).
   Next cluster Umeå lfs: Håkan's children in Överboda I503699-I503712. I503699 Jakob b. 1733 and I503703 Margareta b. 1738 have

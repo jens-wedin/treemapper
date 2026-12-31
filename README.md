@@ -78,6 +78,10 @@ reserved.
   with a country select. Every mutation is validated with shared zod schemas and
   written to `audit_log` with full before/after snapshots, so any change can be
   traced and reversed.
+- **What has been done** — the start page sums up the last five days of changes
+  to the tree, and `/history` has every day with a search by name. Open a day to
+  see its people and what changed. It is read from the change log, so it keeps
+  itself up to date; what a script did in bulk is one figure.
 - **The consistency bench** — 28 deterministic detectors plus completeness
   checks flag problems (born before a parent, duplicates, missing dates …),
   grouped by severity with Fix / Dismiss. Issues are computed, never stored, so

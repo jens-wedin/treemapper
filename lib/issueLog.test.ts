@@ -186,7 +186,7 @@ describe('buildPersonLog', () => {
 
     const log = buildPersonLog(db, 'I1');
     expect(log).toHaveLength(1);
-    expect(log[0]!.params.entityId).toContain('F9');
+    expect(log[0]).toMatchObject({ code: 'log.childUnlinked', personId: 'I1' });
   });
 
   it('includes a deleted event, which exists only in the before-image', () => {

@@ -69,7 +69,7 @@ function fieldChanges(
     .map(field => ({ field, before: asText(before[field]), after: asText(after[field]) }));
 }
 
-interface AuditRow {
+export interface AuditRow {
   timestamp: string;
   action: string;
   entityType: string;
@@ -79,7 +79,7 @@ interface AuditRow {
 }
 
 /** Looks a source's title up by id; empty when the source is gone or untitled. */
-function sourceTitles(db: Db): (id: string) => string {
+export function sourceTitles(db: Db): (id: string) => string {
   const titles = new Map<string, string>(
     db.select({ id: sources.id, title: sources.title }).from(sources).all().map(s => [s.id, s.title ?? '']),
   );
@@ -145,6 +145,29 @@ export function describeAudit(
       params: { name: ownerId ? nameOf(ownerId) : '', title },
       changes: [],
       personId: ownerId,
+    };
+  }
+
+  // Linking and unlinking were logged under two spellings of the same thing.
+  if (row.entityType === 'family_child' || row.entityType === 'familyChild') {
+    const childId = (snapshot?.childId as string | undefined) ?? null;
+    return {
+      code: row.action === 'delete' ? 'log.childUnlinked' : 'log.childLinked',
+      params: {
+        name: childId ? nameOf(childId) : '',
+        parents: snapshot?.familyId ? nameOf(String(snapshot.familyId)) : '',
+      },
+      changes: [],
+      personId: childId,
+    };
+  }
+
+  if (row.entityType === 'person' && (row.action === 'create' || row.action === 'delete')) {
+    return {
+      code: row.action === 'create' ? 'log.personAdded' : 'log.personRemoved',
+      params: { name: nameOf(row.entityId) },
+      changes: [],
+      personId: row.entityId,
     };
   }
 

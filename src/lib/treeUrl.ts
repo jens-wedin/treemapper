@@ -21,7 +21,7 @@ import { getActiveTree } from './activeTree';
  * unanswerable, so `allocateId` refuses these — see lib/trees.ts.
  */
 export const PAGE_SEGMENTS = [
-  'people', 'person', 'tree', 'statistics', 'issues', 'sources', 'source', 'settings',
+  'people', 'person', 'tree', 'statistics', 'issues', 'history', 'sources', 'source', 'settings',
   'countries',
 ] as const;
 

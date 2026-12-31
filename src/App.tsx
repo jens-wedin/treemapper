@@ -15,6 +15,7 @@ import TreePage from './pages/TreePage';
 import StatisticsPage from './pages/StatisticsPage';
 import CountriesPage from './pages/CountriesPage';
 import IssuesPage from './pages/IssuesPage';
+import HistoryPage from './pages/HistoryPage';
 import SourcesPage from './pages/SourcesPage';
 import SourcePage from './pages/SourcePage';
 import SettingsPage from './pages/SettingsPage';
@@ -75,6 +76,7 @@ function TreeScope() {
       <Route path="statistics" element={<StatisticsPage />} />
       <Route path="countries" element={<CountriesPage />} />
       <Route path="issues" element={<IssuesPage />} />
+      <Route path="history" element={<HistoryPage />} />
       <Route path="sources" element={<SourcesPage />} />
       <Route path="source/:id" element={<SourcePage />} />
       <Route path="settings" element={<SettingsPage />} />

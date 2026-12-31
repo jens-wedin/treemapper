@@ -13,6 +13,15 @@ you can write out and cite by hand, several rounds of data repair, the move to
 English, GEDCOM 7.0 export, per-person research links to the external archives —
 and the project is now published open-source on GitHub._
 
+## Change history on the start page (2026-12-31)
+
+`lib/history.ts` groups `audit_log` by local day; `/api/history`, `/history`.
+100+ changes of one kind without a minute's pause count as one clean-up and are
+not listed by person (the name search still finds them). The log has rows for
+6-16 August and from 28 December 2026 only; nothing was changed in between.
+Known: added facts are listed without their date and place, and the top menu
+scrolls sideways on a phone on every page.
+
 ## Research-elsewhere links on the person page (2026-08-16)
 
 A **Research elsewhere** section sits high on the person page (under the header,

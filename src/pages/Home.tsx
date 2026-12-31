@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import type { HistoryDay } from '../../lib/history';
+import HistoryDays from '../components/history/HistoryDays';
 import { t , uiLocale } from '../lib/i18n';
 import { fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
@@ -14,6 +16,7 @@ export default function Home() {
   const [q, setQ] = useState('');
   const [stats, setStats] = useState<Stats | null>(null);
   const [issues, setIssues] = useState<IssueSummary | null>(null);
+  const [history, setHistory] = useState<HistoryDay[] | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -21,6 +24,7 @@ export default function Home() {
     fetchJson<Stats>('/api/stats').then(setStats).catch(() => setStats(null));
     // limit=0: only the totals are needed, for the scoreboard
     fetchJson<IssueSummary>('/api/issues?limit=0').then(setIssues).catch(() => setIssues(null));
+    fetchJson<{ days: HistoryDay[] }>('/api/history?limit=5').then(r => setHistory(r.days)).catch(() => setHistory(null));
   }, []);
 
   return (
@@ -65,6 +69,22 @@ export default function Home() {
           <Link to={link('/issues')} className="mt-2 inline-block text-primary underline-offset-2 hover:underline">
             {t('issues.title')}
           </Link>
+        </section>
+      )}
+
+      {history && (
+        <section className="mt-8 rounded-lg border p-4" aria-labelledby="home-history">
+          <h2 id="home-history" className="text-lg font-semibold">{t('history.title')}</h2>
+          {history.length === 0 ? (
+            <p className="mt-1 text-muted-foreground">{t('history.empty')}</p>
+          ) : (
+            <>
+              <HistoryDays days={history} heading="h3" />
+              <Link to={link('/history')} className="mt-2 inline-block text-primary underline-offset-2 hover:underline">
+                {t('history.all')}
+              </Link>
+            </>
+          )}
         </section>
       )}
     </section>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generationOf, branchOf, flattenAncestors, graftAt } from './ahnentafel';
+import { generationOf, branchOf, flattenAncestors, graftAt, countAncestors } from './ahnentafel';
 import type { AncestorNode, TreePerson } from '../../lib/tree';
 
 const P = (id: string, sex: 'M' | 'F' | 'U' = 'U'): TreePerson => ({
@@ -99,5 +99,18 @@ describe('graftAt', () => {
   it('keeps the branch colour from the main chart', () => {
     // everything hung under a maternal grandfather (6) belongs to the mf branch
     for (const slot of graftAt(6, sub)) expect(branchOf(slot.ahnentafel)).toBe('mf');
+  });
+});
+
+describe('countAncestors', () => {
+  const person = (id: string) => ({
+    id, givenName: id, surname: '', birthYear: null, deathYear: null,
+    birthDate: null, deathDate: null, sex: 'U' as const, photoId: null, country: null,
+  });
+
+  it('counts someone once however many lines lead there, and leaves out the start', () => {
+    const slots = [[1, 'A'], [2, 'B'], [3, 'C'], [4, 'X'], [6, 'X']] as const;
+    expect(countAncestors(slots.map(([ahnentafel, id]) => ({ ahnentafel, person: person(id) }))))
+      .toEqual({ people: 3, generations: 2 });
   });
 });

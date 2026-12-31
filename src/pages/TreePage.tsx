@@ -6,7 +6,7 @@ import { ApiError, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import { useIssueMarkPreference } from '../lib/chartPreferences';
 import { clearIssueMarks, useIssueMarks } from '../lib/issueMarks';
-import { flattenAncestors } from '../lib/ahnentafel';
+import { countAncestors, flattenAncestors } from '../lib/ahnentafel';
 import { layoutPedigree } from '../lib/pedigreeLayout';
 import { layoutFan } from '../lib/fanLayout';
 import { usePrefersReducedMotion } from '../lib/useReducedMotion';
@@ -111,6 +111,12 @@ export default function TreePage() {
     return { pedigree: layoutPedigree(slots), fan: layoutFan(slots, up) };
   }, [morph, data, up]);
 
+  const lineCount = useMemo(
+    () => (view === 'line' && isWholeLine && data
+      ? countAncestors(flattenAncestors(data.ancestors, Infinity)) : null),
+    [view, isWholeLine, data],
+  );
+
   /** Re-roots the chart on someone, keeping the current view and depths. */
   function focusOn(personId: string) {
     setSelectedId(null);
@@ -182,31 +188,44 @@ export default function TreePage() {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col" aria-busy={state === 'loading' || undefined}>
-      <h1 className="text-2xl font-bold">{t('tree.title')}</h1>
-      {data && (
-        // The name itself is the link. A separate "open person page" beside it
-        // said the same thing twice and put the useful target second.
-        <p className="mt-1 text-muted-foreground">
-          <Link to={link(`/person/${data.focus.id}`)} className="text-primary underline-offset-2 hover:underline">
-            {displayName(data.focus)}
-          </Link>
-          {' '}
-          {lifespan(data.focus.birthYear, data.focus.deathYear, yearLimit(data.focus.deathYearDate))}
-        </p>
-      )}
-
-      <div className="mt-4 flex items-end justify-between gap-3">
+      {/* The menu already says "Tree" and marks it, so on screen the row goes
+          to the chart instead. */}
+      <h1 className="sr-only">{t('tree.title')}</h1>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ViewTabs views={VIEWS} value={view} panelId={PANEL_ID} onChange={chooseView} />
-        <TreeSettings
-          up={up}
-          down={down}
-          upOptions={UP_DEPTHS}
-          downOptions={DEPTHS}
-          showDown={view === 'family' || view === 'list'}
-          wholeLine={view === 'line'}
-          onUp={value => setDepth('up', value)}
-          onDown={value => setDepth('down', value)}
-        />
+        {data && (
+          // The name itself is the link. A separate "open person page" beside it
+          // said the same thing twice and put the useful target second.
+          <p className="min-w-0 text-sm text-muted-foreground">
+            <Link to={link(`/person/${data.focus.id}`)} className="font-medium text-foreground underline underline-offset-2 hover:no-underline">
+              {displayName(data.focus)}
+            </Link>
+            {' '}
+            {lifespan(data.focus.birthYear, data.focus.deathYear, yearLimit(data.focus.deathYearDate))}
+            {lineCount && (
+              <>
+                {' · '}
+                <span id="line-summary">
+                  {t('tree.lineSummary')
+                    .replace('{people}', String(lineCount.people))
+                    .replace('{generations}', String(lineCount.generations))}
+                </span>
+              </>
+            )}
+          </p>
+        )}
+        <div className="ml-auto">
+          <TreeSettings
+            up={up}
+            down={down}
+            upOptions={UP_DEPTHS}
+            downOptions={DEPTHS}
+            showDown={view === 'family' || view === 'list'}
+            wholeLine={view === 'line'}
+            onUp={value => setDepth('up', value)}
+            onDown={value => setDepth('down', value)}
+          />
+        </div>
       </div>
 
       {/* only the very first load has nothing to show; a reload keeps the chart */}
@@ -218,7 +237,7 @@ export default function TreePage() {
           aria-labelledby={`tab-${view}`}
           // The gap below the tabs lives here, on the row, so the chart and the
           // person panel share one top edge.
-          className="mt-4 flex min-h-0 flex-1 gap-3"
+          className="mt-3 flex min-h-0 flex-1 gap-3"
         >
           {/* One switcher across all the views, so every combination fades —
               including to and from the list, which is HTML rather than SVG. */}

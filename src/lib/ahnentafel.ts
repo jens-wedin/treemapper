@@ -79,6 +79,14 @@ export function flattenAncestors(root: AncestorNode, maxGenerations: number): An
   return slots.sort((a, b) => a.ahnentafel - b.ahnentafel);
 }
 
+/** How many different ancestors there are, and how many generations back they reach. */
+export function countAncestors(slots: AncestorSlot[]): { people: number; generations: number } {
+  return {
+    people: new Set(slots.filter(s => s.ahnentafel > 1).map(s => s.person.id)).size,
+    generations: slots.reduce((most, s) => Math.max(most, generationOf(s.ahnentafel)), 0),
+  };
+}
+
 /**
  * Re-numbers a separately fetched ancestor tree as if it had always hung at
  * `under` in the main chart, so an expanded branch keeps the same numbering —

@@ -85,21 +85,16 @@ export default function LineChart({ data, onSelect, selectedId }: {
   /** From the active person back to the start, to show how they are related. */
   const path = new Set(lineDownFrom(byKey.get(activeKey)?.ahnentafel ?? 1));
   const { x: panX, k } = viewport.view;
-  const oldest = layout.generations.at(-1)?.generation ?? 0;
-  const people = new Set(layout.nodes.map(n => n.person.id)).size - 1;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <p id="line-summary" className="mb-2 text-sm text-muted-foreground">
-        {t('tree.lineSummary').replace('{people}', String(people)).replace('{generations}', String(oldest))}
-      </p>
       <p id="chart-instructions" className="sr-only">{t('tree.instructionsLine')}</p>
       <div ref={viewport.wrapRef} className="chart-canvas relative min-h-[320px] w-full flex-1 overflow-hidden rounded-lg border">
         <svg
           ref={viewport.svgRef}
           role="group"
           aria-label={t('tree.lineLabel')}
-          aria-describedby="line-summary chart-instructions"
+          aria-describedby="chart-instructions"
           className="cursor-grab touch-none active:cursor-grabbing"
           {...viewport.svgProps}
         >

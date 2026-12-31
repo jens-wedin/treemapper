@@ -108,6 +108,27 @@
 }
 
 /*
+ * The way from an ancestor back to the start of the direct line. Thicker and
+ * pulsing for as long as that person's panel is open, so that closing it is
+ * also how the movement is stopped. The width is in screen pixels: zoomed out
+ * to sixteen generations it would otherwise be thinner than a hair.
+ */
+.chart-way {
+  fill: none;
+  stroke: var(--card-stroke-active);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.chart-way-chosen {
+  stroke-width: 5;
+  animation: chart-way-pulse 900ms ease-in-out infinite alternate;
+}
+@keyframes chart-way-pulse {
+  from { stroke-width: 5; opacity: 1; }
+  to { stroke-width: 8; opacity: 0.6; }
+}
+
+/*
  * The card you have picked.
  *
  * A one-shot snap rather than a pulse: something that never stops moving is
@@ -229,6 +250,7 @@
   .chart-entering-morph,
   .chart-selected-ring,
   .chart-selected-wedge,
+  .chart-way-chosen,
   .panel-entering,
   .panel-leaving {
     animation: none;

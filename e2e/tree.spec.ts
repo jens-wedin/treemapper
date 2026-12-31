@@ -257,6 +257,30 @@ test.describe('the direct line', () => {
     await expect(card(page, 3)).toBeFocused();
   });
 
+  test('thickens and pulses the way back from a clicked person until the panel closes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/wedin/tree?view=line');
+    const way = page.locator('[data-way]');
+    const look = () => way.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { width: parseFloat(style.strokeWidth), animation: style.animationName };
+    });
+    await card(page, 6).click();
+    await expect(page.locator('[data-on-path]')).toHaveCount(2);
+    expect(await look()).toMatchObject({ animation: 'chart-way-pulse' });
+    expect((await look()).width).toBeGreaterThanOrEqual(5);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await look()).toEqual({ width: 5, animation: 'none' });
+
+    // Someone chosen from inside the panel gets the line too.
+    await page.getByRole('complementary').locator(`text=${await page.locator('[data-node-key="a12"]').locator('text').first().textContent()}`).first().click();
+    await expect(page.locator('[data-on-path]')).toHaveCount(3);
+
+    await page.getByRole('complementary').getByRole('button', { name: 'Close' }).click();
+    await expect.poll(async () => (await look()).width).toBeLessThan(5);
+  });
+
   test('keeps the chosen person in view when the panel opens beside the chart', async ({ page }) => {
     await page.goto('/wedin/tree?view=line');
     await card(page, 1).focus();

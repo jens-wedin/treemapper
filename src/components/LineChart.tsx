@@ -47,11 +47,19 @@ export default function LineChart({ data, onSelect, selectedId }: {
     ensureVisible(node.x - width / 2, node.y);
   }, [ensureVisible, width]);
 
+  // Whose way back is drawn: the person in the panel if they are in the chart,
+  // also when picked from inside the panel, or else wherever the keyboard is.
+  const active = byKey.get(activeKey);
+  const chosen = active?.person.id === selectedId
+    ? active
+    : layout.nodes.find(n => n.person.id === selectedId);
+  const wayEnd = chosen ?? active;
+  const isChosen = chosen !== undefined;
+
   // The person panel takes a third of the width as it opens, and may have been
   // opened from a card in just that third. `ensureVisible` is new for each size.
   useEffect(() => {
-    const active = byKey.get(activeKey);
-    if (active && active.person.id === selectedId) bringIntoView(active);
+    if (chosen) bringIntoView(chosen);
     // Only a selection or a new width may move the chart, not the arrow keys.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, bringIntoView]);
@@ -83,7 +91,7 @@ export default function LineChart({ data, onSelect, selectedId }: {
   }
 
   /** From the active person back to the start, to show how they are related. */
-  const path = new Set(lineDownFrom(byKey.get(activeKey)?.ahnentafel ?? 1));
+  const way = new Set(lineDownFrom(wayEnd?.ahnentafel ?? 1));
   const { x: panX, k } = viewport.view;
 
   return (
@@ -99,18 +107,23 @@ export default function LineChart({ data, onSelect, selectedId }: {
           {...viewport.svgProps}
         >
           <g transform={viewport.transform} className={viewport.transformClass}>
-            {/* The way down from the active person is drawn last, on top. */}
-            {[false, true].flatMap(onPath => layout.links.filter(l => path.has(l.parent) === onPath).map(l => (
+            {layout.links.filter(l => !way.has(l.parent)).map(l => (
               <path
                 key={l.parent}
                 aria-hidden
-                data-on-path={onPath || undefined}
                 d={l.path}
                 className="fill-none"
-                style={{ stroke: onPath ? 'var(--card-stroke-active)' : BRANCH_COLORS[branchOf(l.parent)].stroke }}
-                strokeWidth={onPath ? 3 : 1.25}
+                style={{ stroke: BRANCH_COLORS[branchOf(l.parent)].stroke }}
+                strokeWidth={1.25}
               />
-            )))}
+            ))}
+            {/* The way back to the start, on top of the rest. One group carries the
+                pulse, keyed by its end, so every piece of it beats together. */}
+            <g key={wayEnd?.key} data-way aria-hidden className={`chart-way ${isChosen ? 'chart-way-chosen' : ''}`}>
+              {layout.links.filter(l => way.has(l.parent)).map(l => (
+                <path key={l.parent} data-on-path d={l.path} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
             {layout.nodes.map(n => {
               const colors = BRANCH_COLORS[n.branch];
               const active = n.key === activeKey;

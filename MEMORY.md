@@ -497,12 +497,22 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
 **Karl Petter Jonsson's parents** (2026-12-31, backup `before-karl-petter`, S500822-S500828). Hissjön had two boys
   called Carl Petter in Feb 1814. I503591 (b. 6 Feb) is the son of Jon Andersson I504990 and Johanna Johansdotter
   I504991, not of Jon Jonsson and Anna Maria Pehrsdotter (their boy was born on the 14th). Family F500851 is deleted;
-  Anna Maria I503597 died a baby on 15 Dec 1793, so Jan Jonsson's real wife is still unknown. Maja Stina I503607 got
+  Anna Maria I503597 died a baby on 15 Dec 1793, so she was never Jan Jonsson's wife (see the leads below). Maja Stina I503607 got
   her birth (1761, day not in the book), her marriage (9 Mar 1788) and parents I504992/I504993. Seven children from a
   Smart Match left Olof Mattsson's family F500260: Chersten I503818 and Marit I503820 (Nås, book not checked, no
   parents now) and five Hagans from Foldereid, Norway, now under Ole Hagan I504994, whose name is only inferred.
-  Not added: Pehr Olofsson I503606's parents Olof Persson 1731 and Anna Persdr 1728, and his children Olof 1788,
-  Nils Petter 1790, Johannes 1795, Maja Stina 1797 (Stöcke no. 8, S500828).
+  **Added after that** (backup `before-pehr-olofsson`, S500829): Pehr Olofsson I503606's parents Olof Persson I504995
+  and Anna Persdotter I504996 (F501203) and four children I504997-I505000 (F500856), years only.
+  **Leads read but not entered** (Umeå landsförsamling, SE/HLA/1010219):
+  - Jon Andersson I504990 is most likely Jonas, b. 19 Oct 1782 in Strömbäck (C/3 `C0034533_00536`), to Anders Jonsson
+    and Margareta Israelsdotter, both b. 1757. They had Anna Helena in Hissjön in 1785 (C/4 `C0034534_00042`) and
+    share the Hissjön pages with Jon in A I/11b p. 764 (`C0034488_00396`) and A I/12c p. 1050 (`C0034492_00511`).
+    No page says outright that he is their son.
+  - Johanna Johansdotter I504991 was b. 1785, but is not in Umeå's 1785 births. A sister came from Bygdeå: look there.
+    Sons besides Karl Petter: Johan 1810, Anders 1812.
+  - Jan Jonsson I503596 (b. 18 Nov 1789) married Anna Maria Pehrsdotter b. 1793 of Hissjön; children Ulrica Sophia
+    1812, Carl Petter 14 Feb 1814, Jonas 1817, Jonas 1818, Maja Helena 1819 (A I/11b p. 762, `C0034488_00394`). She is
+    probably Pehr Andersson and Greta Sophia Olofsdotter's daughter (p. 759, `C0034488_00391`).
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

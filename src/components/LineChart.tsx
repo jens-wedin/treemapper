@@ -127,7 +127,10 @@ export default function LineChart({ data, onSelect, selectedId }: {
             {layout.nodes.map(n => {
               const colors = BRANCH_COLORS[n.branch];
               const active = n.key === activeKey;
-              const selected = n.person.id === selectedId;
+              const selected = n === chosen;
+              // The same person elsewhere: a hint on the ×3, not a second highlight,
+              // which reads as if somebody else had been picked as well.
+              const alsoHere = !selected && n.person.id === selectedId;
               const issue = issueMarks[n.person.id];
               const right = rightText(n, showYears);
               const nameEnd = (right ? right.length * YEARS_CHAR + 6 : 0) + PAD * 2 + (issue ? 18 : 0);
@@ -138,6 +141,7 @@ export default function LineChart({ data, onSelect, selectedId }: {
                   key={n.key}
                   data-tree-node={n.person.id}
                   data-node-key={n.key}
+                  data-chosen={selected || undefined}
                   tabIndex={active ? 0 : -1}
                   role="button"
                   aria-label={label}
@@ -162,7 +166,12 @@ export default function LineChart({ data, onSelect, selectedId }: {
                     {cut(displayName(n.person), Math.floor((width - nameEnd) / NAME_CHAR))}
                   </text>
                   <text x={width - PAD - (issue ? 18 : 0)} y={LINE_H / 2 + 4} textAnchor="end" fontSize={11.5} className="fill-foreground/80 tabular-nums">
-                    {right}
+                    {n.places > 1 && (
+                      <tspan style={alsoHere ? { fill: 'var(--card-stroke-active)', fontWeight: 700 } : undefined}>
+                        {`×${n.places}`}
+                      </tspan>
+                    )}
+                    {n.places > 1 ? right.slice(`×${n.places}`.length) : right}
                   </text>
                   {issue && <IssueBadge mark={issue} cx={width - 13} cy={LINE_H / 2} />}
                 </g>

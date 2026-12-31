@@ -281,6 +281,19 @@ test.describe('the direct line', () => {
     await expect.poll(async () => (await look()).width).toBeLessThan(5);
   });
 
+  test('highlights only the place that was clicked when someone appears in several', async ({ page }) => {
+    await page.goto('/wedin/tree?view=line');
+    const repeated = page.locator('[data-tree-node]').filter({ hasText: '×' });
+    const id = await repeated.first().getAttribute('data-tree-node');
+    const places = page.locator(`[data-tree-node="${id}"]`);
+    expect(await places.count()).toBeGreaterThan(1);
+    await places.nth(1).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('complementary')).toBeVisible();
+    await expect(page.locator('[data-chosen]')).toHaveCount(1);
+    await expect(places.nth(1)).toHaveAttribute('data-chosen', 'true');
+  });
+
   test('keeps the chosen person in view when the panel opens beside the chart', async ({ page }) => {
     await page.goto('/wedin/tree?view=line');
     await card(page, 1).focus();

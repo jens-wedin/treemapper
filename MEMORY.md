@@ -546,6 +546,15 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   I503600's nine children I505024-I505032, births from Arnäs C/3 C0032643 (S500852-S500860, backup `before-arnas-births`). Lisa Stina
   I505024's entry calls the mother Ersdotter and its month is overwritten, so her date is approximate. In that book
   1810 starts at image 165, 1812 at 174, 1813 at 181, 1822 at 261, 1824 at 279, 1826 at 298, 1830 at about 345.
+  Followed to 1872 (S500861-S500869, backup `before-stybbersmark-deaths`): deaths of I503600 (30 Nov 1855), I503601 (7 Feb 1871) and
+  I505030 (11 May 1850), marriage of F500850 (1 Oct 1854). Pages: A I/7 C0032627 img 238; A I/8 C0032628 img 297; A I/9b C0032630
+  img 31-32; A I/10b C0032632 img 111 (Stybbersmark is p. 110-118, img = page + 1 up to p. 115; no register at the front);
+  C/4 C0032644 also holds deaths and weddings before 1862 (use its table of contents: deaths 1850 img 294, 1855 img 308-309,
+  weddings 1854 img 304); deaths from 1862 are F/1 A0012758 (1871 img 54).
+  Not added, needs a yes: I505031's husband Johan Mårtensson (b. 1816) and seven children 1847-1860. Unread: where I503594 moved
+  14 Apr 1857 (looks like Gideå, 1010044); A I/8 p. 45 (Jonas), p. 59 (Cathrina Sophia), p. 505 (Sara Maglena).
+  Next cluster Umeå lfs: Håkan's children in Överboda I503699-I503712. I503699 Jakob b. 1733 and I503703 Margareta b. 1738 have
+  younger siblings of the same name, so look for their deaths before Sep 1740 and Nov 1746.
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
 - About 1,330 deaths without a date remain. Most need one church book each.
 

@@ -3,10 +3,7 @@ import { z } from 'zod';
 import { getTree } from '../lib/tree';
 import type { TreeResolver } from './trees';
 
-/**
- * "All" is still a number: a line this long is broken data, and following it
- * could double the answer with every step.
- */
+/** Deeper than any real record goes. getTree also limits how many people that may be. */
 const ALL_GENERATIONS = 30;
 
 const querySchema = z.object({

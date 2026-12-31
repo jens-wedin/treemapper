@@ -188,6 +188,13 @@ function familiesOf(db: Db, id: string): { spouseId: string | null; childIds: st
 }
 
 /**
+ * The most ancestor places one chart may hold. Depth alone is no limit: with
+ * siblings marrying in every generation, each one doubles the answer. A chart
+ * that would pass this ends a whole generation early, on both sides alike.
+ */
+export const MAX_ANCESTORS = 20_000;
+
+/**
  * Assembles the chart payload: ancestors up and descendants down from the
  * focus person. Cycle guard: a person already on the current path is not
  * expanded again (self-ancestry exists as a Konsekvens category in the data —
@@ -200,11 +207,23 @@ export function getTree(db: Db, id: string, up = 3, down = 3): TreeData | null {
   // Gathered a generation at a time before anything is assembled: asking for
   // each person separately took over two seconds for a line of sixteen.
   const parentsOf = new Map<string, string[]>();
-  let level = [id];
-  for (let depth = 0; depth <= up && level.length; depth++) {
-    const found = parentIdsOfAll(db, level);
+  // How many places each person holds in the generation, not just who is in it:
+  // where relatives marry, few people can still fill an endless chart.
+  let level = new Map<string, number>([[id, 1]]);
+  let total = 1;
+  let depthShown = 0;
+  while (level.size) {
+    const found = parentIdsOfAll(db, [...level.keys()].filter(p => !parentsOf.has(p)));
     for (const [child, parents] of found) parentsOf.set(child, parents);
-    level = [...new Set([...found.values()].flat())].filter(p => !parentsOf.has(p));
+    if (depthShown >= up) break;
+    const next = new Map<string, number>();
+    for (const [child, places] of level) {
+      for (const p of parentsOf.get(child) ?? []) next.set(p, (next.get(p) ?? 0) + places);
+    }
+    for (const places of next.values()) total += places;
+    if (total > MAX_ANCESTORS) break;
+    level = next;
+    depthShown += 1;
   }
   const people = fetchPersons(db, [...parentsOf.keys()]);
 
@@ -250,7 +269,7 @@ export function getTree(db: Db, id: string, up = 3, down = 3): TreeData | null {
 
   return {
     focus,
-    ancestors: ancestors(focus, up, new Set([id])),
+    ancestors: ancestors(focus, depthShown, new Set([id])),
     descendants: descendants(focus, down, new Set([id])),
   };
 }

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { runImport } from '../scripts/import';
 import { createDb, type Db } from '../db/client';
 import { families, familyChildren, persons, media, events } from '../db/schema';
-import { getTree } from './tree';
+import { getTree, MAX_ANCESTORS } from './tree';
 
 let dir: string;
 let db: Db;
@@ -125,6 +125,36 @@ describe('getTree', () => {
     expect(getTree(cdb, 'C2')!.focus.country).toBeNull();
     expect(getTree(cdb, 'C3')!.focus.country).toBe('FI');
     expect(getTree(cdb, 'C4')!.focus.country).toBeNull();
+  });
+
+  it('stops at whole generations when siblings marrying would double the answer without end', () => {
+    const doubling = createDb(path.join(dir, 'doubling.db'));
+    for (let g = 0; g <= 18; g++) {
+      doubling.insert(persons).values([
+        { id: `M${g}`, givenName: 'M', surname: String(g), sex: 'M' },
+        { id: `F${g}`, givenName: 'F', surname: String(g), sex: 'F' },
+      ]).run();
+      doubling.insert(families).values({ id: `C${g}`, husbandId: `M${g}`, wifeId: `F${g}` }).run();
+      if (g > 0) {
+        doubling.insert(familyChildren).values([
+          { familyId: `C${g}`, childId: `M${g - 1}`, seq: 0 },
+          { familyId: `C${g}`, childId: `F${g - 1}`, seq: 1 },
+        ]).run();
+      }
+    }
+    const { ancestors } = getTree(doubling, 'M0', 18, 0)!;
+    let count = 0;
+    const edges = new Set<string>();
+    const walk = (n: typeof ancestors, depth: number) => {
+      count += 1;
+      if (!n.parents.length) edges.add(`${depth}/${n.hasMoreAncestors}`);
+      n.parents.forEach(p => walk(p, depth + 1));
+    };
+    walk(ancestors, 0);
+    expect(count).toBeLessThanOrEqual(MAX_ANCESTORS);
+    // Father's and mother's side end at the same depth, and both say there is more.
+    expect(edges.size).toBe(1);
+    expect([...edges][0]).toMatch(/true$/);
   });
 
   it('survives ancestry cycles', () => {

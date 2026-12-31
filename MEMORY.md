@@ -578,10 +578,10 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
   1745 img 225, 1746 img 226, 1747 img 227, 1748 img 229, 1749 img 231, 1750 img 233, 1751 img 241, 1752 img 243,
   1753 img 244-245, where the deaths end). Settled: Margareta I503703's birth, Sven I503700, Jakob I503704,
   Catarina I503709 (d. 29 Dec 1750), Dordea I504073 (listed 16 Jan 1737).
-  - Open: C/2 img 206 has Håkan's daughter Margareta d. 7, bur. 15 April on the 1738 page, before I503703 was born
-    (26 Jun 1738). Probably April 1739 on the wrong page: 15 April was a Sunday in 1739, not 1738, and the blotted age
-    can be 41 weeks. But I503703 has the married name Matsson, without a husband; it may belong to I503708. Ask first.
-  - Open: I504072 has his wife's date, 16 Jan 1737, which img 203 does not support; hers is probably a burial.
+  - Decided by the user (backup `before-overboda-deaths`, S500891): I503703 d. ABT 7 APR 1739, though C/2 img 206 has the
+    entry on the 1738 page, before her birth; the reasons are in her note. Her married name Matsson, without a husband, is
+    unexplained and may belong to I503708. I504072's death date, copied from the wife, is removed. Dordea I504073's
+    16 Jan 1737 is now a burial, with the death ABT JAN 1737.
   - Not found, at page scale: Jakob I503699 1733-1740; Helena I503707 and Catarina I503710 to autumn 1753. Next:
     C/3 C0034533 (from 1756) and the marriages, also for Magdalena I503711.
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.

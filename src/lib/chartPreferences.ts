@@ -49,3 +49,6 @@ export const useIssueMarkPreference =
  */
 export const useAddRelativePreference =
   createToggle('treemapper-add-relative', ['wedin-tree-add-relative', 'wedin-tree-lagg-till-slakting'], false);
+
+/** "Show years" in the direct line, where leaving them out makes room for more generations. */
+export const useYearsPreference = createToggle('treemapper-show-years', [], true);

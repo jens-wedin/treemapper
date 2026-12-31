@@ -2,7 +2,7 @@ import { Settings2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { t } from '../lib/i18n';
-import { useAddRelativePreference, useFlagPreference, useIssueMarkPreference } from '../lib/chartPreferences';
+import { useAddRelativePreference, useFlagPreference, useIssueMarkPreference, useYearsPreference } from '../lib/chartPreferences';
 
 /**
  * Everything about *how* the tree is drawn, behind one icon: how many
@@ -28,6 +28,7 @@ export default function TreeSettings({
 }) {
   const [showFlags, setShowFlags] = useFlagPreference();
   const [showIssues, setShowIssues] = useIssueMarkPreference();
+  const [showYears, setShowYears] = useYearsPreference();
   const [addRelatives, setAddRelatives] = useAddRelativePreference();
 
   return (
@@ -77,6 +78,12 @@ export default function TreeSettings({
             <label className="flex items-center gap-2 text-sm text-foreground">
               <input type="checkbox" checked={showFlags} onChange={e => setShowFlags(e.target.checked)} />
               {t('tree.showFlags')}
+            </label>
+          )}
+          {wholeLine && (
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" checked={showYears} onChange={e => setShowYears(e.target.checked)} />
+              {t('tree.showYears')}
             </label>
           )}
           <label className="flex items-center gap-2 text-sm text-foreground" title={t('tree.showIssuesHint')}>

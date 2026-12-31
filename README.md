@@ -70,7 +70,8 @@ reserved.
   **Family** (ancestors up, descendants down, partners as couples), **Pedigree**
   and **Fan chart** (ancestors only, colour-coded by the four grandparent lines,
   unfoldable one branch at a time), **Direct line** (every known father and
-  mother in one chart, to the end of every line), and **List** (the accessible equivalent).
+  mother in one chart, to the end of every line,
+  with or without years), and **List** (the accessible equivalent).
   Pan/zoom, a person panel, country flags and full keyboard navigation
   throughout; the pedigree morphs into the fan on a view change.
 - **Editing** — in-place editing of fields, events and relations on the person

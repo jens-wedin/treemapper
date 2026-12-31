@@ -273,6 +273,20 @@ test.describe('the direct line', () => {
     }).toBe(true);
   });
 
+  test('leaves the years out of narrower cards, but not out of what is read aloud', async ({ page }) => {
+    await page.goto('/wedin/tree?view=line');
+    const width = () => card(page, 2).locator('rect').getAttribute('width').then(Number);
+    const wide = await width();
+    await expect(card(page, 2).locator('text')).toContainText(['', /\d{4}/]);
+    await openSettings(page);
+    await page.getByLabel('Show years').click();
+    await expect.poll(width).toBeLessThan(wide);
+    await expect(card(page, 2).locator('text').last()).not.toContainText(/\d{4}/);
+    await expect(card(page, 2)).toHaveAttribute('aria-label', /\d{4}/);
+    await page.reload();
+    await expect.poll(width).toBeLessThan(wide);
+  });
+
   test('offers no generation setting, and the other charts get theirs back', async ({ page }) => {
     await page.goto('/wedin/tree?view=line');
     await openSettings(page);

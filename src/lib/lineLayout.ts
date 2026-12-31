@@ -4,10 +4,11 @@ import type { NavMap } from './treeLayout';
 import type { TreePerson } from '../../lib/tree';
 
 export const LINE_W = 264;
+/** Without the years a name needs less, and more generations fit the screen. */
+export const LINE_W_NAMES = 204;
 export const LINE_H = 24;
 /** Room between two columns for the lines to spread out in. */
-const LINE_GAP = 96;
-export const LINE_COL = LINE_W + LINE_GAP;
+const LINE_GAP = 76;
 /** From a father to the mother under him. */
 export const LINE_ROW = LINE_H + 4;
 /** From one couple to the next in the same column. */
@@ -51,7 +52,8 @@ export function lineDownFrom(ahnentafel: number): number[] {
  * thousands of pixels from her child once there are sixteen generations to make
  * room for. The order within a column never changes, so the lines cannot cross.
  */
-export function layoutLine(slots: AncestorSlot[]): LineLayout {
+export function layoutLine(slots: AncestorSlot[], width = LINE_W): LineLayout {
+  const columnStep = width + LINE_GAP;
   const places = new Map<string, number>();
   for (const s of slots) places.set(s.person.id, (places.get(s.person.id) ?? 0) + 1);
 
@@ -70,7 +72,7 @@ export function layoutLine(slots: AncestorSlot[]): LineLayout {
       key: `a${s.ahnentafel}`,
       ahnentafel: s.ahnentafel,
       person: s.person,
-      x: generation * LINE_COL,
+      x: generation * columnStep,
       y: Math.max(free, child?.y ?? 0),
       branch: branchOf(s.ahnentafel),
       places: places.get(s.person.id)!,
@@ -84,7 +86,7 @@ export function layoutLine(slots: AncestorSlot[]): LineLayout {
   const nav: NavMap = {};
   for (const node of nodes) {
     const parents = [node.ahnentafel * 2, node.ahnentafel * 2 + 1].flatMap(n => nodeOf.get(n) ?? []);
-    const from = node.x + LINE_W / 2;
+    const from = node.x + width / 2;
     const bend = from + LINE_GAP / 2;
     for (const parent of parents) {
       links.push({
@@ -102,15 +104,15 @@ export function layoutLine(slots: AncestorSlot[]): LineLayout {
     });
   }
 
-  const generations = [...columns.keys()].map(generation => ({ generation, x: generation * LINE_COL }));
+  const generations = [...columns.keys()].map(generation => ({ generation, x: generation * columnStep }));
   return {
     nodes,
     links,
     generations,
     nav,
     bounds: {
-      minX: -LINE_W / 2 - 20,
-      maxX: (generations.at(-1)?.x ?? 0) + LINE_W / 2 + 20,
+      minX: -width / 2 - 20,
+      maxX: (generations.at(-1)?.x ?? 0) + width / 2 + 20,
       minY: -LINE_H / 2 - HEADING_SPACE,
       maxY: Math.max(0, ...nodes.map(n => n.y)) + LINE_H / 2 + 20,
     },

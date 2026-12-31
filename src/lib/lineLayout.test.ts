@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { AncestorSlot } from './ahnentafel';
-import { layoutLine, lineDownFrom, LINE_ROW } from './lineLayout';
+import { layoutLine, lineDownFrom, LINE_ROW, LINE_W } from './lineLayout';
 
 const slot = (ahnentafel: number, id = `P${ahnentafel}`): AncestorSlot => ({
   ahnentafel,
@@ -41,6 +41,12 @@ describe('layoutLine', () => {
     const oldest = layout.nodes.filter(n => n.ahnentafel >= 16).map(n => n.y);
     const steps = oldest.slice(1).map((y, i) => y - oldest[i]!);
     expect(steps.every((step, i) => (i % 2 ? step > LINE_ROW : step === LINE_ROW))).toBe(true);
+  });
+
+  it('moves the columns closer together when the cards are narrower', () => {
+    const slots = [1, 2, 4].map(n => slot(n));
+    const step = (width?: number) => layoutLine(slots, width).generations[1]!.x;
+    expect(step() - step(LINE_W - 80)).toBe(80);
   });
 
   it('follows a person down to the start of the line', () => {

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { TreeData } from '../../lib/tree';
 import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { BRANCH_COLORS, branchOf, flattenAncestors } from '../lib/ahnentafel';
-import { layoutLine, lineDownFrom, LINE_H, LINE_W, type LineNode } from '../lib/lineLayout';
+import { layoutLine, lineDownFrom, LINE_H, LINE_W, LINE_W_NAMES, type LineNode } from '../lib/lineLayout';
 import { computeStart, useChartViewport } from '../lib/useChartViewport';
-import { useIssueMarkPreference } from '../lib/chartPreferences';
+import { useIssueMarkPreference, useYearsPreference } from '../lib/chartPreferences';
 import { useIssueMarks } from '../lib/issueMarks';
 import { cardLabel } from './PersonCard';
 import IssueBadge from './IssueBadge';
@@ -19,9 +19,9 @@ const cut = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 
 /** What sits at the right end of a card: "×2  1789–1861". */
-const rightText = (node: LineNode): string => [
+const rightText = (node: LineNode, showYears: boolean): string => [
   node.places > 1 ? `×${node.places}` : '',
-  lifespan(node.person.birthYear, node.person.deathYear, yearLimit(node.person.deathYearDate)),
+  showYears ? lifespan(node.person.birthYear, node.person.deathYear, yearLimit(node.person.deathYearDate)) : '',
 ].filter(Boolean).join('  ');
 
 /** Every known father and mother of the focus person, as far back as they go. */
@@ -30,7 +30,10 @@ export default function LineChart({ data, onSelect, selectedId }: {
   onSelect: (personId: string) => void;
   selectedId: string | null;
 }) {
-  const layout = useMemo(() => layoutLine(flattenAncestors(data.ancestors, Infinity)), [data]);
+  const [showYears] = useYearsPreference();
+  const width = showYears ? LINE_W : LINE_W_NAMES;
+  const slots = useMemo(() => flattenAncestors(data.ancestors, Infinity), [data]);
+  const layout = useMemo(() => layoutLine(slots, width), [slots, width]);
   const viewport = useChartViewport(layout.bounds, computeStart);
   const [showIssues] = useIssueMarkPreference();
   const issueMarks = useIssueMarks(showIssues);
@@ -40,9 +43,9 @@ export default function LineChart({ data, onSelect, selectedId }: {
   const { ensureVisible } = viewport;
   const bringIntoView = useCallback((node: LineNode) => {
     // Both ends of the card, so the whole of it comes into view.
-    ensureVisible(node.x + LINE_W / 2, node.y);
-    ensureVisible(node.x - LINE_W / 2, node.y);
-  }, [ensureVisible]);
+    ensureVisible(node.x + width / 2, node.y);
+    ensureVisible(node.x - width / 2, node.y);
+  }, [ensureVisible, width]);
 
   // The person panel takes a third of the width as it opens, and may have been
   // opened from a card in just that third. `ensureVisible` is new for each size.
@@ -118,8 +121,8 @@ export default function LineChart({ data, onSelect, selectedId }: {
               const active = n.key === activeKey;
               const selected = n.person.id === selectedId;
               const issue = issueMarks[n.person.id];
-              const right = rightText(n);
-              const nameEnd = right.length * YEARS_CHAR + PAD * 2 + (issue ? 18 : 0);
+              const right = rightText(n, showYears);
+              const nameEnd = (right ? right.length * YEARS_CHAR + 6 : 0) + PAD * 2 + (issue ? 18 : 0);
               const repeated = n.places > 1 ? t('tree.linePlaces').replace('{n}', String(n.places)) : '';
               const label = [cardLabel(n.person, issue), repeated].filter(Boolean).join('. ');
               return (
@@ -130,7 +133,7 @@ export default function LineChart({ data, onSelect, selectedId }: {
                   tabIndex={active ? 0 : -1}
                   role="button"
                   aria-label={label}
-                  transform={`translate(${n.x - LINE_W / 2} ${n.y - LINE_H / 2})`}
+                  transform={`translate(${n.x - width / 2} ${n.y - LINE_H / 2})`}
                   className="chart-node chart-card cursor-pointer outline-none"
                   onClick={() => onSelect(n.person.id)}
                   onFocus={() => setActiveKey(n.key)}
@@ -138,7 +141,7 @@ export default function LineChart({ data, onSelect, selectedId }: {
                 >
                   <title>{label}</title>
                   <rect
-                    width={LINE_W}
+                    width={width}
                     height={LINE_H}
                     rx={5}
                     strokeWidth={active || selected ? 2.5 : 1}
@@ -148,12 +151,12 @@ export default function LineChart({ data, onSelect, selectedId }: {
                     }}
                   />
                   <text x={PAD} y={LINE_H / 2 + 4.5} fontSize={13} fontWeight={n.key === 'a1' ? 700 : 500} className="fill-foreground">
-                    {cut(displayName(n.person), Math.floor((LINE_W - nameEnd) / NAME_CHAR))}
+                    {cut(displayName(n.person), Math.floor((width - nameEnd) / NAME_CHAR))}
                   </text>
-                  <text x={LINE_W - PAD - (issue ? 18 : 0)} y={LINE_H / 2 + 4} textAnchor="end" fontSize={11.5} className="fill-foreground/80 tabular-nums">
+                  <text x={width - PAD - (issue ? 18 : 0)} y={LINE_H / 2 + 4} textAnchor="end" fontSize={11.5} className="fill-foreground/80 tabular-nums">
                     {right}
                   </text>
-                  {issue && <IssueBadge mark={issue} cx={LINE_W - 13} cy={LINE_H / 2} />}
+                  {issue && <IssueBadge mark={issue} cx={width - 13} cy={LINE_H / 2} />}
                 </g>
               );
             })}

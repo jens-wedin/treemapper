@@ -582,8 +582,18 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
     entry on the 1738 page, before her birth; the reasons are in her note. Her married name Matsson, without a husband, is
     unexplained and may belong to I503708. I504072's death date, copied from the wife, is removed. Dordea I504073's
     16 Jan 1737 is now a burial, with the death ABT JAN 1737.
-  - Not found, at page scale: Jakob I503699 1733-1740; Helena I503707 and Catarina I503710 to autumn 1753. Next:
-    C/3 C0034533 (from 1756) and the marriages, also for Magdalena I503711.
+  - Not found, at page scale: Jakob I503699's death 1733-1740.
+  - The daughters (backup `before-overboda-daughters`, S500892-S500896): the household is in A I/6 C0034481 img 127
+    (p. 115, Öfwerbodan no. 4; the village is img 125-127, Klabböle not located, Röbäck 92, Kåddis 110, Vännäs 150, Sävar 235).
+    Margareta I503708, Catarina I503710 and Magdalena I503711 are there to 1767, Helena I503707 to 1766: none died a child.
+    Marriages in C/3 C0034533: 1763 img 318, 1766 img 320, 1768 img 321, 1770 img 322, 1772 img 323, 1774 img 324-325,
+    1775 img 325-326, 1776 img 327, 1778 img 329, 1780 img 331, 1782 img 333. Cited: Israel I503608 20 Sep 1772,
+    Natanael I503702 and Helena Hansdotter 27 Oct 1774, Helena I503707 (father's name overwritten) and Anders Burström
+    22 [?] Oct 1775, Magdalena I503711 and Anders Ersson of Klabböle 3 Dec 1775. The three spouses await a yes.
+  - Open: Israel's wife I503609 may be the wrong Anna Olofsdotter: the book says Överboda, the tree Bygdeträsk. Read her
+    death in 1828 first. Not enlarged yet: Erik I503705, banns 15 Feb 1767 (img 320); Jakob I503706, autumn 1776 (img 327).
+  - No marriage for Margareta or Catarina Sep 1763 - Sep 1782. Unread: C/3 deaths, later marriages, Margareta's death
+    in 1807 (Nordmaling).
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
 - About 1,330 deaths without a date remain. Most need one church book each.
 

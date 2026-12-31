@@ -69,7 +69,7 @@ test('an imported tree is named after itself too', async ({ page }) => {
   await page.getByLabel('Name of the family tree').fill('Farfars gren');
   await page.getByRole('button', { name: 'Import', exact: true }).click();
 
-  await expect(page.getByText(/3/).first()).toBeVisible();
-  expect(fs.existsSync(path.join(FRESH, 'trees', 'farfars-gren.db'))).toBe(true);
+  // Wait for the file itself: the page has a "3" on it before the import is done.
+  await expect.poll(() => fs.existsSync(path.join(FRESH, 'trees', 'farfars-gren.db'))).toBe(true);
   expect(fs.existsSync(path.join(FRESH, 'family.db'))).toBe(false);
 });

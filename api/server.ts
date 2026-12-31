@@ -12,6 +12,7 @@ import { createMergeApi } from './merge';
 import { createSourcesApi } from './sources';
 import { createExportApi } from './export';
 import { createStatisticsApi } from './statistics';
+import { createBirthplacesApi } from './birthplaces';
 import { createCountriesApi } from './countries';
 import { createHistoryApi } from './history';
 
@@ -30,6 +31,7 @@ app.route('/', createMergeApi(tree));
 app.route('/', createSourcesApi(tree));
 app.route('/', createExportApi(tree));
 app.route('/', createStatisticsApi(tree));
+app.route('/', createBirthplacesApi(tree));
 app.route('/', createCountriesApi(tree));
 app.route('/', createHistoryApi(tree));
 

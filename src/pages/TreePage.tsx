@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { TreeData } from '../../lib/tree';
+import type { BirthplaceData } from '../../lib/birthplaces';
 import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { ApiError, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
@@ -22,6 +23,7 @@ import TreePersonPanel from '../components/TreePersonPanel';
 import PedigreeChart from '../components/PedigreeChart';
 import FanChart from '../components/FanChart';
 import LineChart from '../components/LineChart';
+import BirthplaceMap from '../components/BirthplaceMap';
 
 // Tree owner — the natural default root for /tree without an id.
 const DEFAULT_FOCUS = 'I500001';
@@ -31,7 +33,7 @@ const LINE_FOCUS = 'I500003';
 // pedigree's expander buttons continue a single line instead.
 const DEPTHS = [1, 2, 3, 4, 5];
 const UP_DEPTHS = [1, 2, 3, 4, 5];
-const VIEWS = ['family', 'pedigree', 'fan', 'line', 'list'] as const;
+const VIEWS = ['family', 'pedigree', 'fan', 'line', 'map', 'list'] as const;
 type View = (typeof VIEWS)[number];
 /** What the tabs point at: one panel, whichever view is showing. */
 const PANEL_ID = 'tree-vy';
@@ -56,7 +58,7 @@ export default function TreePage() {
 
   const viewParam = params.get('view') as View | null;
   const view: View = VIEWS.includes(viewParam as View) ? (viewParam as View) : 'family';
-  const id = routeId ?? (view === 'line' ? LINE_FOCUS : DEFAULT_FOCUS);
+  const id = routeId ?? (view === 'line' || view === 'map' ? LINE_FOCUS : DEFAULT_FOCUS);
   // The direct line has no generation setting: it runs until the records do.
   const query = view === 'line' ? '?up=all&down=0' : `?up=${up}&down=${down}`;
 
@@ -73,7 +75,7 @@ export default function TreePage() {
   const issueMarks = useIssueMarks(showIssues);
 
   // The list view has no chart to sit beside, so it has no panel either.
-  const panel = useLingering(view === 'list' ? null : selectedId, PANEL_OUT_MS);
+  const panel = useLingering(view === 'list' || view === 'map' ? null : selectedId, PANEL_OUT_MS);
 
   /**
    * The pedigree and fan charts draw the same people under the same
@@ -158,12 +160,27 @@ export default function TreePage() {
     return () => { stale = true; };
   }, [id, query, routeId, depthQuery, view, navigate, reloadKey]);
 
+  // Only the map asks for these. What was shown stays until the next answer.
+  const onlyLine = params.get('only') === 'line';
+  const [births, setBirths] = useState<BirthplaceData | null>(null);
+  const [birthsFailed, setBirthsFailed] = useState(false);
+  const birthsQuery = view === 'map' ? `/api/birthplaces?person=${encodeURIComponent(id)}${onlyLine ? '&only=line' : ''}` : null;
+  useEffect(() => {
+    if (!birthsQuery) return;
+    let stale = false;
+    setBirthsFailed(false);
+    fetchJson<BirthplaceData>(birthsQuery)
+      .then(d => { if (!stale) setBirths(d); })
+      .catch(() => { if (!stale) { setBirths(null); setBirthsFailed(true); } });
+    return () => { stale = true; };
+  }, [birthsQuery]);
+
   // Functional form: changing view and depth in quick succession must not have
   // the second change read a snapshot taken before the first.
-  function setParam(key: string, value: string) {
+  function setParam(key: string, value: string | null) {
     setParams(prev => {
       const next = new URLSearchParams(prev);
-      next.set(key, value);
+      if (value === null) next.delete(key); else next.set(key, value);
       return next;
     });
   }
@@ -193,7 +210,7 @@ export default function TreePage() {
       <h1 className="sr-only">{t('tree.title')}</h1>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ViewTabs views={VIEWS} value={view} panelId={PANEL_ID} onChange={chooseView} />
-        {data && (
+        {data && view !== 'map' && (
           // The name itself is the link. A separate "open person page" beside it
           // said the same thing twice and put the useful target second.
           <p className="min-w-0 text-sm text-muted-foreground">
@@ -214,7 +231,7 @@ export default function TreePage() {
             )}
           </p>
         )}
-        <div className="ml-auto">
+        {view !== 'map' && <div className="ml-auto">
           <TreeSettings
             up={up}
             down={down}
@@ -225,7 +242,7 @@ export default function TreePage() {
             onUp={value => setDepth('up', value)}
             onDown={value => setDepth('down', value)}
           />
-        </div>
+        </div>}
       </div>
 
       {/* only the very first load has nothing to show; a reload keeps the chart */}
@@ -262,6 +279,17 @@ export default function TreePage() {
               <TreeChart data={data} onSelect={setSelectedId} selectedId={selectedId} onAddRelative={setRelativeFor} />
             ) : view === 'pedigree' ? (
               <PedigreeChart data={data} generations={up} onSelect={setSelectedId} selectedId={selectedId} onAddRelative={setRelativeFor} />
+            ) : view === 'map' ? (
+              births
+                ? (
+                  <BirthplaceMap
+                    data={births}
+                    lineName={displayName(data.focus)}
+                    onlyLine={onlyLine}
+                    onOnlyLine={next => setParam('only', next ? 'line' : null)}
+                  />
+                )
+                : <p role={birthsFailed ? 'alert' : undefined} className="text-muted-foreground">{t(birthsFailed ? 'common.error' : 'common.loading')}</p>
             ) : view === 'line' ? (
               <LineChart data={data} onSelect={setSelectedId} selectedId={selectedId} />
             ) : (

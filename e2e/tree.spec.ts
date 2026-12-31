@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { FATHER } from './fixtures';
 
 /** Generations and the card toggles now live behind the settings icon. */
@@ -113,7 +113,8 @@ test('the pedigree chart shows ancestors but no descendants', async ({ page }) =
   await expect(page).toHaveURL(/view=pedigree/);
   await expect(page.getByRole('group', { name: 'Pedigree' })).toBeVisible();
 
-  // fokuspersonen och hans far finns med
+  // The family chart fades out for 0.2 s, and holds the same people until then.
+  await expect(page.locator('[data-tree-node="I500003"]')).toHaveCount(1);
   await expect(page.locator('[data-tree-node="I500003"]')).toBeVisible();
   await expect(page.locator('[data-tree-node="I500001"]')).toBeVisible();
 
@@ -685,5 +686,62 @@ test.describe('adding a relative from the card', () => {
     // the dialog closes and the tree is redrawn with the new person
     await expect(dialog).toBeHidden();
     await expect(page.getByRole('button', { name: /Testbarn Wedin/ }).first()).toBeVisible();
+  });
+});
+
+test.describe('the birthplace map', () => {
+  const dots = (page: Page) => page.locator('[data-dot]');
+  const people = async (page: Page) => (await dots(page).evaluateAll(els => els.map(el => Number((el as SVGElement).dataset.count))))
+    .reduce((a, b) => a + b, 0);
+
+  test('shows a dot per place, and who was born there', async ({ page }) => {
+    await page.goto('/wedin/tree');
+    await page.getByRole('tab', { name: 'Map' }).click();
+    await expect(page).toHaveURL(/view=map/);
+    const largest = dots(page).and(page.locator('[tabindex="0"]'));
+    await largest.click();
+    const panel = page.getByRole('complementary', { name: 'Birthplaces' });
+    await expect(panel.getByText(/born here$/)).toBeVisible();
+    await expect(panel.getByRole('list', { name: 'Colours' }).getByText(/^Through /).first()).toBeVisible();
+    await panel.getByRole('listitem').getByRole('link').first().click();
+    await expect(page).toHaveURL(/\/person\/I\d+/);
+  });
+
+  test('is walked by arrow keys and opened with Enter', async ({ page }) => {
+    await page.goto('/wedin/tree?view=map');
+    const start = page.locator('[data-dot][tabindex="0"]');
+    await start.focus();
+    const first = await start.getAttribute('data-dot');
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('[data-dot]:focus')).not.toHaveAttribute('data-dot', first!);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-dot][aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.getByText(/born here$/)).toBeVisible();
+  });
+
+  test('splits dots when zoomed in without losing anyone', async ({ page }) => {
+    await page.goto('/wedin/tree?view=map');
+    await expect(dots(page).first()).toBeVisible();
+    const [count, total] = [await dots(page).count(), await people(page)];
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await expect.poll(() => dots(page).count()).toBeGreaterThan(count);
+    expect(await people(page)).toBe(total);
+  });
+
+  test('keeps to the direct line when asked, also after a reload', async ({ page }) => {
+    await page.goto('/wedin/tree?view=map');
+    await expect(dots(page).first()).toBeVisible();
+    const total = await people(page);
+    await page.getByRole('checkbox', { name: /direct line/ }).click();
+    await expect.poll(() => people(page)).toBeLessThan(total / 2);
+    await page.reload();
+    await expect(page.getByRole('checkbox', { name: /direct line/ })).toBeChecked();
+  });
+
+  test('says which birthplaces are not on the map', async ({ page }) => {
+    await page.goto('/wedin/tree?view=map');
+    await page.getByText('Only a country or county is known').click();
+    await expect(page.locator('summary').filter({ hasText: /^Sverige/ }).first()).toBeVisible();
   });
 });

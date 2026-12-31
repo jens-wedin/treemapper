@@ -128,6 +128,42 @@
   to { stroke-width: 8; opacity: 0.6; }
 }
 
+/* The birthplace map. The branch colours are pale
+   against a light map, so the rim is what gives a dot its edge. */
+.map-canvas {
+  background: var(--map-sea);
+}
+.map-dot-rim {
+  fill: transparent;
+  stroke: var(--map-rim);
+  stroke-width: 1.25;
+}
+.map-swatch {
+  box-shadow: 0 0 0 1px var(--map-rim);
+}
+.map-dot:hover .map-dot-rim {
+  stroke: var(--foreground);
+  stroke-width: 2;
+}
+.map-dot-chosen .map-dot-rim,
+.map-dot:focus-visible .map-dot-rim {
+  stroke: var(--foreground);
+  stroke-width: 3.5;
+}
+.map-dot-count {
+  fill: var(--map-dot-text);
+  font-weight: 700;
+  pointer-events: none;
+}
+.map-dot-name {
+  fill: var(--foreground);
+  font-weight: 500;
+  stroke: var(--map-land);
+  stroke-width: 3;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
 /*
  * The card you have picked.
  *
@@ -400,6 +436,14 @@
   --card-stroke-active: oklch(0.77 0.16 70);
   --card-stroke-selected: oklch(0.83 0.15 85);
   --card-avatar: oklch(0.96 0.004 106.5);
+
+  --map-sea: oklch(0.93 0.018 235);
+  --map-land: oklch(0.985 0.004 106.5);
+  --map-border: oklch(0.78 0.012 235);
+  --map-rim: oklch(0.42 0.03 258);
+  --map-other: oklch(0.87 0.006 258);
+  --map-shared: oklch(0.75 0.12 300);
+  --map-dot-text: oklch(0.18 0.02 258);
   --card-avatar-ring: oklch(0.9 0.006 106.5);
 
   --branch-focus-stroke: oklch(0.42 0.03 258);
@@ -459,6 +503,14 @@
   --issue-info: oklch(0.7 0.16 261);
   --issue-minor: oklch(0.68 0.02 106.9);
   --issue-ink: oklch(0.19 0.008 107.1);
+
+  --map-sea: oklch(0.17 0.012 240);
+  --map-land: oklch(0.27 0.01 240);
+  --map-border: oklch(0.42 0.015 240);
+  --map-rim: oklch(0.17 0.012 240);
+  --map-other: oklch(0.64 0.01 258);
+  --map-shared: oklch(0.76 0.12 300);
+  --map-dot-text: oklch(0.15 0.02 258);
 }
 
 @layer base {

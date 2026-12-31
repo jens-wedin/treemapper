@@ -14,6 +14,16 @@ English, GEDCOM 7.0 export, per-person research links to the external archives â
 and the project is now published open-source on GitHub._
 
 
+## Birthplace map (2026-12-31)
+
+Sixth tab on the tree page, `?view=map`, `&only=line` for the direct line. `lib/geocode.ts` finds a birthplace in a list
+that ships with the app (`scripts/build-gazetteer.ts` rebuilds it from GeoNames SE.txt + cities15000.txt): the parish anchors,
+the village is sought within 40 km, and a toss-up is reported as ambiguous, never guessed. In wedin.db 3137 of 3493 written
+birthplaces are placed, 762 people have none. Not placed: mostly bare "Sverige", names several parishes share (Tuna, Nora,
+Flistad, "Ulvvik 1") and small places in Norway and Finland, whose GeoNames files (30 MB) were left out.
+`lib/birthplaces.ts` also gives each person a branch: ancestors as in the charts, others by the ancestor they descend from;
+about half the tree married in or is not linked, and is grey. Client: `src/lib/mapView.ts` (arithmetic), `baseMap.ts` (canvas).
+
 ## Direct line view (2026-12-31)
 
 Fifth tab on the tree page, `?view=line`: every known father and mother, 16 generations and 455 people from I500003

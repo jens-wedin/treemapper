@@ -71,7 +71,9 @@ reserved.
   and **Fan chart** (ancestors only, colour-coded by the four grandparent lines,
   unfoldable one branch at a time), **Direct line** (every known father and
   mother in one chart, to the end of every line,
-  with or without years), and **List** (the accessible equivalent).
+  with or without years), **Map** (where people were born: a dot per place,
+  larger the more there are, coloured by grandparent line, for everyone or only
+  the direct line), and **List** (the accessible equivalent).
   Pan/zoom, a person panel, country flags and full keyboard navigation
   throughout; the pedigree morphs into the fan on a view change.
 - **Editing** — in-place editing of fields, events and relations on the person
@@ -226,3 +228,8 @@ Changelog](https://keepachangelog.com), and releases are automated from
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+The map uses place names from [GeoNames](https://www.geonames.org/)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), condensed into
+`lib/gazetteer/places.tsv.gz`, and outlines from Natural Earth (public domain).
+Birthplaces are looked up on your own machine and never sent anywhere.

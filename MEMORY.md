@@ -534,8 +534,9 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
 - *Ålén, not Åhlen/Åhlin*: Karl Ålén I502694's four children (F500647, F500648) now carry his spelling.
 - *Added* (backup `before-new-people`, S500842, S500843, S500850, S500851): Westerström daughters I505018 and I505019,
   birth months worked out from age at death; Lars Viktor Söder I505020 (F501206) with I505021-I505023; Jon Jonsson
-  I503600's nine children I505024-I505032, years from the household book only. Brita Greta I505025 is probably a
-  daughter: the book does not say so. Their exact births are in Arnäs, 1810-1835, not looked up.
+  I503600's nine children I505024-I505032, births from Arnäs C/3 C0032643 (S500852-S500860, backup `before-arnas-births`). Lisa Stina
+  I505024's entry calls the mother Ersdotter and its month is overwritten, so her date is approximate. In that book
+  1810 starts at image 165, 1812 at 174, 1813 at 181, 1822 at 261, 1824 at 279, 1826 at 298, 1830 at about 345.
 - *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
 - About 1,330 deaths without a date remain. Most need one church book each.
 

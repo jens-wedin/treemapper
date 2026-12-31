@@ -510,10 +510,29 @@ pictures, screenshots 803-897). 261 -> 243 `missing-birth`, 330 -> 312 warnings.
     Bygdeå (C/3 `C0034039`, images 28-33). Sons Johan I505003 (1810) and Anders I505004 (Mar 1812, day hard to read).
   - Jan Jonsson I503596's wife is Anna Maria Pehrsdotter I505005, b. 1793 (F501205), children I505006-I505010. She is
     NOT I503597, who died a baby in 1793; the duplicate list shows the pair, do not merge them.
-  - Read but not entered: Jan's four younger children Mathias 11 May 1821, Nathanael 15 Aug 1823-Feb 1824, Cathrina
-    Charlotta 21 Oct 1825, Johan 25 Nov-13 Dec 1827 (A I/12c p. 1046, S500835); Jon's sisters Anna Helena 1785, Greta
-    Cajsa 1794, Eva Maria 1800; Jan's siblings (S500834). Jan's wife is probably Pehr Andersson and Greta Sophia
-    Olofsdotter's daughter (A I/11b p. 759, `C0034488_00391`).
+  - Added 2026-12-31 (backup `before-night-1231`): Jan's four younger children I505011-I505014 and Jon's sisters
+    I505015-I505017. The pair I503597/I505005 is dismissed. Still not entered: Jan's siblings (S500834). Jan's wife is
+    probably Pehr Andersson and Greta Sophia Olofsdotter's daughter (A I/11b p. 759, `C0034488_00391`).
+
+**Night of 2026-12-31: all issue categories gone through.** Backups, in order: `before-night-1231`, `before-spellings`,
+`before-jernkrok`, `before-settled`, `before-hassela`, `before-westerstrom`, `before-strandberg`.
+
+- *Spellings*: about 1,500 place names normalised, 27 names corrected, 10 repeated marriage facts deleted; 36 spelling
+  pairs that are right as they stand dismissed. Dismissal notes are in Swedish.
+- *Salomon Jernkrok I500499*: seven children (I500616, I502633-I502638) moved from his second wife Helena I500594 to
+  his first, Carin Eriksdotter I503508 (d. 12 Dec 1868).
+- *Dated from church books* (S500842-S500849): Jon Jonsson I503600 born 1782, not 1752; Andrette I500159 and Anders
+  I500157 d. 1873; Samuel Strandberg I502319 d. 1851 (day unreadable); Inga Sophia Strandberg I502321 d. 16 Mar 1858,
+  not 1857; Per Ersson I500266 and Sigrid I500267 alive in 1909.
+- *Karl Johan Edvard Westerström I500118* d. 14 Jan 1908, only from "änka 1908-01-14" in his wife's death place. Not in
+  Gällivare F/3 for Jan-Feb 1908; the Hassela and Bjuråker books for 1908 were not opened.
+- *Read without result*: Hassela F/2 deaths Jan 1868-1887 for Christina Hellberg I500156 and Eric Hansson I502603
+  (1888-1894, images 105 on, unread); Timrå C/2 deaths 1842-1863 for Jon Strandberg I502314 and Anna Märta Persdotter
+  I500678 (before 1842, and 1864 on, unread); Timrå births 1840-1845 for Nils Olofsson I502545; Sättna deaths 1761-1776
+  for Magdalena Nilsdotter I500731.
+- *Merges waiting for the user*: Sikainen I503011 = I504355 and I503012 = I504356 (F500476).
+- *Screenshots*: save at full scale. A `scale` below 1 also shrinks the saved file; media 1693-1701 had to be retaken.
+- About 1,330 deaths without a date remain. Most need one church book each.
 
 **Settled in church books** (screenshots 529, 531, 533, 535-538, attached):
 

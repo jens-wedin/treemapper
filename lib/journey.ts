@@ -70,7 +70,8 @@ const CLOSED = new RegExp(`^(?:(?:ABT|CAL|EST|BEF|TO) )?${DATE}$|^BET ${DATE} AN
 function latestYear(raw: string, now: number): number {
   const s = raw.trim().toUpperCase().replace(/\s+/g, ' ');
   if (CLOSED.test(s)) return yearRange(s).end ?? now;
-  const years = (s.match(/\d{4}/g) ?? []).map(Number);
+  if (/\d{5}/.test(s)) return now; // "010145" is a date, but 0101 is not its year
+  const years = (s.match(/\d{4}/g) ?? []).map(Number).filter(y => y >= 1000);
   return years.length ? Math.min(now, Math.max(...years) + 100) : now;
 }
 

@@ -73,6 +73,8 @@ describe('getJourney', () => {
     dated('century', 1900, '1900-talet');
     dated('swedish', 1900, 'efter 1900');
     dated('cut-short', 1910, 'BET 1910 AND 25');
+    dated('run-together', 1014, '010145');
+    dated('seven-digits', 1121, '1121945');
     dated('old-century', 1700, '1700-talet');
     dated('after-old', 1700, 'AFT 1700');
     dated('long-ago', 1800, 'BET 1800 AND 1810');
@@ -84,7 +86,7 @@ describe('getJourney', () => {
     db.run(sql`UPDATE families SET husband_id = 'undated' WHERE id = 'F4'`);
     for (const id of ['long-ago', 'old-century', 'after-old']) expect(names()).toContain(`${id} Test`);
     for (const id of ['between', 'after', 'from-to', 'from', 'spelled', 'nested', 'typed-range', 'century',
-      'swedish', 'cut-short', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
+      'swedish', 'cut-short', 'run-together', 'seven-digits', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
   });
 
   it('threads each ancestor to their child', () => {

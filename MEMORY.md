@@ -14,6 +14,17 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 34 (2027-01-01): eight more line ends, parents NOT added yet (ask)
+
+Sources S501031-S501039 on the children. Jonas Ericson I502616 <- Eric Jonsson and Anna Larsdotter, Överkovland, Sättna. Olof Matsson I504378
+<- Mathias Brünnii [?] and Maria Larsdotter b. 1712, Näs, SÄBRÅ (the tree says Anundsjö: wrong, ask). Märta Jonsdotter I504379, only
+probable <- skipper Jonas Fornbom and Lisa Larsdotter [?], Fränsta, Torp. Anna Jonsdotter I504241 <- Jon Olofsson, Billa, Själevad.
+Per Jacobsson I504240 <- Jacob Jonsson, Österbillsjö, Själevad (no mothers there; household books start 1791). Jonas Jonsson I503575 <-
+Jon Jonsson and Karin Sakrisdotter, Byn, Delsbo. Carin Olofsdotter I503576 (d. 22 Dec 1819) <- soldier Olof Hansson Falk and Anna
+Persdotter, Hagen, Delsbo. Margareta Mattsdotter I500688 <- Matts Ersson and Karin Johansdotter, Hump, Ullånger. Ingrid I504889 is now
+certain (Harmånger household book: Ilsbo 1783 3-7). Anna Ericsdotter I502055 still probable: not in Gamsäter in Bergsjö A I/11 pp.
+131-134. Live counts: persons 4350, sources 1039, citations 7095, media 2171. Backup `-34`.
+
 ## Round 33 (2027-01-01): parents at seven line ends, NOT added yet (ask)
 
 Sources S501024-S501030 are on the children. Parents found: Sven Jonsson I502054 <- farmer Jon Ericsson and Brita Svensdotter (25), Gamsäter,

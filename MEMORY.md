@@ -699,7 +699,9 @@ under the parent.
     Then, backup `before-night-12`: Jon Forss I500597 moved from Brita I504933 to the new I505053 Carin Jonsdotter (F501215, m. 18 Aug 1808;
     probable, his 1860 obituary says Brita), and I504531's impossible death year 1712 removed. Then, backup
     `before-night-13`: 17 parents named in the obituaries and weddings added, I505054-I505070 (F501216-F501224), all in the direct line.
-    Still to ask: a few birthplaces, and the siblings, spouses and other relatives the books name.
+    Then, backup
+    `before-night-14`: 17 children the books name added to seven families, I505071-I505087 (S500972-S500981). Still to ask: a few birthplaces,
+    and the spouses, in-laws and remaining parents outside the direct line. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

@@ -730,9 +730,9 @@ under the parent.
     finding them: Margeta in Harmånger deaths Oct 1737-May 1754 and marriages to Dec 1743; Olof Forss and Kjerstin in Bjuråker deaths
     Jan 1793-Oct 1802 and Änga 1800-1810 pp. 18-29. Unread: C0031146 from img 162, Forsa deaths for Margeta, C0030535 from img 52.
     Added (backup `before-night-27`): I505132 Grels Mårtensson (1670 - 25 Jun 1743, C0031146 img 139-140), Kerstin I505128's husband; they had one daughter. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
-  - **Erich Jonsson I504941 searched 2027-01-01** (nothing written yet, ask). Probable birth 26 Feb 1716: Enånger C/2 C0030702 img 39, son of
-    Jon Erichson and Anna Nilsdotter in Långvind, but the child's name is lost at the page edge. Children of the same couple: Nils b. 21 Dec
-    1712 (img 36), Anna b. 22 Dec 1719 (img 45), d. 20 Mar 1800 in Heda (C/3 C0030703 img 203), widow of Eric Nyberg(?). His death is not in
+  - **Erich Jonsson I504941 searched 2027-01-01** (backup `before-night-28`). Entered as ABT 1716; probable birth 26 Feb 1716: Enånger C/2 C0030702 img 39, son of
+    Jon Erichson and Anna Nilsdotter in Långvind, but the child's name is lost at the page edge. Siblings added: Nils I505133 b. 21 Dec
+    1712 (img 36), Anna I505134 b. 22 Dec 1719 (img 45), d. 20 Mar 1800 in Heda (C/3 C0030703 img 203), widow of Eric Nyberg(?). His death is not in
     Enånger 28 May 1786 - late July 1803 (C0030703 img 186-204, C0030710 img 9-11, overviews). Unread: births before Sept 1710.
 
 ## The Jernkrok/Fernlund family (2026-12-28)

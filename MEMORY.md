@@ -16,9 +16,9 @@ and the project is now published open-source on GitHub._
 
 ## Round 46 (2027-01-01): more of the nameless, and a doubt about Per Ersson
 
-Sources S501092-S501103. NOT entered or merged yet (ask): I503637 = Catharina; I500946 and I500948 = one Karin, Jonsdotter (1868) or
-Johansdotter (1872); merge I501657 -> I501622 (Margareta Larsdotter, certain), I500587 -> I502825 (certain), I502095 + I502097 + I502099
--> I501651 (probable: the Sundborn book names only the father); I501456 was stillborn, no name or sex.
+Sources S501092-S501103. Round 47, with the user's yes (backup `-47`): I503637 = Catharina Olofsdotter (her older
+sister Chatarina I503636 died 1766); I500948 merged into I500946 Karin Jonsdotter (Johansdotter in 1872); I501657 -> I501622; I500587 ->
+I502825. NOT merged: I502095, I502097, I502099 -> I501651; the user wants facts, and the Sundborn book names only the father. I501456 was stillborn, no name or sex.
 No father named: I501009, I501011, I501013 (Hudiksvall).
 **Per Ersson I500266, in the direct line:** Hassela's birth book for his birthday has Per, son of Greta Olofsdotter Mackia in Kölsjön, not of
 Karin Persdotter Valkoinen I500330. If that is him, 14 ancestors leave the line and the journey's 1814 chapter (Finnskogen) is about

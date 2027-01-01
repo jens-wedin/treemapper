@@ -116,6 +116,9 @@ export const mediaDirFor = (id: string) => {
   return path.join(mediaRoot(), id);
 };
 
+/** The story told on a tree's journey page, if somebody has written one. */
+export const storyFileFor = (id: string) => fileFor(id).replace(/\.db$/, '') + '.journey.json';
+
 // Keyed by resolved path rather than id, so a test that repoints TREEMAPPER_DB
 // cannot be handed the previous test's database.
 const open = new Map<string, Db>();
@@ -346,4 +349,5 @@ export function deleteTree(id: string) {
   }
   for (const suffix of ['', '-wal', '-shm']) fs.rmSync(`${file}${suffix}`, { force: true });
   fs.rmSync(mediaDirFor(id), { recursive: true, force: true });
+  fs.rmSync(storyFileFor(id), { force: true });
 }

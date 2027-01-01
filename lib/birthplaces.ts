@@ -29,7 +29,7 @@ const LINES = ['ff', 'fm', 'mf', 'mm'] as const;
  * descends from an ancestor follows that ancestor, and a sibling, who descends
  * from all four, belongs to none of them in particular.
  */
-function relatives(db: Db, focus: string) {
+export function relatives(db: Db, focus: string) {
   type Parents = { father: string | null; mother: string | null };
   const parents = new Map<string, Parents[]>();
   const children = new Map<string, string[]>();

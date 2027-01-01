@@ -1,0 +1,92 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { sql } from 'drizzle-orm';
+import { createDb, type Db } from '../db/client';
+import { events, families, familyChildren, persons } from '../db/schema';
+import type { Geocoder } from './geocode';
+import { getJourney, parseStory } from './journey';
+
+const PLACES: Record<string, { lat: number; lon: number }> = {
+  Forsa: { lat: 61.7, lon: 16.9 }, Lund: { lat: 61.8, lon: 16.8 }, Namur: { lat: 50.4, lon: 4.8 },
+};
+const geocode: Geocoder = place => (PLACES[place] ? { name: place, ...PLACES[place]! } : { reason: 'unknown' as never });
+
+let db: Db;
+const person = (id: string, year: number | null, place: string | null, dead = true) => {
+  db.insert(persons).values({ id, givenName: id, surname: 'Test', sex: 'U' }).run();
+  db.insert(events).values({ ownerType: 'person', ownerId: id, type: 'BIRT', dateYear: year, place }).run();
+  if (dead) db.insert(events).values({ ownerType: 'person', ownerId: id, type: 'DEAT' }).run();
+};
+const family = (id: string, husbandId: string | null, wifeId: string | null, ...children: string[]) => {
+  db.insert(families).values({ id, husbandId, wifeId }).run();
+  children.forEach((childId, seq) => db.insert(familyChildren).values({ familyId: id, childId, seq }).run());
+};
+const journey = (focus = 'me') => getJourney(db, geocode, focus, 2027)!;
+const light = (id: string) => journey().people.find(p => p.id === id);
+
+describe('getJourney', () => {
+  beforeEach(() => {
+    db = createDb(':memory:');
+    person('me', 1974, 'Forsa', false);
+    person('father', 1940, 'Lund', false);
+    person('grandfather', 1900, 'Namur');
+    person('stranger', 1800, 'Forsa');
+    family('F1', 'father', null, 'me');
+    family('F2', 'grandfather', null, 'father');
+  });
+
+  it('gives everyone with a year and a place a light, in order of birth', () => {
+    expect(journey().people.map(p => p.year)).toEqual([1800, 1900, 1940, 1974]);
+  });
+
+  it('leaves out a stranger without a year or a place that can be found', () => {
+    person('undated', null, 'Forsa');
+    person('nowhere', 1850, 'Atlantis');
+    expect(light('undated')).toBeUndefined();
+    expect(light('nowhere')).toBeUndefined();
+  });
+
+  it('withholds the name and id of the living, except the one it is about', () => {
+    expect(light('me')?.name).toBe('me Test');
+    expect(light('father')).toBeUndefined();
+    const father = journey().people.find(p => p.year === 1940)!;
+    expect([father.id, father.name]).toEqual([null, null]);
+  });
+
+  it('takes someone born long ago for dead even when no death is recorded', () => {
+    person('old', 1850, 'Forsa', false);
+    expect(light('old')?.name).toBe('old Test');
+  });
+
+  it('threads each ancestor to their child', () => {
+    const { people, threads } = journey();
+    expect(threads.map(([from, to]) => [people[from]!.year, people[to]!.year])).toEqual([[1900, 1940], [1940, 1974]]);
+  });
+
+  it('guesses year and place for an ancestor who lacks them, and says so', () => {
+    person('mother', null, null);
+    db.run(sql`UPDATE families SET wife_id = 'mother' WHERE id = 'F1'`);
+    expect(light('mother')).toMatchObject({ year: 1944, lat: 61.7, lon: 16.9, guessed: true });
+    expect(light('grandfather')?.guessed).toBe(false);
+  });
+
+  it('threads a parent once although the child sits in two families with the same father', () => {
+    family('F3', 'father', null, 'me');
+    expect(journey().threads).toHaveLength(2);
+  });
+
+  it('knows nobody by an id that is not there', () => {
+    expect(getJourney(db, geocode, 'nobody', 2027)).toBeNull();
+  });
+});
+
+describe('parseStory', () => {
+  const chapter = { year: 1628, title: 'A', text: 'B', lat: 50, lon: 4 };
+  it('puts the chapters in order of time', () => {
+    const story = parseStory({ person: 'me', chapters: [{ ...chapter, year: 1700 }, chapter] });
+    expect(story?.chapters.map(c => c.year)).toEqual([1628, 1700]);
+  });
+  it('is no story at all when the file is not one', () => {
+    expect(parseStory({ person: 'me', chapters: [{ title: 'No year' }] })).toBeNull();
+    expect(parseStory(null)).toBeNull();
+  });
+});

@@ -1,0 +1,120 @@
+import { readFileSync } from 'node:fs';
+import { sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Db } from '../db/client';
+import type { Branch } from '../src/lib/ahnentafel';
+import { relatives } from './birthplaces';
+import type { Geocoder } from './geocode';
+
+export interface JourneyPerson {
+  /** Both null for somebody who may be alive. */
+  id: string | null; name: string | null;
+  year: number; lat: number; lon: number; place: string | null;
+  branch: Branch | null;
+  /** An ancestor whose year or place was missing and is taken from the child. */
+  guessed: boolean;
+}
+export interface JourneyData {
+  /** In order of birth. */
+  people: JourneyPerson[];
+  /** Ancestors to their children, as positions in `people`. */
+  threads: [parent: number, child: number][];
+  /** Position of the person it is about. */
+  focus: number | null;
+}
+
+const chapterSchema = z.object({
+  year: z.number().int(), title: z.string().min(1), text: z.string().min(1),
+  lat: z.number(), lon: z.number(),
+  person: z.string().optional(), media: z.number().int().optional(), caption: z.string().optional(),
+});
+const storySchema = z.object({ person: z.string(), chapters: z.array(chapterSchema) });
+export type Chapter = z.infer<typeof chapterSchema>;
+export type Story = z.infer<typeof storySchema>;
+
+/** Nobody is assumed dead before this age without a recorded death. */
+const LIFETIME = 110;
+/** How much older than the child a parent of unknown age is drawn. */
+const GENERATION = 30;
+
+export function parseStory(raw: unknown): Story | null {
+  const parsed = storySchema.safeParse(raw);
+  if (!parsed.success) return null;
+  return { ...parsed.data, chapters: [...parsed.data.chapters].sort((a, b) => a.year - b.year) };
+}
+
+/** The story is family history and sits beside the database, never in the repo. */
+export function readStory(file: string): Story | null {
+  let text: string;
+  try { text = readFileSync(file, 'utf8'); } catch { return null; }
+  try { return parseStory(JSON.parse(text)); } catch { return null; }
+}
+
+interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean }
+
+/** Everybody as a light in time and space, and the lines that lead to one of them. */
+export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
+  if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
+  const { line, branch } = relatives(db, focus);
+
+  // One pass over the events: asking per person took twelve seconds.
+  const rows = new Map<string, Row>();
+  for (const p of db.all<{ id: string; name: string }>(sql`
+    SELECT id, trim(coalesce(given_name, '') || ' ' || coalesce(surname, '')) AS name FROM persons`)) {
+    rows.set(p.id, { ...p, year: null, place: null, dead: false });
+  }
+  for (const e of db.all<{ owner: string; type: string; year: number | null; place: string | null }>(sql`
+    SELECT owner_id AS owner, type, date_year AS year, trim(coalesce(place, '')) AS place
+    FROM events WHERE owner_type = 'person' AND type IN ('BIRT', 'DEAT') ORDER BY id`)) {
+    const row = rows.get(e.owner);
+    if (!row) continue;
+    if (e.type === 'DEAT') row.dead = true;
+    else { row.year ??= e.year; row.place ||= e.place || null; }
+  }
+
+  const spots = new Map<string, JourneyPerson>();
+  const place = (row: Row, child?: JourneyPerson) => {
+    const found = row.place ? geocode(row.place) : null;
+    const at = found && !('reason' in found) ? found : null;
+    const year = row.year ?? (child ? child.year - GENERATION : null);
+    const spot = at ?? child;
+    if (year === null || !spot) return;
+    const hidden = row.id !== focus && !row.dead && year > now - LIFETIME;
+    spots.set(row.id, {
+      id: hidden ? null : row.id, name: hidden ? null : row.name || null,
+      year, lat: spot.lat, lon: spot.lon, place: at?.name ?? null,
+      branch: branch.get(row.id) ?? null, guessed: row.year === null || !at,
+    });
+  };
+
+  // From the focus upwards, so that a child is placed before its parents are.
+  const parents = new Map<string, Set<string>>();
+  for (const { child, father, mother } of db.all<{ child: string; father: string | null; mother: string | null }>(sql`
+    SELECT fc.child_id AS child, f.husband_id AS father, f.wife_id AS mother
+    FROM family_children fc JOIN families f ON f.id = fc.family_id`)) {
+    for (const p of [father, mother]) if (p) parents.set(child, (parents.get(child) ?? new Set()).add(p));
+  }
+  const links: [string, string][] = [];
+  const queue = [focus];
+  const seen = new Set(queue);
+  place(rows.get(focus)!);
+  for (const child of queue) {
+    for (const parent of parents.get(child) ?? []) {
+      links.push([parent, child]);
+      if (seen.has(parent)) continue;
+      seen.add(parent);
+      queue.push(parent);
+      place(rows.get(parent)!, spots.get(child));
+    }
+  }
+  for (const row of rows.values()) if (!line.has(row.id)) place(row);
+
+  const order = [...spots.entries()].sort(([, a], [, b]) => a.year - b.year);
+  const index = new Map(order.map(([id], i) => [id, i]));
+  return {
+    people: order.map(([, p]) => p),
+    threads: links.flatMap(([a, b]): [number, number][] =>
+      (index.has(a) && index.has(b) ? [[index.get(a)!, index.get(b)!]] : [])).sort((a, b) => a[0] - b[0]),
+    focus: index.get(focus) ?? null,
+  };
+}

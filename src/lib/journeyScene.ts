@@ -24,6 +24,12 @@ export const heightOf = (year: number): number => (year - FLOOR_YEAR) * HEIGHT_P
 /** How far over the map somebody stands: on it when born, higher with every year since. */
 export const overMap = (born: number, now: number): number => heightOf(now) - heightOf(born);
 
+/** Where the camera looks between chapters: near the map at first, then back to fit the years. */
+export function viewAt(year: number, ground: number): { target: Point; distance: number } {
+  const height = overMap(year, ground);
+  return { target: [0, 3 + height * 0.3, 0], distance: 48 + height * 1.15 };
+}
+
 /** People of one village share a point on the map, so each stands a little aside. */
 export function standAside(index: number): [x: number, z: number] {
   const angle = index * 2.39996;
@@ -65,19 +71,19 @@ export const readingTime = (c: Pick<Stop, 'title' | 'text'>): number => 5 + (c.t
 
 export const startClock = (year: number): Clock => ({ year, chapter: null, hold: 0, next: null, done: false });
 
-/** `chapters` in order of time. */
-export function tick(clock: Clock, seconds: number, chapters: readonly Stop[], end: number): Clock {
+/** Backwards through the years to `begin`. `chapters` with the latest first. */
+export function tick(clock: Clock, seconds: number, chapters: readonly Stop[], begin: number): Clock {
   if (clock.chapter !== null && clock.hold > seconds) return { ...clock, hold: clock.hold - seconds };
   if (clock.chapter !== null) return { ...clock, chapter: null, hold: 0, next: clock.chapter + 1 };
 
-  const ahead = chapters.findIndex(c => c.year >= clock.year);
+  const ahead = chapters.findIndex(c => c.year <= clock.year);
   const next = clock.next ?? (ahead === -1 ? chapters.length : ahead);
-  const year = clock.year + seconds * YEARS_PER_SECOND * (clock.year < CROWDED_FROM ? HURRY : 1);
+  const year = clock.year - seconds * YEARS_PER_SECOND * (clock.year < CROWDED_FROM ? HURRY : 1);
   const stop = chapters[next];
-  if (stop && stop.year <= Math.min(year, end)) {
+  if (stop && stop.year >= Math.max(year, begin)) {
     return { year: stop.year, chapter: next, hold: readingTime(stop), next, done: false };
   }
-  return { year: Math.min(year, end), chapter: null, hold: 0, next, done: year >= end };
+  return { year: Math.max(year, begin), chapter: null, hold: 0, next, done: year <= begin };
 }
 
 /** The threads that lead from one ancestor to the person it is all about. */

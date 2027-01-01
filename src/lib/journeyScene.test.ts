@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, overMap, sway } from './journeyScene';
+import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, overMap, sway, viewAt } from './journeyScene';
 
 const chapters = [{ year: 1628, title: 'A', text: 'x'.repeat(150) }, { year: 1752, title: 'B', text: 'y' }];
 
@@ -26,36 +26,39 @@ describe('a thread', () => {
 });
 
 describe('the clock', () => {
-  it('moves the years on', () => {
-    expect(tick(startClock(1700), 1, [], 2027).year).toBe(1700 + YEARS_PER_SECOND);
+  const told = [...chapters].sort((a, b) => b.year - a.year);
+  const oldest = told.length - 1;
+
+  it('moves the years backwards', () => {
+    expect(tick(startClock(1900), 1, [], 1480).year).toBe(1900 - YEARS_PER_SECOND);
   });
   it('hurries through the centuries that hold almost nobody', () => {
-    expect(tick(startClock(1480), 1, [], 2027).year - 1480).toBeGreaterThan(YEARS_PER_SECOND * 2);
+    expect(1560 - tick(startClock(1560), 1, [], 1480).year).toBeGreaterThan(YEARS_PER_SECOND * 2);
   });
   it('stops exactly at a chapter instead of passing it', () => {
-    const clock = tick(startClock(1627), 1, chapters, 2027);
-    expect(clock).toMatchObject({ year: 1628, chapter: 0 });
-    expect(clock.hold).toBe(readingTime(chapters[0]!));
+    const clock = tick(startClock(1629), 1, told, 1480);
+    expect(clock).toMatchObject({ year: 1628, chapter: oldest });
+    expect(clock.hold).toBe(readingTime(told[oldest]!));
   });
   it('stays there while it is read, then goes on without stopping at it again', () => {
-    let clock = tick(startClock(1627), 1, chapters, 2027);
-    clock = tick(clock, clock.hold - 1, chapters, 2027);
-    expect(clock).toMatchObject({ year: 1628, chapter: 0 });
-    clock = tick(tick(clock, 1.5, chapters, 2027), 1, chapters, 2027);
+    let clock = tick(startClock(1629), 1, told, 1480);
+    clock = tick(clock, clock.hold - 1, told, 1480);
+    expect(clock).toMatchObject({ year: 1628, chapter: oldest });
+    clock = tick(tick(clock, 1.5, told, 1480), 1, told, 1480);
     expect(clock.chapter).toBeNull();
-    expect(clock.year).toBeGreaterThan(1628);
+    expect(clock.year).toBeLessThan(1628);
   });
   it('stops at each of two chapters in the same year', () => {
-    const twins = [chapters[0]!, { ...chapters[0]!, title: 'C' }];
-    let clock = tick(startClock(1627), 1, twins, 2027);
-    clock = tick(clock, clock.hold, twins, 2027);
-    expect(tick(clock, 0.1, twins, 2027)).toMatchObject({ year: 1628, chapter: 1 });
+    const twins = [told[oldest]!, { ...told[oldest]!, title: 'C' }];
+    let clock = tick(startClock(1629), 1, twins, 1480);
+    clock = tick(clock, clock.hold, twins, 1480);
+    expect(tick(clock, 0.1, twins, 1480)).toMatchObject({ year: 1628, chapter: 1 });
   });
-  it('ends at the last year', () => {
-    expect(tick(startClock(2026), 5, [], 2027)).toMatchObject({ year: 2027, done: true });
+  it('ends at the first year', () => {
+    expect(tick(startClock(1481), 5, [], 1480)).toMatchObject({ year: 1480, done: true });
   });
-  it('does not stop at chapters already behind it when started from a later year', () => {
-    expect(tick(startClock(1700), 1, chapters, 2027).chapter).toBeNull();
+  it('does not stop at chapters already behind it when started from an earlier year', () => {
+    expect(tick(startClock(1600), 1, told, 1480).chapter).toBeNull();
   });
 });
 
@@ -87,6 +90,14 @@ describe('keeping the world the right way up', () => {
   it('lifts a camera the map has risen past, and leaves one above it alone', () => {
     expect(5 + liftAbove(5, 12)).toBeGreaterThan(12);
     expect(liftAbove(40, 12)).toBe(0);
+  });
+});
+
+describe('the view', () => {
+  it('starts close to the person and backs away as the years pile up', () => {
+    const [near, far] = [viewAt(1974, 1974), viewAt(1600, 1974)];
+    expect(far.distance).toBeGreaterThan(near.distance * 2);
+    expect(far.target[1]).toBeGreaterThan(near.target[1]);
   });
 });
 

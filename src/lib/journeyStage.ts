@@ -1,6 +1,6 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Group, LinearFilter, Mesh,
-  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, Group, LinearFilter, Mesh,
+  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, RingGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -26,15 +26,15 @@ const TOWNS: [string, number, number][] = [
 
 const pointVertex = /* glsl */`
   attribute vec3 colour; attribute float born; attribute float kin;
-  uniform float year; uniform float scale; uniform float dimmed;
+  uniform float year; uniform float ground; uniform float scale; uniform float dimmed;
   varying vec3 vColour; varying float vAlpha;
   void main() {
-    float age = year - born;
+    float age = born - year;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * mv;
     float flash = exp(-max(age, 0.0) / 5.0);
     float size = mix(0.34, 0.62, kin) * (1.0 + 2.6 * flash);
-    gl_PointSize = age < 0.0 ? 0.0 : clamp(size * scale / -mv.z, 1.5, 64.0);
+    gl_PointSize = age < 0.0 || born > ground ? 0.0 : clamp(size * scale / -mv.z, 1.5, 64.0);
     vColour = mix(colour, vec3(1.0), flash * 0.6);
     float rest = mix(0.28, 0.95, kin) * mix(1.0, 0.45, dimmed);
     vAlpha = age < 0.0 ? 0.0 : mix(rest, 1.0, flash);
@@ -65,12 +65,12 @@ const threadVertex = /* glsl */`
     vSide = side; vY = position.y;
   }`;
 const threadFragment = /* glsl */`
-  uniform float top;
+  uniform float edge;
   varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vY;
   void main() {
-    if (vY > top) discard;
+    if (vY < edge) discard;
     float d = abs(vSide);
-    float tip = exp(-(top - vY) * 0.9);
+    float tip = exp(-(vY - edge) * 0.9);
     gl_FragColor = vec4(mix(vColour, vec3(1.0), tip * 0.7), vAlpha * (smoothstep(0.5, 0.1, d) + 0.3 * (1.0 - d)));
   }`;
 
@@ -121,6 +121,8 @@ export class JourneyStage {
   private readonly camera = new PerspectiveCamera(42, 1, 0.5, 900);
   private readonly controls: OrbitControls;
   private swaying: 1 | -1 = 1;
+  private readonly plumb: Mesh;
+  private readonly foot: Mesh;
   /** The family, hung upside down in time: the newest years on the map, the oldest on top. */
   private readonly family = new Group();
   private readonly spots: Point[];
@@ -134,7 +136,7 @@ export class JourneyStage {
   /** Set once somebody takes hold of the scene, so that it stops steering itself. */
   steered = false;
 
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly data: JourneyData) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly data: JourneyData, private readonly ground: number) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true });
     this.renderer.setClearColor(new Color(SKY));
     this.controls = new OrbitControls(this.camera, canvas);
@@ -160,7 +162,7 @@ export class JourneyStage {
     const see = { transparent: true, depthWrite: false, blending: AdditiveBlending };
     this.pointMaterial = new ShaderMaterial({
       ...see, vertexShader: pointVertex, fragmentShader: pointFragment,
-      uniforms: { year: { value: 0 }, scale: { value: 1 }, dimmed: { value: 0 } },
+      uniforms: { year: { value: 0 }, ground: { value: ground }, scale: { value: 1 }, dimmed: { value: 0 } },
     });
     const lights = new Points(points, this.pointMaterial);
 
@@ -183,14 +185,21 @@ export class JourneyStage {
     this.threadGeometry.setIndex(faces);
     this.threadMaterial = new ShaderMaterial({
       ...see, side: DoubleSide, vertexShader: threadVertex, fragmentShader: threadFragment,
-      uniforms: { view: { value: new Vector2(1, 1) }, dimmed: { value: 0 }, width: { value: 3 }, top: { value: 0 } },
+      uniforms: { view: { value: new Vector2(1, 1) }, dimmed: { value: 0 }, width: { value: 3 }, edge: { value: 0 } },
     });
     const threads = new Mesh(this.threadGeometry, this.threadMaterial);
     lights.frustumCulled = threads.frustumCulled = false;
     threads.renderOrder = 2;
     lights.renderOrder = 3;
     this.family.scale.y = -1;
+    this.family.position.y = heightOf(ground);
     this.family.add(threads, lights);
+    const pale = new MeshBasicMaterial({ color: '#dbe7f7', transparent: true, opacity: 0.55, depthWrite: false });
+    this.plumb = new Mesh(new CylinderGeometry(0.04, 0.04, 1, 6), pale);
+    this.foot = new Mesh(new RingGeometry(0.45, 0.65, 40), new MeshBasicMaterial({ color: '#dbe7f7', transparent: true, side: DoubleSide, depthWrite: false }));
+    this.foot.rotation.x = -Math.PI / 2;
+    this.scene.add(this.plumb, this.foot);
+    this.mark(null);
     this.scene.add(this.family);
 
     void mapSheet().then(({ texture, geometry, x, z }) => {
@@ -220,8 +229,16 @@ export class JourneyStage {
   setYear(year: number) {
     this.year = year;
     this.pointMaterial.uniforms.year!.value = year;
-    this.threadMaterial.uniforms.top!.value = heightOf(year);
-    this.family.position.y = heightOf(year);
+    this.threadMaterial.uniforms.edge!.value = heightOf(year);
+  }
+
+  /** A plumb line from a light to its place on the map; null takes it away. */
+  mark(spot: Point | null) {
+    this.plumb.visible = this.foot.visible = spot !== null && spot[1] > 0.5;
+    if (!spot) return;
+    this.plumb.position.set(spot[0], spot[1] / 2, spot[2]);
+    this.plumb.scale.y = Math.max(spot[1], 0.01);
+    this.foot.position.set(spot[0], 0, spot[2]);
   }
 
   /** Brings out some of the threads; an empty list treats them all alike. */
@@ -285,16 +302,21 @@ export class JourneyStage {
     let best: number | null = null;
     let nearest = 12;
     const v = new Vector3();
-    this.spots.forEach((spot, i) => {
-      if (this.data.people[i]!.year > this.year) return;
-      v.set(spot[0], overMap(this.data.people[i]!.year, this.year), spot[2]).project(this.camera);
+    this.spots.forEach((_, i) => {
+      const { year } = this.data.people[i]!;
+      if (year < this.year || year > this.ground) return;
+      v.set(...this.spot(i)).project(this.camera);
       if (v.z > 1) return;
       const d = Math.hypot((v.x + 1) * w / 2 - px, (1 - v.y) * h / 2 - py) + (this.data.people[i]!.branch ? 0 : 3);
       if (d < nearest) { nearest = d; best = i; }
     });
     return best;
   }
-  spot(index: number): Point { return this.spots[index]!; }
+  /** Where somebody is in the picture, measured from the map. */
+  spot(index: number): Point {
+    const [x, , z] = this.spots[index]!;
+    return [x, overMap(this.data.people[index]!.year, this.ground), z];
+  }
 
   dispose() {
     this.gone = true;

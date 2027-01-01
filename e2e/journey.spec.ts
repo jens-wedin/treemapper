@@ -8,15 +8,17 @@ test('asks for a person when the tree has no story', async ({ page }) => {
   await expect(page.getByRole('link', { name: en.journey.toTree })).toBeVisible();
 });
 
-test('plays the years for a person and stops when the year is set by hand', async ({ page }) => {
+test('plays the years backwards from a person and stops when the year is set by hand', async ({ page }) => {
   await page.goto('/wedin/journey/I500003');
   const year = page.getByRole('slider', { name: en.journey.year });
   const from = Number(await year.inputValue());
+  expect(from).toBe(0);
+  const start = Number(await year.getAttribute('aria-valuetext'));
   await page.getByRole('button', { name: en.journey.play }).click();
   await expect.poll(async () => Number(await year.inputValue())).toBeGreaterThan(from);
-  await year.fill('1800');
+  await year.fill(String(start - 1800));
   await expect(page.getByRole('button', { name: en.journey.play })).toBeVisible();
-  await expect(year).toHaveValue('1800');
+  await expect(year).toHaveAttribute('aria-valuetext', '1800');
 });
 
 test('stands still on its own, and says that no chapters are written', async ({ page }) => {

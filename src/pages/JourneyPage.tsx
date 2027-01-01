@@ -5,7 +5,7 @@ import type { Chapter, JourneyData, JourneyPerson } from '../../lib/journey';
 import { Button } from '../components/ui/button';
 import { ApiError, apiUrl, fetchJson } from '../lib/api';
 import { formatNumber, t, tf } from '../lib/i18n';
-import { lineTo, overMap, startClock, tick, toScene, type Clock } from '../lib/journeyScene';
+import { lineTo, overMap, startClock, tick, toScene, viewAt, type Clock } from '../lib/journeyScene';
 import { BRANCH_LIGHT, JourneyStage } from '../lib/journeyStage';
 import { useTreeUrl } from '../lib/treeUrl';
 import { usePrefersReducedMotion } from '../lib/useReducedMotion';
@@ -49,14 +49,17 @@ export default function JourneyPage() {
 function Telling({ data }: { data: Journey }) {
   const link = useTreeUrl();
   const still = usePrefersReducedMotion();
-  const { chapters, people } = data;
-  const end = Math.max(new Date().getFullYear(), EARLIEST);
+  const { people } = data;
+  // The years run backwards, so the latest chapter is told first.
+  const chapters = useMemo(() => [...data.chapters].sort((a, b) => b.year - a.year), [data.chapters]);
+  // It begins with the person it is about: their birth year is the map itself.
+  const end = Math.max(data.focus === null ? new Date().getFullYear() : people[data.focus]!.year, EARLIEST);
   const begin = Math.min(end, Math.max(EARLIEST, people[0]?.year ?? EARLIEST));
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<JourneyStage | null>(null);
-  const clock = useRef<Clock>(startClock(begin));
-  const [year, setYear] = useState(begin);
+  const clock = useRef<Clock>(startClock(end));
+  const [year, setYear] = useState(end);
   const [chapter, setChapter] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
@@ -69,9 +72,9 @@ function Telling({ data }: { data: Journey }) {
   const indexOf = useMemo(() => new Map(people.flatMap((p, i) => (p.id ? [[p.id, i] as const] : []))), [people]);
   const born = useMemo(() => {
     let n = 0;
-    while (n < people.length && people[n]!.year <= year) n++;
+    for (const p of people) if (p.year >= year && p.year <= end) n++;
     return n;
-  }, [people, year]);
+  }, [people, year, end]);
 
   const threadsFrom = useCallback((index: number | undefined | null) =>
     (index === undefined || index === null ? [] : lineTo(data.threads, index)), [data.threads]);
@@ -84,21 +87,21 @@ function Telling({ data }: { data: Journey }) {
     if (!stage) return;
     const told = index === null ? undefined : chapters[index];
     stage.light(threadsFrom(told?.person ? indexOf.get(told.person) : null));
-    if (!told) return;
+    if (!told) { stage.mark(null); return; }
     const [x, z] = toScene(told.lon, told.lat);
     // The text lies over the left side, so the place is put to the right of it.
-    const last = index === chapters.length - 1;
-    stage.flyTo([x, last ? 22 : 3, z], {
-      distance: last ? 85 : 30, turn: index! % 2 ? -24 : 20, tilt: last ? 12 : 30, seconds: still ? 0 : 3,
+    stage.mark([x, overMap(told.year, end), z]);
+    stage.flyTo([x, overMap(told.year, end), z], {
+      distance: 38, turn: index! % 2 ? -24 : 20, tilt: 34, seconds: still ? 0 : 3,
     });
-  }, [chapters, indexOf, still, threadsFrom]);
+  }, [chapters, end, indexOf, still, threadsFrom]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     let stage: JourneyStage;
-    try { stage = new JourneyStage(canvas, data); } catch { setDrawable(false); return; }
+    try { stage = new JourneyStage(canvas, data, end); } catch { setDrawable(false); return; }
     stageRef.current = stage;
-    stage.flyTo([0, 4, 0], { distance: 92, turn: -14, tilt: 34, seconds: 0 });
+    stage.flyTo(viewAt(end, end).target, { distance: viewAt(end, end).distance, turn: -8, tilt: 32, seconds: 0 });
     const sizes = new ResizeObserver(() => stage.resize(canvas.clientWidth, canvas.clientHeight));
     sizes.observe(canvas);
 
@@ -109,24 +112,23 @@ function Telling({ data }: { data: Journey }) {
       const seconds = Math.min(0.1, (now - before) / 1000);
       before = now;
       if (playingRef.current) {
-        clock.current = tick(clock.current, seconds, chapters, end);
+        clock.current = tick(clock.current, seconds, chapters, begin);
         if (clock.current.done) { setPlaying(false); playingRef.current = false; }
       }
       const { year: y, chapter: c } = clock.current;
       if (c !== shown) { shown = c; open(c); }
       stage.setYear(y);
-      setYear(Math.floor(y));
+      setYear(Math.ceil(y));
       if (c === null) {
-        // At the end it steps back until the whole family is in the picture.
-        if (y >= end) stage.drift(still ? 9 : seconds, [0, overMap(1790, end), 0], 118, !still);
-        else stage.drift(still ? 9 : seconds, [0, 9, 0], 72, playingRef.current && !still);
+        const view = viewAt(y, end);
+        stage.drift(still ? 9 : seconds, view.target, view.distance, playingRef.current && !still);
       }
       stage.render(seconds);
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(frame); sizes.disconnect(); stage.dispose(); stageRef.current = null; };
-  }, [data, chapters, end, open, still]);
+  }, [data, chapters, begin, end, open, still]);
 
   const goTo = (index: number) => {
     const told = chapters[index];
@@ -139,7 +141,7 @@ function Telling({ data }: { data: Journey }) {
     clock.current = startClock(to);
   };
   const play = () => {
-    if (clock.current.done) clock.current = startClock(begin);
+    if (clock.current.done) clock.current = startClock(end);
     if (stageRef.current) stageRef.current.steered = false;
     setPicked(null);
     setPlaying(p => !p);
@@ -147,7 +149,7 @@ function Telling({ data }: { data: Journey }) {
   /** Ends the chapter at once. */
   const resume = () => { clock.current = { ...clock.current, hold: 0 }; if (stageRef.current) stageRef.current.steered = false; setPlaying(true); };
 
-  const upcoming = chapters.findIndex(c => c.year > year);
+  const upcoming = chapters.findIndex(c => c.year < year || year === end);
   const nextChapter = chapter !== null ? chapter + 1 : upcoming === -1 ? chapters.length : upcoming;
   const previousChapter = chapter !== null ? chapter - 1 : nextChapter - 1;
 
@@ -161,8 +163,9 @@ function Telling({ data }: { data: Journey }) {
     setPicked(found);
     if (found !== null) setPlaying(false);
     stageRef.current?.light(threadsFrom(found));
+    stageRef.current?.mark(found === null ? null : stageRef.current.spot(found));
   };
-  const unpick = () => { setPicked(null); stageRef.current?.light([]); };
+  const unpick = () => { setPicked(null); stageRef.current?.light([]); stageRef.current?.mark(null); };
 
   const told = chapter === null ? null : chapters[chapter]!;
   const person = picked === null ? null : people[picked]!;
@@ -214,15 +217,15 @@ function Telling({ data }: { data: Journey }) {
                 {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{t(playing ? 'journey.pause' : 'journey.play')}
               </Button>
               <Button size="icon" variant="ghost" aria-label={t('journey.next')} disabled={nextChapter >= chapters.length} onClick={() => goTo(nextChapter)}><SkipForward aria-hidden="true" /></Button>
-              <Button size="icon" variant="ghost" aria-label={t('journey.restart')} onClick={() => scrub(begin)}><RotateCcw aria-hidden="true" /></Button>
+              <Button size="icon" variant="ghost" aria-label={t('journey.restart')} onClick={() => scrub(end)}><RotateCcw aria-hidden="true" /></Button>
               <div className="relative mx-2 min-w-48 flex-1">
                 <input
-                  type="range" min={begin} max={end} value={year} aria-label={t('journey.year')}
-                  onChange={e => scrub(Number(e.target.value))} className="block w-full accent-white"
+                  type="range" min={0} max={end - begin} value={end - year} aria-label={t('journey.year')} aria-valuetext={String(year)}
+                  onChange={e => scrub(end - Number(e.target.value))} className="block w-full accent-white"
                 />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 top-full h-2">
                   {chapters.map((c, i) => (
-                    <span key={i} className={`absolute size-1.5 -translate-x-1/2 rounded-full ${c.year <= year ? 'bg-white' : 'bg-white/40'}`} style={{ left: `${(c.year - begin) / (end - begin) * 100}%` }} />
+                    <span key={i} className={`absolute size-1.5 -translate-x-1/2 rounded-full ${c.year >= year ? 'bg-white' : 'bg-white/40'}`} style={{ left: `${(end - c.year) / (end - begin) * 100}%` }} />
                   ))}
                 </div>
               </div>

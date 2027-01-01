@@ -726,8 +726,10 @@ under the parent.
     `before-night-26`, S501007-S501010): his parents Lars Larsson Flygare I505124 (1655-1723) + Malin Olsdotter I505125 (d. 1739; her own
     burial entry alone says Jonsdotter and names parents Jon Olsson + Sigrid Olsdotter, left out on purpose), Lars's parents Lars
     Pehrsson Wattrangius I505129 + Kerstin Olofsdotter I505130, Olof's sister Kerstin I505128, wives Karin I505126 and Brita I505131
-    Svensdotter, son Sven I505127. Unread: Harmånger deaths after 15 Mar
-    1742 (Margeta), Bjuråker deaths from F/1 img 43 (Aug 1800; Olof Forss, Kjerstin: not in Änga pp. 18-29). Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    Svensdotter, son Sven I505127. Read without
+    finding them: Margeta in Harmånger deaths Oct 1737-May 1754 and marriages to Dec 1743; Olof Forss and Kjerstin in Bjuråker deaths
+    Jan 1793-Oct 1802 and Änga 1800-1810 pp. 18-29. Unread: C0031146 from img 162, Forsa deaths for Margeta, C0030535 from img 52.
+    To ask: Grels Mårtensson (1670 - 25 Jun 1743, C0031146 img 139-140), Kerstin I505128's husband; they had one daughter. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

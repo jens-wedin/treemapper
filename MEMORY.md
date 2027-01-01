@@ -24,7 +24,9 @@ No father named: I501009, I501011, I501013 (Hudiksvall).
 Karin Persdotter Valkoinen I500330. If that is him, 14 ancestors leave the line and the journey's 1814 chapter (Finnskogen) is about
 somebody else. Round 49 (S501104-S501106): the household book 1840-57 p. 71
 calls Greta's son "Per Ericsson", b. 6/2 1834, so she is almost certainly his mother; probable grandparents Olof Persson Mackia (b. 1782)
-and Brita Persdotter (b. 1786), Kölfors. Parents NOT changed yet (ask). Unread: A I/8 (C0031171), A I/9 (C0031172), the marriage 1864.
+and Brita Persdotter (b. 1786), Kölfors. Round 50, with the user's yes (backup `-50`): Per
+unlinked from F500086, Greta I505202 added as his mother (F501279); Karin and "Okänd" I500329 stay in the tree without him; the journey's
+1814 chapter is now Greta 1834 (old file in `backups/`). Unread: A I/8 (C0031171), A I/9 (C0031172), the marriage 1864.
 
 ## Round 44 (2027-01-01): people without a name (83)
 

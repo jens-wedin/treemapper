@@ -14,6 +14,17 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 35 (2027-01-01): six more line ends, parents NOT added yet (ask)
+
+Sources S501040-S501048 on the children. Brita Mårtensdotter I503039 <- Mårten Abramsson and Märta Ersdotter, Mo, Dal; born 24 JULY 1753 in
+two books (the tree says April: wrong, ask). Olof Ersson I503038 <- Eric Ersson and Margeta Olsdotter, Åhlsta [?], Dal (the tree says Ärsta;
+witnesses lived in Ersta). Margareta Nilsdotter I503031 <- farmer Nils Hansson and Gunnila Olofsdotter, Nordembro, Hassela. Halvard Bergman
+I502213 <- Nils Andersson and Anna Halfwardsdotter, Berg, Ödskölt (move to Laxarby unchecked). Elisabet Israelsdotter I504471 <- Israel
+Hindriksson and Sara Andersdotter b. 1740, Åmsele, Lycksele. Jacob Andersson I504470 <- Anders Jacobsson b. 1714 and Märet Olofsdotter
+b. 1722, Siksele. Not found: Per Malander I500687 (Ullånger births missing 1737-1744), Cathrina Jansdotter I502580 (no such birth 22 May
+1741 in Norrbärke), Per Stålberg I502579 (year only). F500623 is odd: marriage dated 1815, but Cathrina died 1808.
+Live counts: persons 4350, sources 1048, citations 7105, media 2181. Backup `-35`.
+
 ## Round 34 (2027-01-01): eight more line ends, parents NOT added yet (ask)
 
 Sources S501031-S501039 on the children. Jonas Ericson I502616 <- Eric Jonsson and Anna Larsdotter, Överkovland, Sättna. Olof Matsson I504378

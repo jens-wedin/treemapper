@@ -52,3 +52,6 @@ export const useAddRelativePreference =
 
 /** "Show years" in the direct line, where leaving them out makes room for more generations. */
 export const useYearsPreference = createToggle('treemapper-show-years', [], true);
+
+/** The journey as a tree growing from the person, in place of the map. */
+export const useJourneyTreePreference = createToggle('treemapper-journey-tree', [], false);

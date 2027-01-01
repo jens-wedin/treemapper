@@ -7,6 +7,8 @@ import { ApiError, apiUrl, fetchJson } from '../lib/api';
 import { formatNumber, t, tf } from '../lib/i18n';
 import { lineTo, startClock, tick, toScene, viewAt, type Clock } from '../lib/journeyScene';
 import { BRANCH_LIGHT, JourneyStage } from '../lib/journeyStage';
+import { viewOfTree } from '../lib/journeyTree';
+import { useJourneyTreePreference } from '../lib/chartPreferences';
 import { useTreeUrl } from '../lib/treeUrl';
 import { usePrefersReducedMotion } from '../lib/useReducedMotion';
 
@@ -49,6 +51,8 @@ export default function JourneyPage() {
 function Telling({ data }: { data: Journey }) {
   const link = useTreeUrl();
   const still = usePrefersReducedMotion();
+  const [wantsTree] = useJourneyTreePreference();
+  const asTree = wantsTree && data.focus !== null;
   const { people } = data;
   // The years run backwards, so the latest chapter is told first.
   const chapters = useMemo(() => [...data.chapters].sort((a, b) => b.year - a.year), [data.chapters]);
@@ -70,11 +74,13 @@ function Telling({ data }: { data: Journey }) {
   const focus = data.focus === null ? null : people[data.focus]!;
   const name = focus?.name ?? '';
   const indexOf = useMemo(() => new Map(people.flatMap((p, i) => (p.id ? [[p.id, i] as const] : []))), [people]);
+  /** The person and their ancestors: all that the tree shows. */
+  const line = useMemo(() => new Set([...data.threads.flat(), ...(data.focus === null ? [] : [data.focus])]), [data]);
   const born = useMemo(() => {
     let n = 0;
-    for (const p of people) if (p.year >= year && p.year <= end) n++;
+    people.forEach((p, i) => { if (p.year >= year && p.year <= end && (!asTree || line.has(i))) n++; });
     return n;
-  }, [people, year, end]);
+  }, [people, year, end, asTree, line]);
 
   const threadsFrom = useCallback((index: number | undefined | null) =>
     (index === undefined || index === null ? [] : lineTo(data.threads, index)), [data.threads]);
@@ -88,19 +94,27 @@ function Telling({ data }: { data: Journey }) {
     const told = index === null ? undefined : chapters[index];
     stage.light(threadsFrom(told?.person ? indexOf.get(told.person) : null));
     if (!told) return;
+    if (asTree) {
+      const who = told.person ? indexOf.get(told.person) : undefined;
+      if (who === undefined || !line.has(who)) return;
+      const [x, y, z] = stage.spot(who);
+      stage.flyTo([x - 6, y * 0.8 + 2, z], { distance: 40, turn: index! % 2 ? -14 : 12, tilt: 4, seconds: still ? 0 : 3 });
+      return;
+    }
     const [x, z] = toScene(told.lon, told.lat);
     // The text lies over the left side, so the place is put to the right of it.
     stage.flyTo([x, 0, z], {
       distance: 26, turn: index! % 2 ? -24 : 20, tilt: 44, seconds: still ? 0 : 3,
     });
-  }, [chapters, indexOf, still, threadsFrom]);
+  }, [asTree, chapters, indexOf, line, still, threadsFrom]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     let stage: JourneyStage;
-    try { stage = new JourneyStage(canvas, data, end); } catch { setDrawable(false); return; }
+    try { stage = new JourneyStage(canvas, data, end, asTree ? 'tree' : 'map'); } catch { setDrawable(false); return; }
     stageRef.current = stage;
-    stage.flyTo(viewAt(end, end).target, { distance: viewAt(end, end).distance, turn: -8, tilt: 50, seconds: 0 });
+    const viewOf = (y: number) => (asTree ? viewOfTree(y, end, canvas.clientWidth / canvas.clientHeight) : viewAt(y, end));
+    stage.flyTo(viewOf(end).target, { distance: viewOf(end).distance, turn: asTree ? 0 : -8, tilt: asTree ? 4 : 50, seconds: 0 });
     const sizes = new ResizeObserver(() => stage.resize(canvas.clientWidth, canvas.clientHeight));
     sizes.observe(canvas);
 
@@ -119,7 +133,7 @@ function Telling({ data }: { data: Journey }) {
       stage.setYear(y);
       setYear(Math.ceil(y));
       if (c === null) {
-        const view = viewAt(y, end);
+        const view = viewOf(y);
         stage.drift(still ? 9 : seconds, view.target, view.distance, playingRef.current && !still);
       }
       stage.render(seconds);
@@ -127,7 +141,7 @@ function Telling({ data }: { data: Journey }) {
     };
     frame = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(frame); sizes.disconnect(); stage.dispose(); stageRef.current = null; };
-  }, [data, chapters, begin, end, open, still]);
+  }, [data, asTree, chapters, begin, end, open, still]);
 
   const goTo = (index: number) => {
     const told = chapters[index];
@@ -172,13 +186,13 @@ function Telling({ data }: { data: Journey }) {
     <div className="space-y-6 pb-10">
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold">{t('journey.title')}</h1>
-        <p className="max-w-3xl text-muted-foreground">{tf('journey.intro', { name })}</p>
+        <p className="max-w-3xl text-muted-foreground">{tf(asTree ? 'journey.introTree' : 'journey.intro', { name })}</p>
       </div>
 
       {drawable ? (
         <div className="dark relative h-[calc(100vh-13rem)] min-h-[30rem] overflow-hidden rounded-lg border bg-[#070b14] text-white">
           <canvas
-            ref={canvasRef} role="img" aria-label={t('journey.sceneLabel')}
+            ref={canvasRef} role="img" aria-label={t(asTree ? 'journey.sceneLabelTree' : 'journey.sceneLabel')}
             className="absolute inset-0 size-full cursor-grab touch-none active:cursor-grabbing"
             onPointerDown={e => { press.current = [e.clientX, e.clientY]; }} onPointerUp={pick}
           />

@@ -5,6 +5,7 @@ import { apiUrl } from '../lib/api';
 import { useTreeId, treeUrl } from '../lib/treeUrl';
 import ImportForm from '../components/settings/ImportForm';
 import NewTreeForm from '../components/settings/NewTreeForm';
+import JourneyShape from '../components/settings/JourneyShape';
 import TreeList from '../components/settings/TreeList';
 
 export default function SettingsPage() {
@@ -30,6 +31,8 @@ export default function SettingsPage() {
           {t('countries.title')}
         </Link>
       </section>
+
+      <JourneyShape />
 
       <section id="import" className="mt-6 rounded-lg border p-4">
         <h2 className="text-lg font-semibold">{t('trees.import')}</h2>

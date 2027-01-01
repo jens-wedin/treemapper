@@ -134,7 +134,7 @@ sources 1017, citations 7058, media 2139. Backup `wedin.db.before-night-29`.
 ## Journey through time (2027-01-01, on `main`)
 
 The years run **backwards** from the person's birth, and every light lies **on** the map at its birthplace. Height as time was tried
-three ways and dropped: Jens read it as dots under the surface, then as dots in the air.
+three ways and dropped: Jens read it as dots under the surface, then as dots in the air. `src/lib/journeyTree.ts` is the other shape (Settings, `treemapper-journey-tree`).
 
 three.js page at `/wedin/journey`. `lib/journey.ts` (data, living people lose name and id), `src/lib/journeyScene.ts` (pure geometry and
 the clock that stops at chapters), `src/lib/journeyStage.ts` (three.js), `src/pages/JourneyPage.tsx`. Eight chapters, in Swedish, in

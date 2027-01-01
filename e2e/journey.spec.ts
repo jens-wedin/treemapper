@@ -30,3 +30,11 @@ test('stands still on its own, and says that no chapters are written', async ({ 
   await page.waitForTimeout(600);
   await expect(year).toHaveValue(from);
 });
+
+test('is drawn as a tree when the settings say so, and remembers it', async ({ page }) => {
+  await page.goto('/wedin/settings');
+  await expect(page.getByRole('radio', { name: en.journey.asMap })).toBeChecked();
+  await page.getByRole('radio', { name: en.journey.asTree }).click();
+  await page.goto('/wedin/journey/I500003');
+  await expect(page.getByRole('img', { name: en.journey.sceneLabelTree })).toBeVisible();
+});

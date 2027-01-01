@@ -122,6 +122,11 @@ reserved.
 the years run backwards from one person. A light appears on the place where each
 person was born, and threads in the four grandparents' colours bow over the map
 from child to parent. Anybody born after that person is left out.
+
+Under **Settings** the journey can be drawn as a tree instead: the person at the
+bottom, in the middle, and the ancestors growing upwards, farther out the earlier
+they were born. It shows the direct line only. The browser remembers the choice.
+
 `/<tree>/journey/<person>` shows anybody's. The view turns
 only so far to either side and never below the map, so north stays up. People who may be alive are
 shown without a name, apart from the person it is about.

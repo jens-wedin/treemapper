@@ -1,12 +1,13 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, LinearFilter, Mesh,
-  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Line, LinearFilter, LineBasicMaterial, Mesh,
+  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { JourneyData, JourneyPerson } from '../../lib/journey';
 import { loadBaseMap, paintShapes } from './baseMap';
 import { arc, liftAbove, standAside, sway, toScene, type Point } from './journeyScene';
+import { growTree, limb, reach } from './journeyTree';
 import { project } from './mapView';
 
 /** The branch colours of the charts, lit up for a dark sky. */
@@ -49,7 +50,7 @@ const pointFragment = /* glsl */`
   }`;
 // A ribbon that always faces the viewer: WebGL draws real lines one pixel wide.
 const threadVertex = /* glsl */`
-  attribute vec3 tangent3; attribute float side; attribute float when; attribute vec3 colour; attribute float lit;
+  attribute vec3 tangent3; attribute float side; attribute float thick; attribute float when; attribute vec3 colour; attribute float lit;
   uniform vec2 view; uniform float dimmed; uniform float width;
   varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vWhen;
   void main() {
@@ -58,7 +59,7 @@ const threadVertex = /* glsl */`
     vec2 along = (b.xy / b.w - a.xy / a.w) * view;
     float len = length(along);
     vec2 across = len > 1e-6 ? vec2(-along.y, along.x) / len : vec2(1.0, 0.0);
-    a.xy += across * side * width * (1.0 + 1.4 * lit) / view * a.w;
+    a.xy += across * side * width * thick * (1.0 + 1.4 * lit) / view * a.w;
     gl_Position = a;
     vColour = mix(colour, vec3(1.0), lit * 0.35);
     vAlpha = mix(0.6, mix(0.1, 1.0, lit), dimmed);
@@ -112,6 +113,29 @@ async function mapSheet(): Promise<{ texture: CanvasTexture; geometry: PlaneGeom
   return { texture, geometry: new PlaneGeometry(bx - ax, bz - az), x: (ax + bx) / 2, z: (az + bz) / 2 };
 }
 
+/** One faint arc for every century, where the map would otherwise say what you are looking at. */
+function centuries(ground: number): (Line | Sprite)[] {
+  const rings: (Line | Sprite)[] = [];
+  for (let year = Math.ceil(ground / 100 - 1) * 100; year >= 1500; year -= 100) {
+    const r = reach(year, ground);
+    const at = (degrees: number) => new Vector3(Math.sin(degrees * Math.PI / 180) * r, Math.cos(degrees * Math.PI / 180) * r, 0);
+    const line = new BufferGeometry().setFromPoints(Array.from({ length: 73 }, (_, i) => at(i * 2 - 72)));
+    rings.push(new Line(line, new LineBasicMaterial({ color: '#2b3d5c', transparent: true, opacity: 0.7, depthWrite: false })));
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [128, 64];
+    const ctx = canvas.getContext('2d')!;
+    ctx.font = '500 40px "Public Sans Variable", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#9db4d3';
+    ctx.fillText(String(year), 64, 46);
+    const label = new Sprite(new SpriteMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false, sizeAttenuation: false }));
+    label.scale.set(0.06, 0.03, 1);
+    label.position.copy(at(75));
+    rings.push(label);
+  }
+  return rings;
+}
+
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** The scene behind the journey page. Knows nothing of React, chapters or words. */
@@ -122,6 +146,8 @@ export class JourneyStage {
   private readonly controls: OrbitControls;
   private swaying: 1 | -1 = 1;
   private readonly spots: Point[];
+  /** False for everybody the tree has no place for. */
+  private readonly shown: boolean[];
   private readonly pointMaterial: ShaderMaterial;
   private readonly threadMaterial: ShaderMaterial;
   private readonly threadGeometry: BufferGeometry;
@@ -132,18 +158,20 @@ export class JourneyStage {
   /** Set once somebody takes hold of the scene, so that it stops steering itself. */
   steered = false;
 
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly data: JourneyData, private readonly ground: number) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly data: JourneyData, private readonly ground: number, shape: 'map' | 'tree' = 'map') {
     this.renderer = new WebGLRenderer({ canvas, antialias: true });
     this.renderer.setClearColor(new Color(SKY));
     this.controls = new OrbitControls(this.camera, canvas);
     Object.assign(this.controls, { enableDamping: true, minDistance: 6, maxDistance: 320,
       // Never from below and never from the north: either way the world is upside down.
-      maxPolarAngle: Math.PI * 0.45, minAzimuthAngle: -Math.PI * 0.3, maxAzimuthAngle: Math.PI * 0.3,
+      maxPolarAngle: Math.PI * (shape === 'tree' ? 0.5 : 0.45), minAzimuthAngle: -Math.PI * 0.3, maxAzimuthAngle: Math.PI * 0.3,
     });
     this.controls.addEventListener('start', () => { this.steered = true; this.flight = null; });
 
     const colour = (p: JourneyPerson) => new Color(p.branch ? BRANCH_LIGHT[p.branch] : OTHERS);
     const kin = new Set(data.threads.flat());
+    const tree = shape === 'tree' && data.focus !== null ? growTree(data.people, data.threads, data.focus) : null;
+    this.shown = data.people.map((_, i) => tree === null || tree.has(i));
     // The direct line gets the middle of each village, the other relatives gather around it.
     const villagers = new Map<string, number>();
     const spots = new Map<number, Point>();
@@ -155,12 +183,12 @@ export class JourneyStage {
       const [[x, z], [dx, dz]] = [toScene(lon, lat), standAside(nth)];
       spots.set(i, [x + dx, 0, z + dz]);
     }
-    this.spots = data.people.map((_, i) => spots.get(i)!);
+    this.spots = data.people.map((_, i) => tree?.get(i)?.spot ?? spots.get(i)!);
 
     const points = new BufferGeometry();
     points.setAttribute('position', new BufferAttribute(new Float32Array(this.spots.flat()), 3));
     points.setAttribute('colour', new BufferAttribute(new Float32Array(data.people.flatMap(p => colour(p).toArray())), 3));
-    points.setAttribute('born', new BufferAttribute(new Float32Array(data.people.map(p => p.year)), 1));
+    points.setAttribute('born', new BufferAttribute(new Float32Array(data.people.map((p, i) => (this.shown[i] ? p.year : -1e4))), 1));
     points.setAttribute('kin', new BufferAttribute(new Float32Array(data.people.map((_, i) => (kin.has(i) ? 1 : 0))), 1));
     const see = { transparent: true, depthWrite: false, blending: AdditiveBlending };
     this.pointMaterial = new ShaderMaterial({
@@ -169,22 +197,22 @@ export class JourneyStage {
     });
     const lights = new Points(points, this.pointMaterial);
 
-    const at: number[] = [], tangent: number[] = [], side: number[] = [], tint: number[] = [], when: number[] = [], faces: number[] = [];
+    const at: number[] = [], tangent: number[] = [], side: number[] = [], thick: number[] = [], tint: number[] = [], when: number[] = [], faces: number[] = [];
     for (const [parent, child] of data.threads) {
-      const curve = arc(this.spots[parent]!, this.spots[child]!, STEPS);
+      const curve = (tree ? limb : arc)(this.spots[parent]!, this.spots[child]!, STEPS);
       const c = colour(data.people[parent]!).toArray();
       const [older, younger] = [data.people[parent]!.year, data.people[child]!.year];
       curve.forEach((p, i) => {
         const [a, b] = [curve[Math.max(0, i - 1)]!, curve[Math.min(STEPS, i + 1)]!];
         const dir = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize().toArray();
         const n = at.length / 3;
-        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); tint.push(...c); when.push(older + (younger - older) * i / STEPS); }
+        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); thick.push(tree?.get(parent)?.thick ?? 1); tint.push(...c); when.push(older + (younger - older) * i / STEPS); }
         if (i < STEPS) faces.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
       });
     }
     this.threadGeometry = new BufferGeometry();
     for (const [name, values, size] of [
-      ['position', at, 3], ['tangent3', tangent, 3], ['side', side, 1], ['colour', tint, 3], ['when', when, 1], ['lit', side.map(() => 0), 1],
+      ['position', at, 3], ['tangent3', tangent, 3], ['side', side, 1], ['thick', thick, 1], ['colour', tint, 3], ['when', when, 1], ['lit', side.map(() => 0), 1],
     ] as const) this.threadGeometry.setAttribute(name, new BufferAttribute(new Float32Array(values), size));
     this.threadGeometry.setIndex(faces);
     this.threadMaterial = new ShaderMaterial({
@@ -197,6 +225,7 @@ export class JourneyStage {
     lights.renderOrder = 3;
     this.scene.add(threads, lights);
 
+    if (tree) { this.scene.add(...centuries(ground)); return; }
     void mapSheet().then(({ texture, geometry, x, z }) => {
       this.sheet = new Mesh(geometry, new MeshBasicMaterial({
         map: texture, transparent: true, opacity: 0.85, depthWrite: false, side: DoubleSide,
@@ -288,7 +317,7 @@ export class JourneyStage {
     const v = new Vector3();
     this.spots.forEach((_, i) => {
       const { year } = this.data.people[i]!;
-      if (year < this.year || year > this.ground) return;
+      if (!this.shown[i] || year < this.year || year > this.ground) return;
       v.set(...this.spot(i)).project(this.camera);
       if (v.z > 1) return;
       const d = Math.hypot((v.x + 1) * w / 2 - px, (1 - v.y) * h / 2 - py) + (this.data.people[i]!.branch ? 0 : 3);

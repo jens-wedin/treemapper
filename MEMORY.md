@@ -102,6 +102,11 @@ death book for 1852, Sundsvall's books after 1891.
 I500093. Doubt: I500098 Brita Andersdotter (b. 1778 in the tree) was "between 20 and 25" in April 1820, so b. about 1795-1800.
 Strand, Alnö, not found yet in A II a/1-4 (00173747-00173750).
 
+**Night round 7** (S500079-S500081, backup `-m11`), NOT changed (ask): I500098 Brita Andersdotter b. 23 Apr 1798 (tree: 1778), <- Anders
+Ersson (b. 1762) and Anna Jansdotter (b. 1768, d. 1820), Gallsjön/Skuggarvet: certain. Married 1818; children missing from the tree: Anna
+Stina 1818, Anders 1822, Brita 1825. I500097 Göran: 26 Dec 1774 in the household book, 26 Feb in the tree; father probably Hans Aronsson.
+Ockelbo SCB extracts, Strand (Alnö) and Brita Lidvall: looked for, not found.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

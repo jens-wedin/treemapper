@@ -19,9 +19,12 @@ and the project is now published open-source on GitHub._
 Sources S501081-S501086. Indal C/3 (C0033076) names Erik Nilsson I500702 and Karin Månsdotter I500703 as parents of both Nils I500685
 (27 Aug 1753, img 53) and Kristina I500704 (24 Dec 1763, img 83); married 20 Oct 1751 (img 12), added. Nils as father of Erik 1775 is
 probable only. Daughter Sara, 6 Aug 1756 (img 61), NOT added (ask).
-Margit's tree, NOT changed yet (ask): Anna Lisa Ågren I500066 is the daughter of day labourer Gustaf Ågren and Anna Jansdotter, Svartnäs
-(Svärdsjö C/4, C0014073 img 152; son's birth C/5, C0014074 img 82). "Siller." = Sillerud (C0038783 img 38, 61), "Gbga." = Gillberga
-(C0037319 img 109). The archive began answering scripted image requests with 403: use the viewer.
+Margit's tree, done with the user's yes (backup `marget-och-hjalmar.db.before-agren`): Anna Lisa Ågren I500066 unlinked from F500026;
+true parents Gustaf Ågren I500514 (day labourer) and Anna Jansdotter I500515, F500129, Svartnäs (Svärdsjö C/4, C0014073 img 152; son's
+birth C/5, C0014074 img 82). Seven births "Siller." -> Sillerud (C0038783 img 38, 61) and "Gbga." -> Gillberga (C0037319 img 109).
+Open there: I500067's birthplace "Svartsjö" should be Svartnäs; Johanna Maria 14 Sep 1847 is six months after her brother (ask).
+Next: Gustaf Ågren's household at Svartnäs (A I books; "J. Ågren" p. 16 and "L. E. Ågren" p. 29 in C0014024).
+The archive began answering scripted image requests with 403: use the viewer.
 
 ## Round 41 (2027-01-01): 14 people added with Jens's yes
 

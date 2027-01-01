@@ -701,8 +701,9 @@ under the parent.
     `before-night-13`: 17 parents named in the obituaries and weddings added, I505054-I505070 (F501216-F501224), all in the direct line.
     Then, backup
     `before-night-14`: 17 children the books name added to seven families, I505071-I505087 (S500972-S500981). Then, backup
-    `before-night-15`: eight spouses added, I505088-I505095 (F501225-F501232, S500982). Still to ask: a few birthplaces, and the remaining
-    parents outside the direct line. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    `before-night-15`: eight spouses added, I505088-I505095 (F501225-F501232, S500982). Then, backup
+    `before-night-16`: 11 more relatives, I505096-I505106 (F501233-F501238). The user does not know the answers on I500096 or the pair
+    I500048/I501209; both doubts are noted on the people, so do not ask again. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

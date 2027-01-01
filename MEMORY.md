@@ -708,7 +708,8 @@ under the parent.
     I505069 Kjerstin b. 1748. Galtström has its own books (C/1 C0032800; births 1781 img 75), household books only from 1807. Lars I504932
     corrected to 9 Dec 1781 (birth book; later books say 5 Dec), siblings Juliana I505107 and Pehr I505108 added (backup `before-night-18`). 
     Forsa (backup `before-night-19`, S500988-S500990): Olof b. 8 Aug 1752 in Lund, Kjerstin b. 4 Dec 1748 in Långbyn, m. 5 Nov 1780.
-    Parents named, not in the tree (ask): Lars Olsson (probably b. 7 Feb 1731) + Gölin Pålsdotter; Pär Jonsson + Gölin Larsdotter. Forsa
+    Parents added (backup `before-night-20`): I505109 Lars Olsson (probably b. 7 Feb 1731) + I505110 Gölin Pålsdotter, with Olof's
+    brother Pål I505113; I505111 Pär Jonsson + I505112 Gölin Larsdotter. Forsa
     volumes: C/2 C0030755 (1737-1774), C/3 C0030756, E I/1 C0030761, A I/8 C0030729 (unread), A I/9 C0030730. Pehr 1789 not in Forsa's
     1789 births. Riksarkivet's search page asks for a robot check after heavy use: only the user may complete it. Unread: Bjuråker deaths. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 

@@ -717,7 +717,11 @@ under the parent.
     Gölin Pålsdotter's parents Pål Jansson I505114 (1704-1782) + Karin Larsdotter I505115 (1697-1782); his parents Jan Olsson I505116 +
     Karin Pålsdotter I505117 in Glimsta, Hög; hers Lars Olsson I505118 + Gölin Olofsdotter I505119 in Lund; Olof's brothers Jan I505120
     and Lars I505121.
-    Unread: Harmånger births 1731 (Lars), Hög births 1704, Bjuråker deaths (Gölin Larsdotter after 1791, Olof, Kjerstin). Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    Then (backup `before-night-23`, S501002-S501003): Lars b. in the village Forsa in Harmånger; parents Olof Larsson (Flygare?) +
+    Margeta Jonsdotter(?), not in the tree (ask). Pehr 15 Apr 1789 - 23 Nov 1798. Hög has no birth book before 1729. Bjuråker deaths
+    F/1 C0030535 read Jan 1793-Feb 1800 without Gölin Larsdotter, Olof or Kjerstin; Apr-Dec 1792 seems missing. The Forss family is not
+    on the pages read of Änga 1800-1810 (A I/5a pp. 18, 23, 25-29; 19-22 and 24 unread). Unread: Harmånger C I/2 C0031146 marriages and
+    deaths, Bjuråker deaths after Feb 1800. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

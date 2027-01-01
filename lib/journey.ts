@@ -38,6 +38,8 @@ export type Story = z.infer<typeof storySchema>;
 const LIFETIME = 110;
 /** How much older than the child a parent of unknown age is drawn. */
 const GENERATION = 30;
+/** Nobody is counted as a parent before this age when working out who may still be alive. */
+const YOUNGEST_PARENT = 14;
 
 export function parseStory(raw: unknown): Story | null {
   const parsed = storySchema.safeParse(raw);
@@ -52,12 +54,12 @@ export function readStory(file: string): Story | null {
   try { return parseStory(JSON.parse(text)); } catch { return null; }
 }
 
-interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean }
+interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean; latest: number | null }
 
 /** `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137. */
-function tooWide(raw: string | null): boolean {
+function between(raw: string | null): [number, number] | null {
   const range = /^BET\b.*?(\d{4})\s+AND\b.*?(\d{4})/.exec(raw ?? '');
-  return range !== null && Number(range[2]) - Number(range[1]) > 20;
+  return range && [Number(range[1]), Number(range[2])];
 }
 
 /** Everybody as a light in time and space, and the lines that lead to one of them. */
@@ -69,7 +71,7 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
   const rows = new Map<string, Row>();
   for (const p of db.all<{ id: string; name: string }>(sql`
     SELECT id, trim(coalesce(given_name, '') || ' ' || coalesce(surname, '')) AS name FROM persons`)) {
-    rows.set(p.id, { ...p, year: null, place: null, dead: false });
+    rows.set(p.id, { ...p, year: null, place: null, dead: false, latest: null });
   }
   for (const e of db.all<{ owner: string; type: string; year: number | null; raw: string | null; place: string | null }>(sql`
     SELECT owner_id AS owner, type, date_year AS year, date_raw AS raw, trim(coalesce(place, '')) AS place
@@ -77,22 +79,33 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
     const row = rows.get(e.owner);
     if (!row) continue;
     if (e.type === 'DEAT') row.dead = true;
-    else { row.year ??= tooWide(e.raw) ? null : e.year; row.place ||= e.place || null; }
+    else {
+      const range = between(e.raw);
+      row.year ??= range && range[1] - range[0] > 20 ? null : e.year;
+      row.place ||= e.place || null;
+      const latest = range?.[1] ?? (/^AFT\b/.test(e.raw ?? '') ? now : e.year);
+      if (latest !== null) row.latest = Math.max(row.latest ?? latest, latest);
+    }
   }
 
   const spots = new Map<string, JourneyPerson>();
+  const latestBirth = new Map<JourneyPerson, number>();
   const place = (row: Row, child?: JourneyPerson) => {
     const found = row.place ? geocode(row.place) : null;
     const at = found && !('reason' in found) ? found : null;
     const year = row.year ?? (child ? child.year - GENERATION : null);
     const spot = at ?? child;
     if (year === null || !spot) return;
-    const hidden = row.id !== focus && !row.dead && year > now - LIFETIME;
-    spots.set(row.id, {
+    // Whoever can be alive is treated as alive: not the year shown, but the latest it can have been.
+    const latest = Math.min(row.latest ?? now, child ? latestBirth.get(child)! - YOUNGEST_PARENT : now);
+    const hidden = row.id !== focus && !row.dead && latest > now - LIFETIME;
+    const person: JourneyPerson = {
       id: hidden ? null : row.id, name: hidden ? null : row.name || null,
       year, lat: spot.lat, lon: spot.lon, place: at?.name ?? null,
       branch: branch.get(row.id) ?? null, guessed: row.year === null || !at,
-    });
+    };
+    spots.set(row.id, person);
+    latestBirth.set(person, latest);
   };
 
   // From the focus upwards, so that a child is placed before its parents are.

@@ -57,6 +57,25 @@ describe('getJourney', () => {
     expect(light('old')?.name).toBe('old Test');
   });
 
+  it('withholds the name when the latest year they can have been born leaves them alive', () => {
+    const names = () => journey().people.map(p => p.name);
+    const dated = (id: string, year: number, dateRaw: string) => {
+      person(id, year, 'Forsa', false);
+      db.run(sql`UPDATE events SET date_raw = ${dateRaw} WHERE owner_id = ${id} AND type = 'BIRT'`);
+    };
+    dated('between', 1910, 'BET 1910 AND 1925');
+    dated('after', 1900, 'AFT 1900');
+    dated('long-ago', 1800, 'BET 1800 AND 1810');
+    person('child', 1945, 'Forsa');
+    dated('parent', 1900, 'BET 1900 AND 1999');
+    db.run(sql`UPDATE families SET wife_id = 'child' WHERE id = 'F1'`);
+    family('F4', null, 'parent', 'child');
+    person('undated', null, null, false);
+    db.run(sql`UPDATE families SET husband_id = 'undated' WHERE id = 'F4'`);
+    expect(names()).toContain('long-ago Test');
+    for (const id of ['between', 'after', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
+  });
+
   it('threads each ancestor to their child', () => {
     const { people, threads } = journey();
     expect(threads.map(([from, to]) => [people[from]!.year, people[to]!.year])).toEqual([[1900, 1940], [1940, 1974]]);

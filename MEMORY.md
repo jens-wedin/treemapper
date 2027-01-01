@@ -14,6 +14,16 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 39 (2027-01-01): batch 6 of the line ends, parents NOT added yet (ask)
+
+Sources S501069-S501079. Jonas Tjärman I505070 (7 Oct 1739-6 July 1812; patronymic Persson) <- cottager Pär Jonsson and Brigitta
+Pärsdotter, Tjärna, Bjuråker: certain. Karin Olofsdotter I505184 (9 Feb 1741-15 Apr 1811) <- soldier Olof Pärsson Orre and Giertrud
+Andersdotter, Västansjö: certain. Married 9 Nov 1777. Five more children named in his estate 1812, not in the tree: Per, Lars, Olof,
+Jonas Blåt[s], Brita. Erik Källman I501898 <- Pär Eriksson and Lisa Olofsdotter, probable. Per Nilsson I502334 <- navy seaman Nils
+Wiberg and Carin Persdotter, Alnö, 29 Aug 1774, only possible: the household book has 19 Aug 1775, his age at death says 28 Aug 1774.
+Lars Pehrsson I503412, Banafjäl, weak. Jan Gustaf Hellberg I500160 is not among the 1782 births in Grangärde; try Ludvika.
+Live counts: persons 4394, events 14395, sources 1079, citations 7198, media 2231. Backup `-39`.
+
 ## Round 38 (2027-01-01): batch 5 of the line ends, parents NOT added yet (ask)
 
 Sources S501064-S501068, S500911 completed. Carin Hansdotter I502612 <- settler Hans Olofsson and Karin Persdotter, Stakholmen, Hassela

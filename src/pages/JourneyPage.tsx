@@ -5,7 +5,7 @@ import type { Chapter, JourneyData, JourneyPerson } from '../../lib/journey';
 import { Button } from '../components/ui/button';
 import { ApiError, apiUrl, fetchJson } from '../lib/api';
 import { formatNumber, t, tf } from '../lib/i18n';
-import { lineTo, overMap, startClock, tick, toScene, viewAt, type Clock } from '../lib/journeyScene';
+import { lineTo, startClock, tick, toScene, viewAt, type Clock } from '../lib/journeyScene';
 import { BRANCH_LIGHT, JourneyStage } from '../lib/journeyStage';
 import { useTreeUrl } from '../lib/treeUrl';
 import { usePrefersReducedMotion } from '../lib/useReducedMotion';
@@ -52,7 +52,7 @@ function Telling({ data }: { data: Journey }) {
   const { people } = data;
   // The years run backwards, so the latest chapter is told first.
   const chapters = useMemo(() => [...data.chapters].sort((a, b) => b.year - a.year), [data.chapters]);
-  // It begins with the person it is about: their birth year is the map itself.
+  // It begins with the birth of the person it is about.
   const end = Math.max(data.focus === null ? new Date().getFullYear() : people[data.focus]!.year, EARLIEST);
   const begin = Math.min(end, Math.max(EARLIEST, people[0]?.year ?? EARLIEST));
 
@@ -87,21 +87,20 @@ function Telling({ data }: { data: Journey }) {
     if (!stage) return;
     const told = index === null ? undefined : chapters[index];
     stage.light(threadsFrom(told?.person ? indexOf.get(told.person) : null));
-    if (!told) { stage.mark(null); return; }
+    if (!told) return;
     const [x, z] = toScene(told.lon, told.lat);
     // The text lies over the left side, so the place is put to the right of it.
-    stage.mark([x, overMap(told.year, end), z]);
-    stage.flyTo([x, overMap(told.year, end), z], {
-      distance: 38, turn: index! % 2 ? -24 : 20, tilt: 34, seconds: still ? 0 : 3,
+    stage.flyTo([x, 0, z], {
+      distance: 26, turn: index! % 2 ? -24 : 20, tilt: 44, seconds: still ? 0 : 3,
     });
-  }, [chapters, end, indexOf, still, threadsFrom]);
+  }, [chapters, indexOf, still, threadsFrom]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     let stage: JourneyStage;
     try { stage = new JourneyStage(canvas, data, end); } catch { setDrawable(false); return; }
     stageRef.current = stage;
-    stage.flyTo(viewAt(end, end).target, { distance: viewAt(end, end).distance, turn: -8, tilt: 32, seconds: 0 });
+    stage.flyTo(viewAt(end, end).target, { distance: viewAt(end, end).distance, turn: -8, tilt: 50, seconds: 0 });
     const sizes = new ResizeObserver(() => stage.resize(canvas.clientWidth, canvas.clientHeight));
     sizes.observe(canvas);
 
@@ -163,9 +162,8 @@ function Telling({ data }: { data: Journey }) {
     setPicked(found);
     if (found !== null) setPlaying(false);
     stageRef.current?.light(threadsFrom(found));
-    stageRef.current?.mark(found === null ? null : stageRef.current.spot(found));
   };
-  const unpick = () => { setPicked(null); stageRef.current?.light([]); stageRef.current?.mark(null); };
+  const unpick = () => { setPicked(null); stageRef.current?.light([]); };
 
   const told = chapter === null ? null : chapters[chapter]!;
   const person = picked === null ? null : people[picked]!;

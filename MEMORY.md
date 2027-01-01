@@ -123,7 +123,10 @@ in Voxna says every household book, never a day. Voxna C/1 (C0032443) img 78-79,
 partly illegible. Unread: the rest of 1783, and Voxna household books for a Hans. Live counts after: persons 4342, events 14310,
 sources 1017, citations 7058, media 2139. Backup `wedin.db.before-night-29`.
 
-## Journey through time (2027-01-01, branch `feat/time-journey`, not merged)
+## Journey through time (2027-01-01, on `main`)
+
+The years run **backwards** from the person's birth, and every light lies **on** the map at its birthplace. Height as time was tried
+three ways and dropped: Jens read it as dots under the surface, then as dots in the air.
 
 three.js page at `/wedin/journey`. `lib/journey.ts` (data, living people lose name and id), `src/lib/journeyScene.ts` (pure geometry and
 the clock that stops at chapters), `src/lib/journeyStage.ts` (three.js), `src/pages/JourneyPage.tsx`. Eight chapters, in Swedish, in

@@ -118,10 +118,10 @@ reserved.
 
 ### A journey through time
 
-**Journey** draws the family in three dimensions: one person stands on the
-map and height is time gone by. Press play and the years run backwards. A light
-appears over the place where each person was born, and threads in the four
-grandparents' colours grow from child to parent, higher the longer ago it was. Anybody born after that person is left out.
+**Journey** tells the family's story on a map in three dimensions. Press play and
+the years run backwards from one person. A light appears on the place where each
+person was born, and threads in the four grandparents' colours bow over the map
+from child to parent. Anybody born after that person is left out.
 `/<tree>/journey/<person>` shows anybody's. The view turns
 only so far to either side and never below the map, so north stays up. People who may be alive are
 shown without a name, apart from the person it is about.

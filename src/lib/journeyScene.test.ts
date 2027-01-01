@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, overMap, sway, viewAt } from './journeyScene';
+import { arc, lineTo, readingTime, startClock, tick, toScene, YEARS_PER_SECOND, SWAY, liftAbove, standAside, sway, viewAt } from './journeyScene';
 
 const chapters = [{ year: 1628, title: 'A', text: 'x'.repeat(150) }, { year: 1752, title: 'B', text: 'y' }];
 
@@ -10,18 +10,28 @@ describe('the map', () => {
     expect(x1).toBeGreaterThan(x0);
     expect(z1).toBeLessThan(z0);
   });
-  it('lets later years lie higher, evenly', () => {
-    expect(heightOf(1700) - heightOf(1600)).toBeCloseTo(heightOf(1800) - heightOf(1700));
-    expect(heightOf(1700)).toBeGreaterThan(heightOf(1600));
-  });
 });
 
 describe('a thread', () => {
-  it('starts at the parent, ends at the child and never goes back in time', () => {
-    const points = threadCurve([0, 0, 0], [5, 4, -3], 12);
+  it('leaves one birthplace, rises over the map and lands on the other', () => {
+    const points = arc([0, 0, 0], [5, 0, -3], 12);
     expect(points[0]).toEqual([0, 0, 0]);
-    expect(points.at(-1)).toEqual([5, 4, -3]);
-    for (let i = 1; i < points.length; i++) expect(points[i]![1]).toBeGreaterThan(points[i - 1]![1]);
+    expect(points.at(-1)).toEqual([5, 0, -3]);
+    for (const [, y] of points.slice(1, -1)) expect(y).toBeGreaterThan(0);
+  });
+  it('rises higher the farther it goes, and a little even within one village', () => {
+    const top = (to: [number, number, number]) => Math.max(...arc([0, 0, 0], to, 12).map(p => p[1]));
+    expect(top([20, 0, 0])).toBeGreaterThan(top([4, 0, 0]));
+    expect(top([0.1, 0, 0])).toBeGreaterThan(0.1);
+  });
+});
+
+describe('people of one village', () => {
+  it('all lie apart, closest together in the middle', () => {
+    const spots = Array.from({ length: 60 }, (_, i) => standAside(i));
+    expect(spots[0]).toEqual([0, 0]);
+    const gaps = spots.flatMap(([x, z], i) => spots.slice(i + 1).map(([u, v]) => Math.hypot(x - u, z - v)));
+    expect(Math.min(...gaps)).toBeGreaterThan(0.05);
   });
 });
 
@@ -96,18 +106,6 @@ describe('keeping the world the right way up', () => {
 describe('the view', () => {
   it('starts close to the person and backs away as the years pile up', () => {
     const [near, far] = [viewAt(1974, 1974), viewAt(1600, 1974)];
-    expect(far.distance).toBeGreaterThan(near.distance * 2);
-    expect(far.target[1]).toBeGreaterThan(near.target[1]);
-  });
-});
-
-describe('standing on the map', () => {
-  it('lights somebody up on the map itself and lifts them as the years pass', () => {
-    expect(overMap(1700, 1700)).toBe(0);
-    expect(overMap(1700, 1800)).toBeGreaterThan(overMap(1700, 1750));
-  });
-
-  it('puts a parent above the child', () => {
-    expect(overMap(1700, 2027)).toBeGreaterThan(overMap(1730, 2027));
+    expect(far.distance).toBeGreaterThan(near.distance * 1.5);
   });
 });

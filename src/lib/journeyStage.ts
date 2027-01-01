@@ -1,12 +1,12 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, Group, LinearFilter, Mesh,
-  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, RingGeometry, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, LinearFilter, Mesh,
+  MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { JourneyData, JourneyPerson } from '../../lib/journey';
 import { loadBaseMap, paintShapes } from './baseMap';
-import { heightOf, liftAbove, overMap, standAside, sway, threadCurve, toScene, type Point } from './journeyScene';
+import { arc, liftAbove, standAside, sway, toScene, type Point } from './journeyScene';
 import { project } from './mapView';
 
 /** The branch colours of the charts, lit up for a dark sky. */
@@ -49,9 +49,9 @@ const pointFragment = /* glsl */`
   }`;
 // A ribbon that always faces the viewer: WebGL draws real lines one pixel wide.
 const threadVertex = /* glsl */`
-  attribute vec3 tangent3; attribute float side; attribute vec3 colour; attribute float lit;
+  attribute vec3 tangent3; attribute float side; attribute float when; attribute vec3 colour; attribute float lit;
   uniform vec2 view; uniform float dimmed; uniform float width;
-  varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vY;
+  varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vWhen;
   void main() {
     vec4 a = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     vec4 b = projectionMatrix * modelViewMatrix * vec4(position + tangent3 * 0.05, 1.0);
@@ -62,15 +62,15 @@ const threadVertex = /* glsl */`
     gl_Position = a;
     vColour = mix(colour, vec3(1.0), lit * 0.35);
     vAlpha = mix(0.6, mix(0.1, 1.0, lit), dimmed);
-    vSide = side; vY = position.y;
+    vSide = side; vWhen = when;
   }`;
 const threadFragment = /* glsl */`
-  uniform float edge;
-  varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vY;
+  uniform float year;
+  varying vec3 vColour; varying float vAlpha; varying float vSide; varying float vWhen;
   void main() {
-    if (vY < edge) discard;
+    if (vWhen < year) discard;
     float d = abs(vSide);
-    float tip = exp(-(vY - edge) * 0.9);
+    float tip = exp(-(vWhen - year) * 0.25);
     gl_FragColor = vec4(mix(vColour, vec3(1.0), tip * 0.7), vAlpha * (smoothstep(0.5, 0.1, d) + 0.3 * (1.0 - d)));
   }`;
 
@@ -121,10 +121,6 @@ export class JourneyStage {
   private readonly camera = new PerspectiveCamera(42, 1, 0.5, 900);
   private readonly controls: OrbitControls;
   private swaying: 1 | -1 = 1;
-  private readonly plumb: Mesh;
-  private readonly foot: Mesh;
-  /** The family, hung upside down in time: the newest years on the map, the oldest on top. */
-  private readonly family = new Group();
   private readonly spots: Point[];
   private readonly pointMaterial: ShaderMaterial;
   private readonly threadMaterial: ShaderMaterial;
@@ -146,13 +142,20 @@ export class JourneyStage {
     });
     this.controls.addEventListener('start', () => { this.steered = true; this.flight = null; });
 
-    this.spots = data.people.map((p, i): Point => {
-      const [x, z] = toScene(p.lon, p.lat);
-      const [dx, dz] = standAside(i);
-      return [x + dx, heightOf(p.year), z + dz];
-    });
     const colour = (p: JourneyPerson) => new Color(p.branch ? BRANCH_LIGHT[p.branch] : OTHERS);
     const kin = new Set(data.threads.flat());
+    // The direct line gets the middle of each village, the other relatives gather around it.
+    const villagers = new Map<string, number>();
+    const spots = new Map<number, Point>();
+    for (const i of [...kin, ...data.people.keys()]) {
+      if (spots.has(i)) continue;
+      const { lon, lat } = data.people[i]!;
+      const nth = villagers.get(`${lon},${lat}`) ?? 0;
+      villagers.set(`${lon},${lat}`, nth + 1);
+      const [[x, z], [dx, dz]] = [toScene(lon, lat), standAside(nth)];
+      spots.set(i, [x + dx, 0, z + dz]);
+    }
+    this.spots = data.people.map((_, i) => spots.get(i)!);
 
     const points = new BufferGeometry();
     points.setAttribute('position', new BufferAttribute(new Float32Array(this.spots.flat()), 3));
@@ -166,45 +169,35 @@ export class JourneyStage {
     });
     const lights = new Points(points, this.pointMaterial);
 
-    const at: number[] = [], tangent: number[] = [], side: number[] = [], tint: number[] = [], faces: number[] = [];
+    const at: number[] = [], tangent: number[] = [], side: number[] = [], tint: number[] = [], when: number[] = [], faces: number[] = [];
     for (const [parent, child] of data.threads) {
-      const curve = threadCurve(this.spots[parent]!, this.spots[child]!, STEPS);
+      const curve = arc(this.spots[parent]!, this.spots[child]!, STEPS);
       const c = colour(data.people[parent]!).toArray();
+      const [older, younger] = [data.people[parent]!.year, data.people[child]!.year];
       curve.forEach((p, i) => {
         const [a, b] = [curve[Math.max(0, i - 1)]!, curve[Math.min(STEPS, i + 1)]!];
         const dir = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize().toArray();
         const n = at.length / 3;
-        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); tint.push(...c); }
+        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); tint.push(...c); when.push(older + (younger - older) * i / STEPS); }
         if (i < STEPS) faces.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
       });
     }
     this.threadGeometry = new BufferGeometry();
     for (const [name, values, size] of [
-      ['position', at, 3], ['tangent3', tangent, 3], ['side', side, 1], ['colour', tint, 3], ['lit', side.map(() => 0), 1],
+      ['position', at, 3], ['tangent3', tangent, 3], ['side', side, 1], ['colour', tint, 3], ['when', when, 1], ['lit', side.map(() => 0), 1],
     ] as const) this.threadGeometry.setAttribute(name, new BufferAttribute(new Float32Array(values), size));
     this.threadGeometry.setIndex(faces);
     this.threadMaterial = new ShaderMaterial({
       ...see, side: DoubleSide, vertexShader: threadVertex, fragmentShader: threadFragment,
-      uniforms: { view: { value: new Vector2(1, 1) }, dimmed: { value: 0 }, width: { value: 3 }, edge: { value: 0 } },
+      uniforms: { view: { value: new Vector2(1, 1) }, dimmed: { value: 0 }, width: { value: 3 }, year: { value: 0 } },
     });
     const threads = new Mesh(this.threadGeometry, this.threadMaterial);
     lights.frustumCulled = threads.frustumCulled = false;
     threads.renderOrder = 2;
     lights.renderOrder = 3;
-    this.family.scale.y = -1;
-    this.family.position.y = heightOf(ground);
-    this.family.add(threads, lights);
-    const pale = new MeshBasicMaterial({ color: '#dbe7f7', transparent: true, opacity: 0.55, depthWrite: false });
-    this.plumb = new Mesh(new CylinderGeometry(0.04, 0.04, 1, 6), pale);
-    this.foot = new Mesh(new RingGeometry(0.45, 0.65, 40), new MeshBasicMaterial({ color: '#dbe7f7', transparent: true, side: DoubleSide, depthWrite: false }));
-    this.foot.rotation.x = -Math.PI / 2;
-    this.scene.add(this.plumb, this.foot);
-    this.mark(null);
-    this.scene.add(this.family);
+    this.scene.add(threads, lights);
 
     void mapSheet().then(({ texture, geometry, x, z }) => {
-      // The ground everybody stands on. It used to rise with the years, which left
-      // every older generation hanging under the surface.
       this.sheet = new Mesh(geometry, new MeshBasicMaterial({
         map: texture, transparent: true, opacity: 0.85, depthWrite: false, side: DoubleSide,
       }));
@@ -229,16 +222,7 @@ export class JourneyStage {
   setYear(year: number) {
     this.year = year;
     this.pointMaterial.uniforms.year!.value = year;
-    this.threadMaterial.uniforms.edge!.value = heightOf(year);
-  }
-
-  /** A plumb line from a light to its place on the map; null takes it away. */
-  mark(spot: Point | null) {
-    this.plumb.visible = this.foot.visible = spot !== null && spot[1] > 0.5;
-    if (!spot) return;
-    this.plumb.position.set(spot[0], spot[1] / 2, spot[2]);
-    this.plumb.scale.y = Math.max(spot[1], 0.01);
-    this.foot.position.set(spot[0], 0, spot[2]);
+    this.threadMaterial.uniforms.year!.value = year;
   }
 
   /** Brings out some of the threads; an empty list treats them all alike. */
@@ -312,11 +296,7 @@ export class JourneyStage {
     });
     return best;
   }
-  /** Where somebody is in the picture, measured from the map. */
-  spot(index: number): Point {
-    const [x, , z] = this.spots[index]!;
-    return [x, overMap(this.data.people[index]!.year, this.ground), z];
-  }
+  spot(index: number): Point { return this.spots[index]!; }
 
   dispose() {
     this.gone = true;

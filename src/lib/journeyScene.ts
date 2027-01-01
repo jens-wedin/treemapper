@@ -8,8 +8,6 @@ export type Point = [x: number, y: number, z: number];
 
 /** Roughly the middle of Sweden, where the scene has its origin. */
 const [ORIGIN_X, ORIGIN_Y] = project(16.5, 61.5);
-export const FLOOR_YEAR = 1480;
-const HEIGHT_PER_YEAR = 0.16;
 
 export const YEARS_PER_SECOND = 5;
 /** Before this the register holds a handful of people. */
@@ -20,37 +18,30 @@ export function toScene(lon: number, lat: number): [x: number, z: number] {
   const [x, y] = project(lon, lat);
   return [x - ORIGIN_X, y - ORIGIN_Y];
 }
-export const heightOf = (year: number): number => (year - FLOOR_YEAR) * HEIGHT_PER_YEAR;
-/** How far over the map somebody stands: on it when born, higher with every year since. */
-export const overMap = (born: number, now: number): number => heightOf(now) - heightOf(born);
 
-/** Where the camera looks between chapters: near the map at first, then back to fit the years. */
-export function viewAt(year: number, ground: number): { target: Point; distance: number } {
-  const height = overMap(year, ground);
-  return { target: [0, 3 + height * 0.3, 0], distance: 48 + height * 1.15 };
+/** Where the camera looks between chapters: close at first, then back to take in the spread. */
+export function viewAt(year: number, start: number): { target: Point; distance: number } {
+  // The oldest threads lead south, all the way off the Swedish map.
+  const back = Math.min(1, (start - year) / 250);
+  const south = Math.min(1, Math.max(0, start - year - 250) / 100);
+  return { target: [-south * 9, 0, 1 + south * 30], distance: 44 + back * 34 + south * 26 };
 }
 
-/** People of one village share a point on the map, so each stands a little aside. */
-export function standAside(index: number): [x: number, z: number] {
-  const angle = index * 2.39996;
-  const r = 0.28 * Math.sqrt((index * 0.618034) % 1);
+/** People of one village share a point on the map, so they lie around it like seeds. */
+export function standAside(nth: number): [x: number, z: number] {
+  const angle = nth * 2.39996;
+  const r = 0.07 * Math.sqrt(nth);
   return [Math.cos(angle) * r, Math.sin(angle) * r];
 }
 
-/** Leaves the parent and reaches the child straight up, as a plant would. */
-export function threadCurve(from: Point, to: Point, steps: number): Point[] {
-  const rise = Math.max(0, to[1] - from[1]) / 2;
+/** From one birthplace to another in a bow over the map, higher the farther apart they are. */
+export function arc(from: Point, to: Point, steps: number): Point[] {
+  const top = 0.35 + Math.hypot(to[0] - from[0], to[2] - from[2]) * 0.22;
   return Array.from({ length: steps + 1 }, (_, i): Point => {
     if (i === 0) return from;
     if (i === steps) return to;
     const s = i / steps;
-    const r = 1 - s;
-    const [a, b, c, d] = [r ** 3, 3 * r * r * s, 3 * r * s * s, s ** 3];
-    return [
-      (a + b) * from[0] + (c + d) * to[0],
-      a * from[1] + b * (from[1] + rise) + c * (to[1] - rise) + d * to[1],
-      (a + b) * from[2] + (c + d) * to[2],
-    ];
+    return [from[0] + (to[0] - from[0]) * s, Math.sin(s * Math.PI) * top, from[2] + (to[2] - from[2]) * s];
   });
 }
 

@@ -659,6 +659,12 @@ under the parent.
     Östmark for I500330 Karin: in A I/28 C0039738 img 48 (1881-85), not in deaths F I/2 00054968 img 54-74 (Aug 1885 to Jan 1890);
     img 53 and earlier are unread and the likeliest place. Borg siblings: Norrbo C/7 needs a login. Knista C/1 C0002030 img 26, 28, 42-44
     and 68-75, most only in overview. Arvid Söderström I502902: Hassela C/3 C0031180 img 159, 161, 180 only.
+  - **Round 5** (backup `before-night-5`, S500929-S500939). Östmark: I500330 Karin d. 14 Apr 1890 (F I/2 00054968 img 76) and her sister
+    I500352 Britta d. 24 Mar 1888 (img 64); Karin's birth 4 Feb 1814 is right (C I/1 C0039742 img 139), the 20 Sep 1814 in later books is
+    another Karin. I500438 Olof Olofsson b. 20 May 1697 (Enånger C/1 C0030701 img 29, very likely). I501897 Anders Källman b. 16 Jul 1829
+    (Bjuråker A I/10 C0030510 img 508, C/3 C0030530 img 230). I500759 Ingrid b. 25 Aug 1767 (Sättna C/3 C0033652 img 37).
+  - **Read without result, round 5:** Brita Nilsdotter I500439: a Brita of Nils Hammar in Bölan, b. 17 Jan 1704 (C0030701 img 43), has the
+    wrong mother. Aurora Gunilla I500949: not in Enånger A I/11 C0030692 img 328 or A I/12 C0030693 img 382. Enånger deaths: C/2 C0030702.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

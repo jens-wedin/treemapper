@@ -71,6 +71,16 @@ open with: `about` in `/api/trees` is the story's `person`. `lib/gazetteer/extra
 Wedin tree: Greta I505202 <- Olof Pehrsson (Mackia) and Brita Pehrsdotter, Kölsjön, Hassela 1811 no. 8 (S501107): certain, ask.
 Ockelbo's archive burned 1904; only the yearly SCB extracts can settle I500129.
 
+**Night round 2** (S500046-S500054, backup `-m6`), NOT changed (ask):
+- Two men named Nils Nilsson: certain. I500134 (30 June 1799, Högsäter, Gillberga) lived with Maria in 1855 and is Maja Kajsa's father. His
+  son Nils b. 4 July 1841 is missing. Nils I500138 and August I500162 belong to the other one, Esbjörbyn. The 1869 wedding is the other
+  Nils's too; Maria was probably a widow (not read: A I/19-21, C0037302-4).
+- Lycksele: Margareta Burman buried 27 May 1733. By date, hers: children to 1732 incl. Petrus I500178; Catharina Sjöberg's: 1736 on.
+  Twins in the tree of the same child: I500256/I500214, I500264 "Ulrik"/I500215 (a girl, Ulrica), I500260/I500216, I500261/I500217,
+  I500257/I500218/I500222. I500258 and I500259 (nameless, about 1730-31) have no entry seen.
+- I500103 Brita Kristina took the name Näslund probably from Eric Peter Näslund, Fillan, Skön, where she lived from about 1858.
+- Södergren: none of the 1847 and 1853 births is in Svärdsjö's book; the family lived elsewhere.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

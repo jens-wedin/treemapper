@@ -71,7 +71,7 @@ open with: `about` in `/api/trees` is the story's `person`. `lib/gazetteer/extra
 Wedin tree: Greta I505202 <- Olof Pehrsson (Mackia) and Brita Pehrsdotter, Kölsjön, Hassela 1811 no. 8 (S501107): certain, ask.
 Ockelbo's archive burned 1904; only the yearly SCB extracts can settle I500129.
 
-**Night round 2** (S500046-S500054, backup `-m6`), NOT changed (ask):
+**Night round 2** (S500046-S500053, backup `-m6`), NOT changed (ask):
 - Two men named Nils Nilsson: certain. I500134 (30 June 1799, Högsäter, Gillberga) lived with Maria in 1855 and is Maja Kajsa's father. His
   son Nils b. 4 July 1841 is missing. Nils I500138 and August I500162 belong to the other one, Esbjörbyn. The 1869 wedding is the other
   Nils's too; Maria was probably a widow (not read: A I/19-21, C0037302-4).
@@ -80,6 +80,13 @@ Ockelbo's archive burned 1904; only the yearly SCB extracts can settle I500129.
   I500257/I500218/I500222. I500258 and I500259 (nameless, about 1730-31) have no entry seen.
 - I500103 Brita Kristina took the name Näslund probably from Eric Peter Näslund, Fillan, Skön, where she lived from about 1858.
 - Södergren: none of the 1847 and 1853 births is in Svärdsjö's book; the family lived elsewhere.
+
+**Night round 3** (S500054-S500062, backup `-m7`), NOT changed (ask):
+- Matts Signal I500265 married BEATA Jakobsdotter Stenman I500411 (22 Jan 1804), already in the tree, not her dead sister Maria I500266:
+  certain. Same parents, so the line behind does not change; only the wife in F500072. Two of ten baptisms read, both name Beata.
+- I500103 Brita Kristina was a foster daughter of Erik Persson Näslund, Filla, Skön. "Näslund" I500105 as her father has no support.
+- I500115 Per Lundqvist's parents are now certain: Mats Andersson (b. 1803, probably Dannemora) and Anna Stina Berg (b. 1804 Tierp).
+Vörå's books open without login at digihakemisto.net; HisKi and SSHY's member pages do not.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

@@ -60,6 +60,17 @@ media 2233; direct line 537. Backup `-41`.
 `trees/marget-och-hjalmar.journey.json` (git-ignored, copy in `backups/`) makes Ulla I500008 the person its journey, direct line and map
 open with: `about` in `/api/trees` is the story's `person`. `lib/gazetteer/extra.ts` adds Vörå and its villages and some old spellings.
 
+**Night round 1** (S500036-S500045, backup `-m5`), found but NOT added (ask):
+- I500102 Carl Gustaf Petersson <- farmer Per Persson and Catrina Andersdotter, Stora Ottinge, Ösmo: certain.
+- I500108 Maria Pärsdotter <- Per Andersson and Britta Olsdotter, Sillebotten: certain.
+- I500115 Per Lundqvist <- crofter Matts Andersson and Anna Stina Berg, Lundkvarn, Tensta: nearly certain.
+- I500138 Nils and I500162 August are NOT Maria Jansdotter's: mother Margareta Svensdotter, father the Nils Nilsson b. 9 Mar 1799 Sillerud
+  who married Maria 30 Mar 1869. I500134 (b. 30 June 1799 Gillberga) is probably another man; the tree has mixed the two.
+- I500175 Olof Jansson: 13 July 1807 is right, the second birth fact (15 July) is wrong.
+- I500103 Brita Kristina Näslund: no father in the books, probably illegitimate; Sundsvall's birth book for 1844 is lost.
+Wedin tree: Greta I505202 <- Olof Pehrsson (Mackia) and Brita Pehrsdotter, Kölsjön, Hassela 1811 no. 8 (S501107): certain, ask.
+Ockelbo's archive burned 1904; only the yearly SCB extracts can settle I500129.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

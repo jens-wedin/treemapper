@@ -5,6 +5,7 @@ import type { BirthplaceData } from '../../lib/birthplaces';
 import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { ApiError, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
+import { DEFAULT_TREE, useActiveTree, useTrees, useTreesLoaded } from '../lib/activeTree';
 import { useIssueMarkPreference } from '../lib/chartPreferences';
 import { clearIssueMarks, useIssueMarks } from '../lib/issueMarks';
 import { countAncestors, flattenAncestors } from '../lib/ahnentafel';
@@ -27,7 +28,7 @@ import BirthplaceMap from '../components/BirthplaceMap';
 
 // Tree owner — the natural default root for /tree without an id.
 const DEFAULT_FOCUS = 'I500001';
-/** Where the direct line starts when nobody has been picked: Jens. */
+/** Where the default tree's direct line starts when no story says who it is about: Jens. */
 const LINE_FOCUS = 'I500003';
 // Five generations is as much as stays readable at once; beyond that the
 // pedigree's expander buttons continue a single line instead.
@@ -58,7 +59,13 @@ export default function TreePage() {
 
   const viewParam = params.get('view') as View | null;
   const view: View = VIEWS.includes(viewParam as View) ? (viewParam as View) : 'family';
-  const id = routeId ?? (view === 'line' || view === 'map' ? LINE_FOCUS : DEFAULT_FOCUS);
+  const activeTree = useActiveTree();
+  const tree = useTrees().find(one => one.id === activeTree || (one.isDefault && activeTree === DEFAULT_TREE));
+  const treesLoaded = useTreesLoaded();
+  const startsWithAbout = !routeId && (view === 'line' || view === 'map');
+  /** Who the tree is about is not known until the list of trees is here. */
+  const waiting = startsWithAbout && !treesLoaded;
+  const id = routeId ?? (startsWithAbout ? tree?.about ?? (tree?.isDefault ? LINE_FOCUS : DEFAULT_FOCUS) : DEFAULT_FOCUS);
   // The direct line has no generation setting: it runs until the records do.
   const query = view === 'line' ? '?up=all&down=0' : `?up=${up}&down=${down}`;
 
@@ -129,6 +136,7 @@ export default function TreePage() {
   // made every change of person or depth flash. `stale` guards against an
   // earlier request landing after a later one.
   useEffect(() => {
+    if (waiting) return;
     let stale = false;
     setState('loading');
     fetchJson<TreeData>(`/api/tree/${id}${query}`)
@@ -158,13 +166,13 @@ export default function TreePage() {
         }
       });
     return () => { stale = true; };
-  }, [id, query, routeId, depthQuery, view, navigate, reloadKey]);
+  }, [id, query, routeId, depthQuery, view, navigate, reloadKey, waiting]);
 
   // Only the map asks for these. What was shown stays until the next answer.
   const onlyLine = params.get('only') === 'line';
   const [births, setBirths] = useState<BirthplaceData | null>(null);
   const [birthsFailed, setBirthsFailed] = useState(false);
-  const birthsQuery = view === 'map' ? `/api/birthplaces?person=${encodeURIComponent(id)}${onlyLine ? '&only=line' : ''}` : null;
+  const birthsQuery = view === 'map' && !waiting ? `/api/birthplaces?person=${encodeURIComponent(id)}${onlyLine ? '&only=line' : ''}` : null;
   useEffect(() => {
     if (!birthsQuery) return;
     let stale = false;

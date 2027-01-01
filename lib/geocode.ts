@@ -10,6 +10,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { EXTRA } from './gazetteer/extra';
 import { lookupCountry } from './places';
 
 /** 1 parish, 2 town, 3 village, church or island, 4 farm, mill or mine. */
@@ -18,6 +19,8 @@ export type PlaceKind = 1 | 2 | 3 | 4;
 export interface GazetteerRow {
   name: string; kind: PlaceKind; country: string; region: string;
   lat: number; lon: number; population: number; alternates: string[];
+  /** Abroad, yet written without its country in these registers. */
+  familiar?: boolean;
 }
 
 /** `vague` names only a country or county; `ambiguous` fits several places. */
@@ -29,6 +32,8 @@ export type Geocoder = (place: string) => Placed | { reason: NotPlaced };
 const NEARBY_KM = 40;
 /** Rows of one name closer than this are the same place listed twice. */
 const SAME_KM = 25;
+/** A parish in Lapland is this wide: its middle is far from the town it is named after. */
+const WIDE_PARISH_KM = 60;
 
 /** County letters, counties and provinces, as GeoNames numbers the counties. */
 const COUNTIES: Record<string, string[]> = {};
@@ -39,7 +44,7 @@ for (const [codes, names] of [
   ['05', 'i gotland gotlands'], ['02', 'k blekinge'], ['27', 'l m skåne kristianstad kristianstads malmöhus'],
   ['06', 'n halland hallands'],
   ['28', 'o p r västergötland dalsland bohuslän göteborgs_och_bohus älvsborg älvsborgs skaraborg skaraborgs skarab. västergötl. västra_götaland västra_götalands'],
-  ['22', 's värmland värmlands'], ['15', 't örebro'], ['25', 'u västmanland västmanlands vestmanna västmanl.'],
+  ['22', 's värmland värmlands varmland'], ['15', 't örebro'], ['25', 'u västmanland västmanlands vestmanna västmanl.'],
   ['10', 'w dalarna dalarnas kopparberg kopparbergs koppbg kopparb.'], ['03', 'x gävleborg gävleborgs gävle gästrikland gavlebg gavlebg. gävlebg. gavlesborg gävle-dala'],
   ['24', 'y västernorrland västernorrlands medelpad w._norrl. norrl. västernorrl. väster_norrland väster_norrlands västra_norrland västra_norrlands v-norrland v._norrland'], ['07', 'z jämtland jämtlands jamtld. jämtl.'],
   ['23', 'ac västerbotten västerbottens västbotten v-btn vbtn'], ['14', 'bd norrbotten norrbottens'],
@@ -101,7 +106,8 @@ function choose(rows: GazetteerRow[]): GazetteerRow | null {
   const best = Math.min(...rows.map(tier));
   const top = rows.filter(r => tier(r) === best).sort((a, b) => b.population - a.population || a.kind - b.kind);
   const first = top[0]!;
-  const rival = top.find(r => km(r, first) > SAME_KM);
+  const sameParish = (r: GazetteerRow) => best === 1 && r.region === first.region && label(r) === label(first);
+  const rival = top.find(r => km(r, first) > (sameParish(r) ? WIDE_PARISH_KM : SAME_KM));
   if (!rival || first.population >= 10 * Math.max(rival.population, 1000)) return first;
   return null;
 }
@@ -137,7 +143,9 @@ export function createGeocoder(rows: GazetteerRow[]): Geocoder {
     for (const [map, key] of [
       ...forms.map(f => [exact, f] as const), ...forms.map(f => [folded, fold(f)] as const),
     ]) {
-      const inCountry = (map.get(key) ?? []).filter(r => (country ? r.country === country : r.country === 'SE'));
+      const named = map.get(key) ?? [];
+      let inCountry = named.filter(r => r.country === (country ?? 'SE'));
+      if (!country && !inCountry.length) inCountry = named.filter(r => r.familiar);
       if (!inCountry.length) continue;
       const inRegion = regions ? inCountry.filter(r => regions.includes(r.region)) : inCountry;
       if (inRegion.length) return inRegion;
@@ -260,14 +268,14 @@ let shipped: Geocoder | null = null;
 export function geocode(place: string): Placed | { reason: NotPlaced } {
   if (!shipped) {
     const file = path.resolve(import.meta.dirname, 'gazetteer/places.tsv.gz');
-    shipped = createGeocoder(gunzipSync(readFileSync(file)).toString('utf8').split('\n').map(line => {
+    shipped = createGeocoder([...gunzipSync(readFileSync(file)).toString('utf8').split('\n').map(line => {
       const [name, kind, country, region, lat, lon, population, alternates] = line.split('\t') as string[];
       return {
         name: name!, kind: Number(kind) as PlaceKind, country: country!, region: region!,
         lat: Number(lat), lon: Number(lon), population: Number(population),
         alternates: alternates ? alternates.split('|') : [],
       };
-    }));
+    }), ...EXTRA]);
   }
   return shipped(place);
 }

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { eq, ne, sql } from 'drizzle-orm';
 import { createDb, type Db } from '../db/client';
 import { media, persons, treeMeta } from '../db/schema';
+import { readStory } from './journey';
 import { runImport, type ImportSummary } from './import';
 
 /**
@@ -29,6 +30,8 @@ export interface TreeInfo {
   photosPending: number;
   /** Which GEDCOM version this tree exports as. Import ignores this. */
   gedcomFormat: '5.5.1' | '7.0';
+  /** Whose journey and direct line it opens with, if its story names somebody. */
+  about: string | null;
 }
 
 export class TreeNotFound extends Error {
@@ -191,6 +194,7 @@ export function infoFor(id: string): TreeInfo {
     persons: personCount,
     photosPending: pending,
     gedcomFormat: meta.gedcomFormat === '5.5.1' ? '5.5.1' : '7.0',
+    about: readStory(storyFileFor(id))?.person ?? null,
   };
 }
 

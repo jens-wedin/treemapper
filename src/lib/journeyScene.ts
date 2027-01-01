@@ -20,10 +20,10 @@ export function toScene(lon: number, lat: number): [x: number, z: number] {
 }
 
 /** Where the camera looks between chapters: close at first, then back to take in the spread. */
-export function viewAt(year: number, start: number): { target: Point; distance: number } {
-  // The oldest threads lead south, all the way off the Swedish map.
+export function viewAt(year: number, start: number, goesSouth = false): { target: Point; distance: number } {
+  // Where the oldest threads lead off the Swedish map, the view follows them.
   const back = Math.min(1, (start - year) / 250);
-  const south = Math.min(1, Math.max(0, start - year - 250) / 100);
+  const south = !goesSouth ? 0 : Math.min(1, Math.max(0, start - year - 250) / 100);
   return { target: [-south * 9, 0, 1 + south * 30], distance: 44 + back * 34 + south * 26 };
 }
 

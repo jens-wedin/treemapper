@@ -113,7 +113,8 @@ function Telling({ data }: { data: Journey }) {
     let stage: JourneyStage;
     try { stage = new JourneyStage(canvas, data, end, asTree ? 'tree' : 'map'); } catch { setDrawable(false); return; }
     stageRef.current = stage;
-    const viewOf = (y: number) => (asTree ? viewOfTree(y, end, canvas.clientWidth / canvas.clientHeight) : viewAt(y, end));
+    const goesSouth = [...line].some(i => people[i]!.lat < 54);
+    const viewOf = (y: number) => (asTree ? viewOfTree(y, end, canvas.clientWidth / canvas.clientHeight) : viewAt(y, end, goesSouth));
     stage.flyTo(viewOf(end).target, { distance: viewOf(end).distance, turn: asTree ? 0 : -8, tilt: asTree ? 4 : 50, seconds: 0 });
     const sizes = new ResizeObserver(() => stage.resize(canvas.clientWidth, canvas.clientHeight));
     sizes.observe(canvas);
@@ -141,7 +142,7 @@ function Telling({ data }: { data: Journey }) {
     };
     frame = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(frame); sizes.disconnect(); stage.dispose(); stageRef.current = null; };
-  }, [data, asTree, chapters, begin, end, open, still]);
+  }, [data, asTree, chapters, begin, end, line, open, people, still]);
 
   const goTo = (index: number) => {
     const told = chapters[index];

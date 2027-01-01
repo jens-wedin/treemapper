@@ -5,6 +5,11 @@ const row = (name: string, kind: 1 | 2 | 3 | 4, region: string, lat: number, lon
   ({ name, kind, country: 'SE', region, lat, lon, population: 0, alternates: [], ...more });
 
 const geocode = createGeocoder([
+  row('Vörå', 1, '15', 63.13, 22.25, { country: 'FI', alternates: ['Wörå'], familiar: true }),
+  row('Bertby', 3, '15', 63.21, 22.24, { country: 'FI', familiar: true }),
+  row('Indal', 3, '15', 62, 22, { country: 'FI', familiar: true }),
+  row('Arjeplog', 2, '14', 66.05, 17.89, { population: 1822 }),
+  row('Arjeplog socken', 1, '14', 66.36, 17.24),
   row('Bjuråker', 1, '03', 61.86, 16.57),
   row('Bjuråker', 3, '10', 60.57, 13.83),
   row('Strömbacka', 3, '03', 61.95, 16.75),
@@ -98,5 +103,16 @@ describe('geocode', () => {
   it('assumes no country for a place without one, but accepts a single match', () => {
     expect(at('Bjuråker')).toEqual(['Bjuråker', 61.86]);
     expect(at('Gibberish')).toBe('unknown');
+  });
+
+  it('finds a parish abroad written without its country, unless Sweden has one too', () => {
+    expect(at('Bertby Vörå')).toEqual(['Bertby, Vörå', 63.21]);
+    expect(at('Bertby')).toEqual(['Bertby', 63.21]);
+    expect(at('Nowhere, Wörå, Finland')).toEqual(['Vörå', 63.13]);
+    expect(at('Indal')).toEqual(['Indal', 62.57]);
+  });
+
+  it('takes a wide parish and the town in it for one place', () => {
+    expect(at('Arjeplog, Norrbotten, Sverige')).toEqual(['Arjeplog', 66.05]);
   });
 });

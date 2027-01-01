@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { zipSync, strToU8 } from 'fflate';
 import { media, persons, rawRecords, treeMeta } from '../db/schema';
 import { createDb } from '../db/client';
-import { TreeNotFound, closeTrees, createEmptyTree, createTree, defaultTreeId, deleteTree, infoFor, listTrees, mediaDirFor, openTree, renameTree, setTreeFormat } from './trees';
+import { TreeNotFound, closeTrees, createEmptyTree, createTree, defaultTreeId, deleteTree, infoFor, listTrees, mediaDirFor, openTree, renameTree, setTreeFormat, storyFileFor } from './trees';
 import { SAFE_ENV } from '../vitest.setup';
 
 const MINI = path.resolve('lib/gedcom/fixtures/mini.ged');
@@ -71,6 +71,13 @@ describe('a fresh clone, with no family tree at all', () => {
     expect(fs.existsSync(path.join(process.env.TREEMAPPER_TREES_DIR!, 'mormors-slakt.db'))).toBe(true);
     expect(fs.existsSync(process.env.TREEMAPPER_DB!)).toBe(false);
     expect(listTrees().map(t => t.id)).toEqual(['mormors-slakt']);
+  });
+
+  it('knows who the tree is about once a story says so', () => {
+    const tree = createEmptyTree('Mormors släkt');
+    expect(infoFor(tree.id).about).toBeNull();
+    fs.writeFileSync(storyFileFor(tree.id), JSON.stringify({ person: 'I7', chapters: [] }));
+    expect(infoFor(tree.id).about).toBe('I7');
   });
 
   it('lets the first tree be deleted again, having nothing to protect', () => {

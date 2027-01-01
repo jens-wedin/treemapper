@@ -140,6 +140,7 @@ The chapters it stops at are family history, so they sit beside the database in
     "person": "I500002", "media": 12, "caption": "…" } ] }
 ```
 
+The story's `person` is also whom that tree's direct line and map open with.
 `person`, `media` (a photo's id) and `caption` are optional in a chapter. The same
 story is on the page as text, and with reduced motion nothing moves by itself.
 

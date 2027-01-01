@@ -23,6 +23,8 @@ export interface TreeSummary {
   /** Photos the GEDCOM names but that have never been downloaded. */
   photosPending: number;
   gedcomFormat: '5.5.1' | '7.0';
+  /** Whose direct line and journey it opens with. */
+  about: string | null;
 }
 
 export const DEFAULT_TREE = 'default';

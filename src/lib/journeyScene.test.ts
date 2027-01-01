@@ -108,4 +108,8 @@ describe('the view', () => {
     const [near, far] = [viewAt(1974, 1974), viewAt(1600, 1974)];
     expect(far.distance).toBeGreaterThan(near.distance * 1.5);
   });
+  it('moves south at the end only when somebody came from there', () => {
+    expect(viewAt(1500, 1974, true).target[2]).toBeGreaterThan(20);
+    expect(viewAt(1500, 1974, false).target[2]).toBeLessThan(5);
+  });
 });

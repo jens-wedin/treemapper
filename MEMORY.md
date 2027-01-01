@@ -14,6 +14,18 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 41 (2027-01-01): 14 people added with Jens's yes
+
+I505187-I505200, families F501275-F501278: the nine certain parents from rounds 38-39 and Jonas Tjärman's five other children (mother
+not named in the estate, probably Karin). Live counts: persons 4408, families 1016, events 14415, sources 1080, citations 7215,
+media 2233; direct line 537. Backup `-41`.
+
+## Margit och Hjalmar (2027-01-01)
+
+`trees/marget-och-hjalmar.journey.json` (git-ignored, copy in `backups/`) makes Ulla I500008 the person its journey, direct line and map
+open with: `about` in `/api/trees` is the story's `person`. `lib/gazetteer/extra.ts` adds Vörå and its villages and some old spellings.
+Wrong in that tree, NOT changed: Erik Gustav Ågren I500076 (born 1861) is the father of Anna Elisabeth Ågren, born 1820.
+
 ## Round 40 (2027-01-01): batch 7 of the line ends, no new parents
 
 Source S501080: Per Nilsson I502334's household, Stornäset, Alnö A I/2 p. 127 (C0032570 img 145), born 19/8 1775 or 1774; parents not named.

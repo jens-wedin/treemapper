@@ -729,7 +729,7 @@ under the parent.
     Svensdotter, son Sven I505127. Read without
     finding them: Margeta in Harmånger deaths Oct 1737-May 1754 and marriages to Dec 1743; Olof Forss and Kjerstin in Bjuråker deaths
     Jan 1793-Oct 1802 and Änga 1800-1810 pp. 18-29. Unread: C0031146 from img 162, Forsa deaths for Margeta, C0030535 from img 52.
-    To ask: Grels Mårtensson (1670 - 25 Jun 1743, C0031146 img 139-140), Kerstin I505128's husband; they had one daughter. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    Added (backup `before-night-27`): I505132 Grels Mårtensson (1670 - 25 Jun 1743, C0031146 img 139-140), Kerstin I505128's husband; they had one daughter. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

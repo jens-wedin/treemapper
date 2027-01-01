@@ -14,6 +14,13 @@ English, GEDCOM 7.0 export, per-person research links to the external archives â
 and the project is now published open-source on GitHub._
 
 
+## Round 29 (2027-01-01): Anders Pihl's death
+
+I500599 Anders (Hansson Pihl in the books; the tree still has no surname) d. 30 June 1875 Frisbo, aged 92 (S501016, S501017). Born 1783
+in Voxna says every household book, never a day. Voxna C/1 (C0032443) img 78-79, 1782 to Jan 1783: no Anders with a father Hans,
+partly illegible. Unread: the rest of 1783, and Voxna household books for a Hans. Live counts after: persons 4342, events 14310,
+sources 1017, citations 7058, media 2139. Backup `wedin.db.before-night-29`.
+
 ## Journey through time (2027-01-01, branch `feat/time-journey`, not merged)
 
 three.js page at `/wedin/journey`. `lib/journey.ts` (data, living people lose name and id), `src/lib/journeyScene.ts` (pure geometry and

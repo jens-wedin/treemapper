@@ -6,7 +6,7 @@ import {
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { JourneyData, JourneyPerson } from '../../lib/journey';
 import { loadBaseMap, paintShapes } from './baseMap';
-import { heightOf, standAside, threadCurve, toScene, type Point } from './journeyScene';
+import { heightOf, liftAbove, standAside, sway, threadCurve, toScene, type Point } from './journeyScene';
 import { project } from './mapView';
 
 /** The branch colours of the charts, lit up for a dark sky. */
@@ -120,6 +120,7 @@ export class JourneyStage {
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(42, 1, 0.5, 900);
   private readonly controls: OrbitControls;
+  private swaying: 1 | -1 = 1;
   private readonly spots: Point[];
   private readonly pointMaterial: ShaderMaterial;
   private readonly threadMaterial: ShaderMaterial;
@@ -135,7 +136,10 @@ export class JourneyStage {
     this.renderer = new WebGLRenderer({ canvas, antialias: true });
     this.renderer.setClearColor(new Color(SKY));
     this.controls = new OrbitControls(this.camera, canvas);
-    Object.assign(this.controls, { enableDamping: true, minDistance: 6, maxDistance: 320, maxPolarAngle: Math.PI * 0.62 });
+    Object.assign(this.controls, { enableDamping: true, minDistance: 6, maxDistance: 320,
+      // Never from below and never from the north: either way the world is upside down.
+      maxPolarAngle: Math.PI * 0.45, minAzimuthAngle: -Math.PI * 0.3, maxAzimuthAngle: Math.PI * 0.3,
+    });
     this.controls.addEventListener('start', () => { this.steered = true; this.flight = null; });
 
     this.spots = data.people.map((p, i): Point => {
@@ -237,7 +241,7 @@ export class JourneyStage {
   }
   get flying() { return this.flight !== null; }
 
-  /** Follows the rising years, turning slowly, for as long as nobody has taken hold. */
+  /** Follows the rising years, swaying slowly from side to side, for as long as nobody has taken hold. */
   drift(seconds: number, towards: Point, distance: number, turning: boolean) {
     if (this.steered || this.flight) return;
     const pull = 1 - Math.exp(-seconds * 0.9);
@@ -245,7 +249,12 @@ export class JourneyStage {
     const offset = this.camera.position.clone().sub(target);
     target.lerp(new Vector3(...towards), pull);
     offset.multiplyScalar(1 + (distance / offset.length() - 1) * pull);
-    if (turning) offset.applyAxisAngle(new Vector3(0, 1, 0), seconds * 0.035);
+    if (turning) {
+      const angle = Math.atan2(offset.x, offset.z);
+      const next = sway(angle, this.swaying, seconds * 0.035);
+      this.swaying = next.direction;
+      offset.applyAxisAngle(new Vector3(0, 1, 0), next.angle - angle);
+    }
     this.camera.position.copy(target).add(offset);
   }
 
@@ -259,6 +268,10 @@ export class JourneyStage {
       if (f.t >= 1) this.flight = null;
     }
     this.controls.update();
+    // The map rises with the years, and can rise past a camera left standing.
+    const lift = this.sheet ? liftAbove(this.camera.position.y, this.sheet.position.y) : 0;
+    this.camera.position.y += lift;
+    this.controls.target.y += lift;
     this.renderer.render(this.scene, this.camera);
   }
 

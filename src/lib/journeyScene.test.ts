@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND } from './journeyScene';
+import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, sway } from './journeyScene';
 
 const chapters = [{ year: 1628, title: 'A', text: 'x'.repeat(150) }, { year: 1752, title: 'B', text: 'y' }];
 
@@ -66,5 +66,26 @@ describe('the way from an ancestor', () => {
   });
   it('takes both ways when the same ancestor is reached twice', () => {
     expect(lineTo([[0, 1], [0, 2], [1, 3], [2, 3]], 0)).toEqual([0, 1, 2, 3]);
+  });
+});
+
+describe('keeping the world the right way up', () => {
+  it('turns back at the edge, so the slow turn never ends up looking from the north', () => {
+    let at = { angle: 0, direction: 1 as 1 | -1 };
+    const seen: number[] = [];
+    for (let i = 0; i < 4000; i++) { at = sway(at.angle, at.direction, 0.01); seen.push(at.angle); }
+    expect(Math.max(...seen)).toBeLessThanOrEqual(SWAY + 0.011);
+    expect(Math.min(...seen)).toBeGreaterThanOrEqual(-SWAY - 0.011);
+    expect(Math.min(...seen)).toBeLessThan(0);
+  });
+
+  it('heads inwards from wherever the viewer left it', () => {
+    expect(sway(SWAY + 0.3, 1, 0.01).angle).toBeLessThan(SWAY + 0.3);
+    expect(sway(-SWAY - 0.3, -1, 0.01).angle).toBeGreaterThan(-SWAY - 0.3);
+  });
+
+  it('lifts a camera the map has risen past, and leaves one above it alone', () => {
+    expect(5 + liftAbove(5, 12)).toBeGreaterThan(12);
+    expect(liftAbove(40, 12)).toBe(0);
   });
 });

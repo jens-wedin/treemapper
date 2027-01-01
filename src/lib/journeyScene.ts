@@ -93,3 +93,16 @@ export function lineTo(threads: readonly (readonly [number, number])[], from: nu
   }
   return [...found].sort((a, b) => a - b);
 }
+
+/** How far the picture turns by itself to either side of looking north, in radians. */
+export const SWAY = 0.6;
+
+/** The slow turn: out to one side and back again, so south never ends up at the top. */
+export function sway(angle: number, direction: 1 | -1, by: number): { angle: number; direction: 1 | -1 } {
+  const heading = angle >= SWAY ? -1 : angle <= -SWAY ? 1 : direction;
+  return { angle: angle + heading * by, direction: heading };
+}
+
+/** Least height of the camera over the map. From below, the map reads back to front. */
+const CLEARANCE = 1.5;
+export const liftAbove = (eye: number, map: number) => Math.max(0, map + CLEARANCE - eye);

@@ -121,7 +121,8 @@ reserved.
 **Journey** draws the family in three dimensions: the map lies flat and height is
 time. Press play and a light appears where and when each person was born, while
 threads in the four grandparents' colours lead from parent to child up to one
-person. `/<tree>/journey/<person>` shows anybody's. People who may be alive are
+person. `/<tree>/journey/<person>` shows anybody's. The view turns
+only so far to either side and never below the map, so north stays up. People who may be alive are
 shown without a name, apart from the person it is about.
 
 The chapters it stops at are family history, so they sit beside the database in

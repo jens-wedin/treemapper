@@ -14,6 +14,14 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 40 (2027-01-01): batch 7 of the line ends, no new parents
+
+Source S501080: Per Nilsson I502334's household, Stornäset, Alnö A I/2 p. 127 (C0032570 img 145), born 19/8 1775 or 1774; parents not named.
+Hellberg I500160: also not in Grangärde C/5 30 May-Dec 1781 (img 122-126); unread are 1781 nos. 1-67 and all of 1783. Ludvika's own book
+starts Sept 1788. Lars Pehrsson I503412: not in Banafjäl, Grundsunda A I/2 pp. 163-175 (C0032838 img 182-195); next Kasa p. 138 and A I/1.
+Next for Per: Alnö A I/1 1770-1802 (C0032569). NOT started: Stina Johansdotter I503413, the Lycksele parents, Maria Larsdotter I505158
+in Näs. MyHeritage citations often give the book page: read them before searching a book.
+
 ## Round 39 (2027-01-01): batch 6 of the line ends, parents NOT added yet (ask)
 
 Sources S501069-S501079. Jonas Tjärman I505070 (7 Oct 1739-6 July 1812; patronymic Persson) <- cottager Pär Jonsson and Brigitta

@@ -54,13 +54,13 @@ export function readStory(file: string): Story | null {
 
 interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean }
 
-/** Everybody as a light in time and space, and the lines that lead to one of them. */
 /** `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137. */
 function tooWide(raw: string | null): boolean {
   const range = /^BET\b.*?(\d{4})\s+AND\b.*?(\d{4})/.exec(raw ?? '');
   return range !== null && Number(range[2]) - Number(range[1]) > 20;
 }
 
+/** Everybody as a light in time and space, and the lines that lead to one of them. */
 export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
   if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
   const { line, branch, grandparents } = relatives(db, focus);

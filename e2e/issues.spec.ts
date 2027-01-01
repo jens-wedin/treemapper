@@ -96,6 +96,16 @@ test('Fix leads to the person page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
+test('the merge button can be reached when the dialog is taller than the window', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 320 });
+  await page.goto('/wedin/issues?category=' + 'possible-duplicate');
+  await page.locator('ul > li').first().getByRole('button', { name: 'Merge' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('table')).toBeVisible();
+  // `trial` does everything but the click itself: nobody is merged here.
+  await dialog.getByRole('button', { name: 'Merge the records' }).click({ trial: true, timeout: 5000 });
+});
+
 test('merging duplicates removes one of the records', async ({ page }) => {
   await page.goto('/wedin/issues?category=' + 'possible-duplicate');
   const card = page.locator('ul > li').first();

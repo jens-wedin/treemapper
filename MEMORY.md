@@ -16,12 +16,12 @@ and the project is now published open-source on GitHub._
 
 ## Round 44 (2027-01-01): people without a name (83)
 
-Sources S501088-S501091. Found, NOT yet entered (ask): I503152 = Catharina; I501622 = Margareta, probably Larsdotter.
+Sources S501088-S501091. Entered in round 45 with the user's yes: I503152 = Catharina; I501622 = Margareta, probably Larsdotter.
 The book names no father: I501013 (household book p. 492 is next), I500308. Brita Andersdotter I501922 is not in Enånger's birth book on
 26 Apr 1839 (C0030704 img 137-139).
-Empty copies to merge (ask): I503256 + I503257 -> I501159; I501556 -> I501082; I501140 -> I500606. Probable, check a book first:
+Empty copies merged in round 45 (user's yes; backup `before-night-45`): I503256 + I503257 -> I501159; I501556 -> I501082; I501140 -> I500606. Probable, check a book first:
 I500587 -> I502825 (Tuna 1858); I502095, I502097, I502099 -> I501651 (Sundborn 1735-43).
-Left when the archive showed its robot check: Hudiksvall 1871-72, Undersvik 1868 and 1872, Tuna 1858, Söderala 1825, Hässjö 1854, Alnö
+Left when the archive showed its robot check (passed since, a helper is reading these): Hudiksvall 1871-72, Undersvik 1868 and 1872, Tuna 1858, Söderala 1825, Hässjö 1854, Alnö
 1893, Arnäs 1766-67, Väddö 1806, Gudmundrå 1817, Flistad Feb 1805 (C0050145 after img 79), Hassela Feb 1834 (C0031180 about img 128).
 
 ## Round 42 (2027-01-01): Erik Nilsson in Nyland really is two lines' ancestor

@@ -688,9 +688,13 @@ under the parent.
     Anders Pihl moved from Moviken to Frisbo about 1823 (Bjuråker A I/8c C0030507 img 68); A I/10 to A I/12 are unread for him.
   - **Round 9** (backup `before-night-9`, S500962-S500971): **I500104 is two women, settled.** Salomon Fernlund's wife: b. 1 May 1752 (Enånger
     C/2 C0030702 img 114), m. 27 Dec 1778 (C/3 C0030703 img 22), household book A I/4 C0030680 img 230. The Sundborn woman, b. 1761, m. Eric
-    Jansson 1792 (E I/2 C0014015 img 24), d. 1834 childless (F/5 C0014021 img 27). Proposed, not done: move I500104 from F500044 to F501186
+    Jansson 1792 (E I/2 C0014015 img 24), d. 1834 childless (F/5 C0014021 img 27). Done, see below: move I500104 from F500044 to F501186
     and give the Sundborn facts to a new person. Erich Jonsson I504941 is one man with two wives (same parents in both weddings); filled
     I504942 1711-1744, I504943 1713-1786 and both marriages. Not found: Erich's own birth and death.
+  - **Approved and done 2027-01-01** (backup `before-night-10`): I500104 split. She now has Salomon's wife's dates and sits in F501186
+    (I504941 + I504943); the Sundborn woman is the new I505051 in F500044, married to the new I505052 Eric Jansson (F501214,
+    31 May 1792), with her three sources and pictures. Nine dates corrected from the books: deaths of I503609, I504320, I500441, I502399,
+    I503168 (and burial), I503167, I500489; births of I501895, I501896. Still to ask: the less certain corrections and the relatives to add.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

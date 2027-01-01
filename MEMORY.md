@@ -14,6 +14,14 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 32 (2027-01-01): Anders Pihl was born before the wedding
+
+Hans Jansson and Märta (Margeta) Olofsdotter m. 26 Dec 1786 in Ore (S501022, S501023). Anders, b. 1783, is "oäkta" in Voxna A I/2 p. 69,
+so Märta is NOT proven as his mother; he is not in Ore C/2 Mar 1782 - Feb 1784. ASK: unlink her from him? Hans's parents, not added
+yet, ASK: collier Jan Jansson, Öfverbo, and Anna Jansdotter. Siblings' exact births in Voxna C/1 (C0032443), ASK: Johannes 14 June
+1790 img 100, Greta 8 [?] June 1794 img 110, Anna (Lisa) 30 Oct 1796 img 116, Anna 31 Oct 1798 img 120, Hans 2 Apr 1801 img 124.
+Live counts: persons 4350, events 14328, sources 1023, citations 7078, media 2153. Backup `wedin.db.before-night-32`.
+
 ## Round 31 and the line ends (2027-01-01)
 
 Added with Jens's yes: Hans Jansson I505135 and Märta Olofsdotter I505136 (F501250) with six children I505137-I505142; I500599 is now

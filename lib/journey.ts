@@ -55,6 +55,12 @@ export function readStory(file: string): Story | null {
 interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean }
 
 /** Everybody as a light in time and space, and the lines that lead to one of them. */
+/** `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137. */
+function tooWide(raw: string | null): boolean {
+  const range = /^BET\b.*?(\d{4})\s+AND\b.*?(\d{4})/.exec(raw ?? '');
+  return range !== null && Number(range[2]) - Number(range[1]) > 20;
+}
+
 export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
   if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
   const { line, branch, grandparents } = relatives(db, focus);
@@ -65,13 +71,13 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
     SELECT id, trim(coalesce(given_name, '') || ' ' || coalesce(surname, '')) AS name FROM persons`)) {
     rows.set(p.id, { ...p, year: null, place: null, dead: false });
   }
-  for (const e of db.all<{ owner: string; type: string; year: number | null; place: string | null }>(sql`
-    SELECT owner_id AS owner, type, date_year AS year, trim(coalesce(place, '')) AS place
+  for (const e of db.all<{ owner: string; type: string; year: number | null; raw: string | null; place: string | null }>(sql`
+    SELECT owner_id AS owner, type, date_year AS year, date_raw AS raw, trim(coalesce(place, '')) AS place
     FROM events WHERE owner_type = 'person' AND type IN ('BIRT', 'DEAT') ORDER BY id`)) {
     const row = rows.get(e.owner);
     if (!row) continue;
     if (e.type === 'DEAT') row.dead = true;
-    else { row.year ??= e.year; row.place ||= e.place || null; }
+    else { row.year ??= tooWide(e.raw) ? null : e.year; row.place ||= e.place || null; }
   }
 
   const spots = new Map<string, JourneyPerson>();

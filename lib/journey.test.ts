@@ -69,6 +69,17 @@ describe('getJourney', () => {
     expect(light('grandfather')?.guessed).toBe(false);
   });
 
+  it('does not take the first year of a whole century for a year of birth', () => {
+    const dated = (id: string, dateRaw: string) =>
+      db.run(sql`UPDATE events SET date_raw = ${dateRaw} WHERE owner_id = ${id} AND type = 'BIRT'`);
+    person('mother', 1900, 'Forsa');
+    db.run(sql`UPDATE families SET wife_id = 'mother' WHERE id = 'F1'`);
+    dated('mother', 'BET 1900 AND 1999');
+    dated('grandfather', 'BET 1900 AND 1902');
+    expect(light('mother')).toMatchObject({ year: 1944, guessed: true });
+    expect(light('grandfather')).toMatchObject({ year: 1900, guessed: false });
+  });
+
   it('threads a parent once although the child sits in two families with the same father', () => {
     family('F3', 'father', null, 'me');
     expect(journey().threads).toHaveLength(2);

@@ -26,9 +26,9 @@ sources 1017, citations 7058, media 2139. Backup `wedin.db.before-night-29`.
 three.js page at `/wedin/journey`. `lib/journey.ts` (data, living people lose name and id), `src/lib/journeyScene.ts` (pure geometry and
 the clock that stops at chapters), `src/lib/journeyStage.ts` (three.js), `src/pages/JourneyPage.tsx`. Eight chapters, in Swedish, in
 `trees/wedin.journey.json`: git-ignored, so back it up with the database. Screenshots need a real GPU flag in Playwright
-(`--use-angle=metal`). Ideas left: sound, editing chapters in the app, video export. Impossible parent ages it showed:
-Olof Olofsson and Karin Larsdotter b. 1600 as parents of Sven Olofsson b. 1737; Mats Pärsson b. 1600, father of Erik Mattsson b. 1730;
-Erik Björnsson b. 1618, father of Johan Eriksson b. 1630.
+(`--use-angle=metal`). Ideas left: sound, editing chapters in the app, video export. An impossible parent age it showed:
+Erik Björnsson b. 1618, father of Johan Eriksson b. 1630. (The parents of Sven Olofsson b. 1737 and Erik Mattsson b. 1730 are only
+"between 1600 and 1699" in the tree; the page took that for 1600 until `tooWide` in `lib/journey.ts`.)
 
 ## Birthplace map (2026-12-31)
 

@@ -633,6 +633,24 @@ I502545 in Timrå in December 1833 (C0033665 image 14; the theory was 1813 for 1
 **From the household records already cited:** I500256/I500436, I501224/I501226 and
 I500181/I504102 are each one child, entered once under the grandparents and once
 under the parent.
+- **Night of 2027-01-01, rounds 1 and 2** (backups `before-night-0101`, `before-night-1`, `before-night-2`). Empty dates were
+  filled; anything that would change an existing value was only cited and is waiting for the user's yes or no.
+  - **Täfra, Arnäs (S500897-S500906):** new I505048 Anna Lisa Mårtensdotter b. 17 Jul 1823 (F501209), and Maja Cajsa I505041's parents
+    I505049 Olof Andersson and I505050 Maria Johansdotter (F501213). A I/5 C0032625 img 374 p. 351; A I/6 C0032626 img 362 p. 329;
+    births C/3 C0032643 Oct 1822 img 270, Jan 1823 img 271, Jul 1823 img 275.
+  - **Överboda, Umeå lfs:** deaths F/1 C0034544 Aug 1827 img 156, 1828 img 158-160. A I/12c C0034492 p. 680 img 120; A I/12b C0034491
+    Degersjön p. 406 img 97; A I/11b C0034488 p. 470 img 98; A I/11a C0034487 Degersjö p. 273 img 297; A I/9 C0034484 Kassjön p. 193
+    img 214. Nordmaling F/1 C0034230 1807 img 168-170. Births C/2 C0034532 1751 img 164-168 and Jan-Feb 1752 img 173-174 were read
+    without finding Israel's wife I503609.
+  - **Deaths filled (S500907-S500918):** I504275 Lars Larsson 26 Dec 1825 and I504889 Ingrid Olsdotter 5 Feb 1849 (Harmånger C I/4
+    C0031148 img 221 and 257; deaths are in the birth volume), I501874 Catharina Stålberg 12 Dec 1847 (Bjuråker F/2 C0030536 img 47).
+  - **Warnings checked:** I504633 Lars Helmer's father really was 66 (Gnarp C/8 00195023 img 42, A II a/1 b A0022649 img 187), so that
+    warning is correct data. I502508 Joseph Creutzer is b. 1809 in Torsö A I/5 C0052929 img 120. I502545 Nils Olofsson is probably
+    b. 2 Jan 1837 (Timrå C/2 C0033665 img 23; Dec 1837-1842, img 24-38, unread). I504531 Malin is not among the 1712 deaths
+    (Nordingrå C/2 C0033253 img 128; 1711 and 1713 unread).
+  - **Read without result:** Hassela F/2 A0018085 img 105-120 (1888 to about Mar 1891) for I502603 Eric Hansson (alive 1877) and I500156
+    Christina Hellberg (alive May 1885). Delsbo has no death book listed between spring 1819 (C/3 C0030661) and 1862 (F/1).
+  - The two "possible duplicate" pairs I502396/I502397 and I503569/I503570 are married couples, not duplicates.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

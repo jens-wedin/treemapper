@@ -706,8 +706,11 @@ under the parent.
     I500048/I501209; both doubts are noted on the people, so do not ask again. Version 1.5.0 released.
   - **Lars Forss's parents confirmed** (backup `before-night-17`, S500983-S500985): I505068 Olof Forssell/Forss b. 1750 or 1752 in Forsa,
     I505069 Kjerstin b. 1748. Galtström has its own books (C/1 C0032800; births 1781 img 75), household books only from 1807. Lars I504932
-    corrected to 9 Dec 1781 (birth book; later books say 5 Dec), siblings Juliana I505107 and Pehr I505108 added (backup `before-night-18`). Unread:
-    Forsa (Olof's and Pehr's births, the wedding), Bjuråker deaths. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    corrected to 9 Dec 1781 (birth book; later books say 5 Dec), siblings Juliana I505107 and Pehr I505108 added (backup `before-night-18`). 
+    Forsa (backup `before-night-19`, S500988-S500990): Olof b. 8 Aug 1752 in Lund, Kjerstin b. 4 Dec 1748 in Långbyn, m. 5 Nov 1780.
+    Parents named, not in the tree (ask): Lars Olsson (probably b. 7 Feb 1731) + Gölin Pålsdotter; Pär Jonsson + Gölin Larsdotter. Forsa
+    volumes: C/2 C0030755 (1737-1774), C/3 C0030756, E I/1 C0030761, A I/8 C0030729 (unread), A I/9 C0030730. Pehr 1789 not in Forsa's
+    1789 births. Riksarkivet's search page asks for a robot check after heavy use: only the user may complete it. Unread: Bjuråker deaths. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

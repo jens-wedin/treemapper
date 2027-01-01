@@ -14,6 +14,18 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 31 and the line ends (2027-01-01)
+
+Added with Jens's yes: Hans Jansson I505135 and Märta Olofsdotter I505136 (F501250) with six children I505137-I505142; I500599 is now
+"Anders Hansson Pihl"; Karin I500330 and Britta I500352 born in Norra Åskogsberg. Live counts: persons 4350, families 988,
+family_children 3406, events 14327, sources 1021, citations 7074, media 2148. Backup `wedin.db.before-night-31`.
+
+**Jens asked for the parents at the end of every line.** 485 in the direct line incl. Jens, 246 line ends: 98 born after 1700, 73 in
+1650-1699, 75 older. `backups/line-ends.py` (git-ignored) lists them, youngest first. Work from the youngest, those with an exact date and
+parish first: Sven Jonsson I502054 (Bergsjö 1796), Anna Ericsdotter I502055 (Ljusdal 1795), Göran Olsson I500677 and Anna Märta
+Persdotter I500678 (Timrå), Ingrid Olsdotter I504889 (Ilsbo 1783), Johannes Olsson I502555 (Värvik 1785), Catharina Larsdotter I502556
+(Laxarby 1799). Parents are shown to Jens before they are added.
+
 ## Round 30 (2027-01-01): Anders Pihl's parents, Karin's birthplace
 
 - Anders Hansson Pihl I500599: parents FOUND in Voxna A I/2 (C0032427) p. 157 -> p. 69 (S501018, S501019): day labourer Hans Jansson

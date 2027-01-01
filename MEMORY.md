@@ -14,6 +14,15 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 33 (2027-01-01): parents at seven line ends, NOT added yet (ask)
+
+Sources S501024-S501030 are on the children. Parents found: Sven Jonsson I502054 <- farmer Jon Ericsson and Brita Svensdotter (25), Gamsäter,
+Bergsjö. Anna Ericsdotter I502055 (probable) <- Erik Carlsson and Anna Olofsdotter (26), Ängsäter, Ljusdal. Göran Olsson I500677 <- Olof
+Larsson and Lisa Göransdotter, Vänna, Timrå. Anna Märta Persdotter I500678 <- Pehr Ericsson and Christina Pehrsdotter, Öden, Timrå. Ingrid
+Olsdotter I504889 (probable, book says 2 July) <- farmer Olof Olofsson and Cherstin Andersdotter, Högland, Ilsbo. Johannes Olsson I502555
+<- juryman Olof Olsson and Britta Olofsdotter, Gälsnäs, Vårvik (the tree writes Värvik). Catharina Larsdotter I502556 <- Lars Larsson and
+Maria Eriksdotter (35?), Sannerud, Laxarby. Live counts: persons 4350, sources 1030, citations 7085, media 2160. Backup `-33`.
+
 ## Round 32 (2027-01-01): Anders Pihl was born before the wedding
 
 Hans Jansson and Märta (Margeta) Olofsdotter m. 26 Dec 1786 in Ore (S501022, S501023). Anders, b. 1783, is "oäkta" in Voxna A I/2 p. 69,

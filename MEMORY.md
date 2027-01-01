@@ -694,7 +694,9 @@ under the parent.
   - **Approved and done 2027-01-01** (backup `before-night-10`): I500104 split. She now has Salomon's wife's dates and sits in F501186
     (I504941 + I504943); the Sundborn woman is the new I505051 in F500044, married to the new I505052 Eric Jansson (F501214,
     31 May 1792), with her three sources and pictures. Nine dates corrected from the books: deaths of I503609, I504320, I500441, I502399,
-    I503168 (and burial), I503167, I500489; births of I501895, I501896. Still to ask: the less certain corrections and the relatives to add.
+    I503168 (and burial), I503167, I500489; births of I501895, I501896. Then, backup
+    `before-night-11`: I503708 d. 16 Jan 1807, I502604 d. 27 Jul 1866, I502508 b. Jun 1809, I502545 b. 2 Jan 1837 (three warnings gone).
+    Still to ask: I504531's death 1712, Jon Forss's mother, a few birthplaces, and the relatives to add.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

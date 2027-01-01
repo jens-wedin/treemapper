@@ -119,7 +119,8 @@ reserved.
 ### A journey through time
 
 **Journey** draws the family in three dimensions: the map lies flat and height is
-time. Press play and a light appears where and when each person was born, while
+time. Press play and a light appears on the map where and when each person was
+born and rises with the years, so ancestors stand above their descendants, while
 threads in the four grandparents' colours lead from parent to child up to one
 person. `/<tree>/journey/<person>` shows anybody's. The view turns
 only so far to either side and never below the map, so north stays up. People who may be alive are

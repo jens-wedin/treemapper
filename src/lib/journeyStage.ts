@@ -1,12 +1,12 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, LinearFilter, Mesh,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Group, LinearFilter, Mesh,
   MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { JourneyData, JourneyPerson } from '../../lib/journey';
 import { loadBaseMap, paintShapes } from './baseMap';
-import { heightOf, liftAbove, standAside, sway, threadCurve, toScene, type Point } from './journeyScene';
+import { heightOf, liftAbove, overMap, standAside, sway, threadCurve, toScene, type Point } from './journeyScene';
 import { project } from './mapView';
 
 /** The branch colours of the charts, lit up for a dark sky. */
@@ -121,6 +121,8 @@ export class JourneyStage {
   private readonly camera = new PerspectiveCamera(42, 1, 0.5, 900);
   private readonly controls: OrbitControls;
   private swaying: 1 | -1 = 1;
+  /** The family, hung upside down in time: the newest years on the map, the oldest on top. */
+  private readonly family = new Group();
   private readonly spots: Point[];
   private readonly pointMaterial: ShaderMaterial;
   private readonly threadMaterial: ShaderMaterial;
@@ -187,16 +189,18 @@ export class JourneyStage {
     lights.frustumCulled = threads.frustumCulled = false;
     threads.renderOrder = 2;
     lights.renderOrder = 3;
-    this.scene.add(threads, lights);
+    this.family.scale.y = -1;
+    this.family.add(threads, lights);
+    this.scene.add(this.family);
 
     void mapSheet().then(({ texture, geometry, x, z }) => {
-      // One map only, rising with the years: whoever is born lights up on it. A second
-      // one left behind at the start looked like the same map printed twice.
+      // The ground everybody stands on. It used to rise with the years, which left
+      // every older generation hanging under the surface.
       this.sheet = new Mesh(geometry, new MeshBasicMaterial({
         map: texture, transparent: true, opacity: 0.85, depthWrite: false, side: DoubleSide,
       }));
       this.sheet.rotation.x = -Math.PI / 2;
-      this.sheet.position.set(x, 0, z);
+      this.sheet.position.set(x, -0.15, z);
       this.scene.add(this.sheet);
       if (this.gone) this.release(); else this.setYear(this.year);
     }).catch(() => { /* the lights still tell the story without a map */ });
@@ -217,7 +221,7 @@ export class JourneyStage {
     this.year = year;
     this.pointMaterial.uniforms.year!.value = year;
     this.threadMaterial.uniforms.top!.value = heightOf(year);
-    if (this.sheet) this.sheet.position.y = heightOf(Math.max(year, 1600)) - 0.15;
+    this.family.position.y = heightOf(year);
   }
 
   /** Brings out some of the threads; an empty list treats them all alike. */
@@ -241,7 +245,7 @@ export class JourneyStage {
   }
   get flying() { return this.flight !== null; }
 
-  /** Follows the rising years, swaying slowly from side to side, for as long as nobody has taken hold. */
+  /** Settles on a place, swaying slowly from side to side, for as long as nobody has taken hold. */
   drift(seconds: number, towards: Point, distance: number, turning: boolean) {
     if (this.steered || this.flight) return;
     const pull = 1 - Math.exp(-seconds * 0.9);
@@ -268,8 +272,8 @@ export class JourneyStage {
       if (f.t >= 1) this.flight = null;
     }
     this.controls.update();
-    // The map rises with the years, and can rise past a camera left standing.
-    const lift = this.sheet ? liftAbove(this.camera.position.y, this.sheet.position.y) : 0;
+    // Dragging the whole picture sideways can take the camera down through the map.
+    const lift = liftAbove(this.camera.position.y, 0);
     this.camera.position.y += lift;
     this.controls.target.y += lift;
     this.renderer.render(this.scene, this.camera);
@@ -283,7 +287,7 @@ export class JourneyStage {
     const v = new Vector3();
     this.spots.forEach((spot, i) => {
       if (this.data.people[i]!.year > this.year) return;
-      v.set(...spot).project(this.camera);
+      v.set(spot[0], overMap(this.data.people[i]!.year, this.year), spot[2]).project(this.camera);
       if (v.z > 1) return;
       const d = Math.hypot((v.x + 1) * w / 2 - px, (1 - v.y) * h / 2 - py) + (this.data.people[i]!.branch ? 0 : 3);
       if (d < nearest) { nearest = d; best = i; }

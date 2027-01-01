@@ -5,7 +5,7 @@ import type { Chapter, JourneyData, JourneyPerson } from '../../lib/journey';
 import { Button } from '../components/ui/button';
 import { ApiError, apiUrl, fetchJson } from '../lib/api';
 import { formatNumber, t, tf } from '../lib/i18n';
-import { heightOf, lineTo, startClock, tick, toScene, type Clock } from '../lib/journeyScene';
+import { lineTo, overMap, startClock, tick, toScene, type Clock } from '../lib/journeyScene';
 import { BRANCH_LIGHT, JourneyStage } from '../lib/journeyStage';
 import { useTreeUrl } from '../lib/treeUrl';
 import { usePrefersReducedMotion } from '../lib/useReducedMotion';
@@ -88,7 +88,7 @@ function Telling({ data }: { data: Journey }) {
     const [x, z] = toScene(told.lon, told.lat);
     // The text lies over the left side, so the place is put to the right of it.
     const last = index === chapters.length - 1;
-    stage.flyTo([x, heightOf(told.year) - (last ? 22 : 1), z], {
+    stage.flyTo([x, last ? 22 : 3, z], {
       distance: last ? 85 : 30, turn: index! % 2 ? -24 : 20, tilt: last ? 12 : 30, seconds: still ? 0 : 3,
     });
   }, [chapters, indexOf, still, threadsFrom]);
@@ -98,7 +98,7 @@ function Telling({ data }: { data: Journey }) {
     let stage: JourneyStage;
     try { stage = new JourneyStage(canvas, data); } catch { setDrawable(false); return; }
     stageRef.current = stage;
-    stage.flyTo([0, heightOf(1640), 0], { distance: 92, turn: -14, tilt: 34, seconds: 0 });
+    stage.flyTo([0, 4, 0], { distance: 92, turn: -14, tilt: 34, seconds: 0 });
     const sizes = new ResizeObserver(() => stage.resize(canvas.clientWidth, canvas.clientHeight));
     sizes.observe(canvas);
 
@@ -118,8 +118,8 @@ function Telling({ data }: { data: Journey }) {
       setYear(Math.floor(y));
       if (c === null) {
         // At the end it steps back until the whole family is in the picture.
-        if (y >= end) stage.drift(still ? 9 : seconds, [0, heightOf(1790), 0], 118, !still);
-        else stage.drift(still ? 9 : seconds, [0, heightOf(Math.max(1640, y)) - 7, 0], 66, playingRef.current && !still);
+        if (y >= end) stage.drift(still ? 9 : seconds, [0, overMap(1790, end), 0], 118, !still);
+        else stage.drift(still ? 9 : seconds, [0, 9, 0], 72, playingRef.current && !still);
       }
       stage.render(seconds);
       frame = requestAnimationFrame(draw);

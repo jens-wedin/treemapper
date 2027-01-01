@@ -18,7 +18,7 @@ const en = {
   },
   journey: {
     title: 'A journey through time',
-    intro: 'The map lies flat and height is time. A light appears where and when somebody was born, and the threads lead from parent to child, all the way to {name}.',
+    intro: 'The map lies flat and height is time. A light appears on the map where and when somebody was born and rises with the years, and the threads lead from parent to child, all the way to {name}.',
     play: 'Play',
     pause: 'Pause',
     resume: 'Continue',
@@ -466,7 +466,7 @@ const sv: DeepPartial<Dict> = {
   },
   journey: {
     title: 'En resa genom tiden',
-    intro: 'Kartan ligger platt och höjden är tid. Ett ljus tänds där och när någon föddes, och trådarna går från förälder till barn, hela vägen till {name}.',
+    intro: 'Kartan ligger platt och höjden är tid. Ett ljus tänds på kartan där och när någon föddes och stiger med åren, och trådarna går från förälder till barn, hela vägen till {name}.',
     play: 'Spela',
     pause: 'Pausa',
     resume: 'Fortsätt',
@@ -909,7 +909,7 @@ const de: DeepPartial<Dict> = {
   },
   journey: {
     title: 'Eine Reise durch die Zeit',
-    intro: 'Die Karte liegt flach, und die Höhe ist die Zeit. Ein Licht erscheint, wo und wann jemand geboren wurde, und die Fäden führen von den Eltern zum Kind bis zu {name}.',
+    intro: 'Die Karte liegt flach, und die Höhe ist die Zeit. Ein Licht erscheint auf der Karte, wo und wann jemand geboren wurde, und steigt mit den Jahren; die Fäden führen von den Eltern zum Kind bis zu {name}.',
     play: 'Abspielen',
     pause: 'Pause',
     resume: 'Weiter',
@@ -1352,7 +1352,7 @@ const es: DeepPartial<Dict> = {
   },
   journey: {
     title: 'Un viaje en el tiempo',
-    intro: 'El mapa está plano y la altura es el tiempo. Una luz aparece donde y cuando nació alguien, y los hilos van de padres a hijos hasta llegar a {name}.',
+    intro: 'El mapa está plano y la altura es el tiempo. Una luz aparece en el mapa donde y cuando nació alguien y sube con los años, y los hilos van de padres a hijos hasta llegar a {name}.',
     play: 'Reproducir',
     pause: 'Pausa',
     resume: 'Continuar',

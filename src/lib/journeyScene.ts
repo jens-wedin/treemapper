@@ -21,6 +21,8 @@ export function toScene(lon: number, lat: number): [x: number, z: number] {
   return [x - ORIGIN_X, y - ORIGIN_Y];
 }
 export const heightOf = (year: number): number => (year - FLOOR_YEAR) * HEIGHT_PER_YEAR;
+/** How far over the map somebody stands: on it when born, higher with every year since. */
+export const overMap = (born: number, now: number): number => heightOf(now) - heightOf(born);
 
 /** People of one village share a point on the map, so each stands a little aside. */
 export function standAside(index: number): [x: number, z: number] {

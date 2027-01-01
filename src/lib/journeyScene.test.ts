@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, sway } from './journeyScene';
+import { heightOf, lineTo, readingTime, startClock, tick, threadCurve, toScene, YEARS_PER_SECOND, SWAY, liftAbove, overMap, sway } from './journeyScene';
 
 const chapters = [{ year: 1628, title: 'A', text: 'x'.repeat(150) }, { year: 1752, title: 'B', text: 'y' }];
 
@@ -87,5 +87,16 @@ describe('keeping the world the right way up', () => {
   it('lifts a camera the map has risen past, and leaves one above it alone', () => {
     expect(5 + liftAbove(5, 12)).toBeGreaterThan(12);
     expect(liftAbove(40, 12)).toBe(0);
+  });
+});
+
+describe('standing on the map', () => {
+  it('lights somebody up on the map itself and lifts them as the years pass', () => {
+    expect(overMap(1700, 1700)).toBe(0);
+    expect(overMap(1700, 1800)).toBeGreaterThan(overMap(1700, 1750));
+  });
+
+  it('puts a parent above the child', () => {
+    expect(overMap(1700, 2027)).toBeGreaterThan(overMap(1730, 2027));
   });
 });

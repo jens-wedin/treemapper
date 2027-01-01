@@ -14,6 +14,15 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 38 (2027-01-01): batch 5 of the line ends, parents NOT added yet (ask)
+
+Sources S501064-S501068, S500911 completed. Carin Hansdotter I502612 <- settler Hans Olofsson and Karin Persdotter, Stakholmen, Hassela
+(certain). Maria Krokström I502214: father farmhand Anders Krokström, married Annika Gulliksdotter I503163 5 Jan 1787 in Billingsfors
+(certain; he goes in F500738). Jan Gustaf Hellberg I500160: mother Christina Johansdotter (death book), father Hällberg, first name Gustaf
+only from "Gustafsson"; birth entry in Grangärde C/5 (C0012672) not read yet. Erik Källman I501898: died in Strömbacka, buried 31 Dec
+1808; his age points to Jan 1753, not 14 Dec 1753. Dead ends: Ovanåker births start 1804, Malung 1775; Margta I502571 not found in
+Delsbo 1764 (from no. 30) to 1767. Live counts: persons 4394, events 14390, sources 1068, citations 7183. Backup `-38`.
+
 ## Round 37 (2027-01-01): 44 ancestors added with Jens's yes
 
 I505143-I505186, families F501251-F501274: the certain parents from rounds 33-36, plus Jan Jansson I505185 and Anna Jansdotter I505186 as

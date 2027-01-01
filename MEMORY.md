@@ -686,6 +686,11 @@ under the parent.
   - **Read without result, round 8:** Enånger F/1 C0030710 img 15-98 (1806 to Oct 1856) for I500959, I500960, I500964, I500986, I501961,
     I501963, I502760, I502762, I503170-I503172. Voxna C/1 C0032443 img 79-81 has no Anders Pihl in 1783. Folkärna F/1 C0012513 img 9-38.
     Anders Pihl moved from Moviken to Frisbo about 1823 (Bjuråker A I/8c C0030507 img 68); A I/10 to A I/12 are unread for him.
+  - **Round 9** (backup `before-night-9`, S500962-S500971): **I500104 is two women, settled.** Salomon Fernlund's wife: b. 1 May 1752 (Enånger
+    C/2 C0030702 img 114), m. 27 Dec 1778 (C/3 C0030703 img 22), household book A I/4 C0030680 img 230. The Sundborn woman, b. 1761, m. Eric
+    Jansson 1792 (E I/2 C0014015 img 24), d. 1834 childless (F/5 C0014021 img 27). Proposed, not done: move I500104 from F500044 to F501186
+    and give the Sundborn facts to a new person. Erich Jonsson I504941 is one man with two wives (same parents in both weddings); filled
+    I504942 1711-1744, I504943 1713-1786 and both marriages. Not found: Erich's own birth and death.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

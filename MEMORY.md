@@ -665,6 +665,14 @@ under the parent.
     (Bjuråker A I/10 C0030510 img 508, C/3 C0030530 img 230). I500759 Ingrid b. 25 Aug 1767 (Sättna C/3 C0033652 img 37).
   - **Read without result, round 5:** Brita Nilsdotter I500439: a Brita of Nils Hammar in Bölan, b. 17 Jan 1704 (C0030701 img 43), has the
     wrong mother. Aurora Gunilla I500949: not in Enånger A I/11 C0030692 img 328 or A I/12 C0030693 img 382. Enånger deaths: C/2 C0030702.
+  - **Round 6** (backup `before-night-6`, S500940-S500946). Enånger's death books are full obituaries (birth date, parents, marriage):
+    C/2 C0030702 1749 img 182, 1753 img 188, 1754 img 189; C/3 C0030703 1758 img 136, 1761 img 140. From them: I500438 Olof Olofsson
+    d. 22 Feb 1749, his wife I500439 Brita 1684-5 Dec 1761 (so not the Brita b. 1704), F500112 married 18 Oct 1723, I500442 Karin
+    1675-6 Apr 1753, I502264 Lars d. 15 Mar 1754, I502263 Jöns Styf d. 31 Jan 1758. I500599 "Anders" is the charcoal burner Anders
+    Hansson Pihl, b. 1783 Voxna (Bjuråker A I/7c C0030504 img 77 p. 68). He is not I504090, a son of Daniel, though the app suggests it.
+    I504176 Samuel Pihl d. 23 Dec 1890 (Bjuråker F/3 A0014562 img 100).
+  - **Read without result, round 6:** Bjuråker F/3 A0014562 img 72-110 (Apr 1885 to Nov 1892) for I500156 and I502603. Sundborn for
+    I500919/I500920: A I/4 C0013987, samples only; Folkärna F/1 C0012513 (1749-1776) unread.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

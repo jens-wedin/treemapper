@@ -705,8 +705,8 @@ under the parent.
     `before-night-16`: 11 more relatives, I505096-I505106 (F501233-F501238). The user does not know the answers on I500096 or the pair
     I500048/I501209; both doubts are noted on the people, so do not ask again. Version 1.5.0 released.
   - **Lars Forss's parents confirmed** (backup `before-night-17`, S500983-S500985): I505068 Olof Forssell/Forss b. 1750 or 1752 in Forsa,
-    I505069 Kjerstin b. 1748. Galtström has its own books (C/1 C0032800; births 1781 img 75), household books only from 1807. Birth book gives
-    Lars I504932 9 Dec 1781, tree 5 Dec (ask). Siblings Juliana 5 Dec 1785, Pehr 1789, stillborn Sept 1784 not in the tree (ask). Unread:
+    I505069 Kjerstin b. 1748. Galtström has its own books (C/1 C0032800; births 1781 img 75), household books only from 1807. Lars I504932
+    corrected to 9 Dec 1781 (birth book; later books say 5 Dec), siblings Juliana I505107 and Pehr I505108 added (backup `before-night-18`). Unread:
     Forsa (Olof's and Pehr's births, the wedding), Bjuråker deaths. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)

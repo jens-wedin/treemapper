@@ -718,7 +718,7 @@ under the parent.
     Karin Pålsdotter I505117 in Glimsta, Hög; hers Lars Olsson I505118 + Gölin Olofsdotter I505119 in Lund; Olof's brothers Jan I505120
     and Lars I505121.
     Then (backup `before-night-23`, S501002-S501003): Lars b. in the village Forsa in Harmånger; parents Olof Larsson (Flygare?) +
-    Margeta Jonsdotter(?), not in the tree (ask). Pehr 15 Apr 1789 - 23 Nov 1798. Hög has no birth book before 1729. Bjuråker deaths
+    Margeta Jonsdotter(?), added as I505122 and I505123 (backup `before-night-24`). Pehr 15 Apr 1789 - 23 Nov 1798. Hög has no birth book before 1729. Bjuråker deaths
     F/1 C0030535 read Jan 1793-Feb 1800 without Gölin Larsdotter, Olof or Kjerstin; Apr-Dec 1792 seems missing. The Forss family is not
     on the pages read of Änga 1800-1810 (A I/5a pp. 18, 23, 25-29; 19-22 and 24 unread). Unread: Harmånger C I/2 C0031146 marriages and
     deaths, Bjuråker deaths after Feb 1800. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.

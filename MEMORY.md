@@ -14,6 +14,17 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 30 (2027-01-01): Anders Pihl's parents, Karin's birthplace
+
+- Anders Hansson Pihl I500599: parents FOUND in Voxna A I/2 (C0032427) p. 157 -> p. 69 (S501018, S501019): day labourer Hans Jansson
+  b. 1758 Voxna and Märta Olofsdotter b. about 1759 (Ore beside her), Öfverbo. Siblings Johannes 1790, Greta 1794, Anna 1796-1797,
+  Anna 1798, Hans Apr 1801, Christopher 1804. NOT added yet: ask. All of 1783 in Voxna C/1 read, no birth: try Ore. Another unmarried
+  Anders Hansson b. 1780 Ore in the same book is a different man.
+- Karin I500330 and Britta I500352 Valkoinen: N. Åskogsberg, not Rosastorp, when they were born (S500571). Places not changed: ask.
+- Holm (SE/HLA/1010074): births start 1748, deaths and household books 1803, so Sven Olofsson 1737 and Erik Mattsson 1730 cannot be
+  checked there. Johan Eriksson I500765 (b. 1630, father b. 1618): nothing for or against; Liden C/1 Jan-June 1719 unread.
+- Live counts: persons 4342, events 14310, sources 1021, citations 7066, media 2146. Backup `wedin.db.before-night-30`.
+
 ## Round 29 (2027-01-01): Anders Pihl's death
 
 I500599 Anders (Hansson Pihl in the books; the tree still has no surname) d. 30 June 1875 Frisbo, aged 92 (S501016, S501017). Born 1783

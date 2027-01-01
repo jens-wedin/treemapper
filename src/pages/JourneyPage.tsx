@@ -183,14 +183,14 @@ function Telling({ data }: { data: Journey }) {
   const person = picked === null ? null : people[picked]!;
 
   return (
-    <div className="space-y-6 pb-10">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold">{t('journey.title')}</h1>
-        <p className="max-w-3xl text-muted-foreground">{tf(asTree ? 'journey.introTree' : 'journey.intro', { name })}</p>
+    <div className="space-y-2 pb-10">
+      <div className="flex flex-wrap items-baseline gap-x-4">
+        <h1 className="text-lg font-semibold">{t('journey.title')}</h1>
+        <p className="text-sm text-muted-foreground">{tf(asTree ? 'journey.introTree' : 'journey.intro', { name })}</p>
       </div>
 
       {drawable ? (
-        <div className="dark relative h-[calc(100vh-13rem)] min-h-[30rem] overflow-hidden rounded-lg border bg-[#070b14] text-white">
+        <div className="dark relative h-[calc(100vh-11rem)] lg:h-[calc(100vh-8.25rem)] min-h-[30rem] overflow-hidden rounded-lg border bg-[#070b14] text-white">
           <canvas
             ref={canvasRef} role="img" aria-label={t(asTree ? 'journey.sceneLabelTree' : 'journey.sceneLabel')}
             className="absolute inset-0 size-full cursor-grab touch-none active:cursor-grabbing"
@@ -250,7 +250,7 @@ function Telling({ data }: { data: Journey }) {
         </div>
       ) : <p role="status">{t('journey.noWebgl')}</p>}
 
-      <section aria-labelledby="journey-text" className="mx-auto max-w-3xl space-y-6">
+      <section aria-labelledby="journey-text" className="mx-auto max-w-3xl space-y-6 pt-4">
         <h2 id="journey-text" className="text-xl font-semibold">{t('journey.story')}</h2>
         {chapters.length === 0 && <p className="text-muted-foreground">{t('journey.noChapters')}</p>}
         <ol className="space-y-8">

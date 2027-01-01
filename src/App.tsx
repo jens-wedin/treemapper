@@ -174,7 +174,7 @@ export default function App() {
       </header>
       <main
         id="content"
-        className={`${container} flex min-h-0 flex-1 flex-col ${isTree ? 'overflow-auto pb-4 pt-2' : 'py-8'}`}
+        className={`${container} flex min-h-0 flex-1 flex-col ${isTree ? 'overflow-auto pb-4 pt-2' : pageOf(pathname) === 'journey' ? 'pb-8 pt-2' : 'py-8'}`}
       >
         {/* Which tree an address names can only be answered against the list of
             trees, so nothing routes until it has arrived. */}

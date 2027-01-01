@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
+import { FALLBACK as en } from '../src/lib/i18n/dictionaries';
 import { FATHER } from './fixtures';
 
 /** Generations and the card toggles now live behind the settings icon. */
@@ -237,6 +238,30 @@ test.describe('the direct line', () => {
       nodes => Math.max(...nodes.map(n => Number(n.getAttribute('data-node-key')!.slice(1)))),
     );
     expect(oldest).toBeGreaterThan(1024);
+  });
+
+  test('can be a growing tree instead, which opens the same panel and is remembered', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/wedin/tree?view=line');
+    await page.getByRole('button', { name: en.tree.lineTree, exact: true }).click();
+    const picture = page.locator('canvas');
+    await expect(picture).toHaveAccessibleName(/./);
+    await expect(card(page, 1)).toHaveCount(0);
+
+    // The person themselves stands at the foot of the tree, in the middle.
+    const box = (await picture.boundingBox())!;
+    await expect(async () => {
+      for (let y = 0.75; y < 0.97; y += 0.02) {
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height * y);
+        if (await page.getByRole('complementary', { name: en.tree.panelTitle }).isVisible()) return;
+      }
+      throw new Error('nobody there');
+    }).toPass();
+
+    await page.reload();
+    await expect(page.locator('canvas')).toBeVisible();
+    await page.getByRole('button', { name: en.tree.lineChart, exact: true }).click();
+    await expect(card(page, 1)).toBeVisible();
   });
 
   test('keeps to the person in the address', async ({ page }) => {

@@ -71,7 +71,8 @@ reserved.
   and **Fan chart** (ancestors only, colour-coded by the four grandparent lines,
   unfoldable one branch at a time), **Direct line** (every known father and
   mother in one chart, to the end of every line,
-  with or without years), **Map** (where people were born: a dot per place,
+  with or without years, or, with its **Chart / Tree** switch, as the growing
+  tree the journey draws), **Map** (where people were born: a dot per place,
   larger the more there are, coloured by grandparent line, for everyone or only
   the direct line), and **List** (the accessible equivalent).
   Pan/zoom, a person panel, country flags and full keyboard navigation

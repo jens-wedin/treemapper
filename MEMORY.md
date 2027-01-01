@@ -189,6 +189,9 @@ about half the tree married in or is not linked, and is grey. Client: `src/lib/m
 
 ## Direct line view (2026-12-31)
 
+Since 2027-01-01 a Chart / Tree switch (`useLineTreePreference`, `treemapper-line-tree`) draws it with the journey's scene:
+`src/lib/lineTree.ts` shapes the page's own ancestors for `JourneyStage`, so living people keep their names here, unlike on the journey.
+
 Fifth tab on the tree page, `?view=line`: every known father and mother, 16 generations and 455 people from I500003
 (560 cards, as cousins married). `src/lib/lineLayout.ts` and `LineChart.tsx`; design in `docs/superpowers/specs/`.
 `up=all` on `/api/tree/:id` stops at 30 generations. `getTree` now reads parents and dates a generation at a time: `events`

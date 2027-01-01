@@ -55,3 +55,6 @@ export const useYearsPreference = createToggle('treemapper-show-years', [], true
 
 /** The journey as a tree growing from the person, in place of the map. */
 export const useJourneyTreePreference = createToggle('treemapper-journey-tree', [], false);
+
+/** The direct line as a growing tree, in place of the chart with names. */
+export const useLineTreePreference = createToggle('treemapper-line-tree', [], false);

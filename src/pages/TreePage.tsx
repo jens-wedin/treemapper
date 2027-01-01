@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ListTree, TreeDeciduous } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { TreeData } from '../../lib/tree';
 import type { BirthplaceData } from '../../lib/birthplaces';
@@ -6,7 +7,7 @@ import { t, displayName, lifespan, yearLimit } from '../lib/i18n';
 import { ApiError, fetchJson } from '../lib/api';
 import { useTreeUrl } from '../lib/treeUrl';
 import { DEFAULT_TREE, useActiveTree, useTrees, useTreesLoaded } from '../lib/activeTree';
-import { useIssueMarkPreference } from '../lib/chartPreferences';
+import { useIssueMarkPreference, useLineTreePreference } from '../lib/chartPreferences';
 import { clearIssueMarks, useIssueMarks } from '../lib/issueMarks';
 import { countAncestors, flattenAncestors } from '../lib/ahnentafel';
 import { layoutPedigree } from '../lib/pedigreeLayout';
@@ -17,6 +18,7 @@ import AddRelativeDialog from '../components/edit/AddRelativeDialog';
 import AncestorMorph from '../components/AncestorMorph';
 import ChartSwitcher from '../components/ChartSwitcher';
 import TreeSettings from '../components/TreeSettings';
+import { Button } from '../components/ui/button';
 import ViewTabs from '../components/ViewTabs';
 import TreeChart from '../components/TreeChart';
 import TreeList from '../components/TreeList';
@@ -25,6 +27,9 @@ import PedigreeChart from '../components/PedigreeChart';
 import FanChart from '../components/FanChart';
 import LineChart from '../components/LineChart';
 import BirthplaceMap from '../components/BirthplaceMap';
+
+// three.js is heavy, and most visits never open this.
+const LineTree = lazy(() => import('../components/LineTree'));
 
 // Tree owner — the natural default root for /tree without an id.
 const DEFAULT_FOCUS = 'I500001';
@@ -78,6 +83,7 @@ export default function TreePage() {
 
   // The charts own the "Visa konsekvenser" checkbox; the panel reads the same
   // register, so a person's problems appear beside their details as well.
+  const [lineAsTree, setLineAsTree] = useLineTreePreference();
   const [showIssues] = useIssueMarkPreference();
   const issueMarks = useIssueMarks(showIssues);
 
@@ -239,7 +245,19 @@ export default function TreePage() {
             )}
           </p>
         )}
-        {view !== 'map' && <div className="ml-auto">
+        {view !== 'map' && <div className="ml-auto flex items-center gap-2">
+          {view === 'line' && (
+            <div role="group" aria-label={t('tree.lineShape')} className="flex rounded-md border p-0.5">
+              {([['tree.lineChart', ListTree, false], ['tree.lineTree', TreeDeciduous, true]] as const).map(([label, Icon, value]) => (
+                <Button
+                  key={label} size="sm" variant={lineAsTree === value ? 'secondary' : 'ghost'} className="h-7"
+                  aria-pressed={lineAsTree === value} onClick={() => setLineAsTree(value)}
+                >
+                  <Icon aria-hidden="true" />{t(label)}
+                </Button>
+              ))}
+            </div>
+          )}
           <TreeSettings
             up={up}
             down={down}
@@ -267,7 +285,7 @@ export default function TreePage() {
           {/* One switcher across all the views, so every combination fades —
               including to and from the list, which is HTML rather than SVG. */}
           <ChartSwitcher
-            viewKey={view}
+            viewKey={view === 'line' && lineAsTree ? 'lineTree' : view}
             morphing={morph !== null}
             overlay={morphLayouts && morph
               ? size => (
@@ -298,6 +316,13 @@ export default function TreePage() {
                   />
                 )
                 : <p role={birthsFailed ? 'alert' : undefined} className="text-muted-foreground">{t(birthsFailed ? 'common.error' : 'common.loading')}</p>
+            ) : view === 'line' && lineAsTree ? (
+              <Suspense fallback={<p className="text-muted-foreground">{t('common.loading')}</p>}>
+                <LineTree
+                  data={data} onSelect={setSelectedId} selectedId={selectedId}
+                  otherwise={<LineChart data={data} onSelect={setSelectedId} selectedId={selectedId} />}
+                />
+              </Suspense>
             ) : view === 'line' ? (
               <LineChart data={data} onSelect={setSelectedId} selectedId={selectedId} />
             ) : (

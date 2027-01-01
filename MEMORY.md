@@ -651,6 +651,14 @@ under the parent.
   - **Read without result:** Hassela F/2 A0018085 img 105-120 (1888 to about Mar 1891) for I502603 Eric Hansson (alive 1877) and I500156
     Christina Hellberg (alive May 1885). Delsbo has no death book listed between spring 1819 (C/3 C0030661) and 1862 (F/1).
   - The two "possible duplicate" pairs I502396/I502397 and I503569/I503570 are married couples, not duplicates.
+  - **Rounds 3 and 4** (backups `before-night-3`, `before-night-4`, S500919-S500928). Indal siblings I500863-I500867: household A I/5
+    C0033066 img 256 p. 224; births C/3 C0033076 img 166, 172, 175, 179, 181; C/4 C0033077 img 36, 38, 47, 51. I500867 Erik is taken as
+    the son b. 1815, since the one b. 1808 is not in the household. I504932 Lars Forss d. 5 Nov 1848 (Bjuråker F/2 C0030536 img 49).
+    His wife from 1808 was Carin Jonsdotter (same volume img 69), so Jon I500597's mother I504933 is probably wrong: asked, not changed.
+  - **Read without result, rounds 3 and 4:** Hassela F/2 A0018085 img 61-141 (Jul 1876 to Nov 1894) for I502603 and I500156; F/3 needs a login.
+    Östmark for I500330 Karin: in A I/28 C0039738 img 48 (1881-85), not in deaths F I/2 00054968 img 54-74 (Aug 1885 to Jan 1890);
+    img 53 and earlier are unread and the likeliest place. Borg siblings: Norrbo C/7 needs a login. Knista C/1 C0002030 img 26, 28, 42-44
+    and 68-75, most only in overview. Arvid Söderström I502902: Hassela C/3 C0031180 img 159, 161, 180 only.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

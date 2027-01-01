@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react';
+import { Map as MapIcon, Pause, Play, RotateCcw, SkipBack, SkipForward, TreeDeciduous, X } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import type { Chapter, JourneyData, JourneyPerson } from '../../lib/journey';
 import { Button } from '../components/ui/button';
@@ -51,7 +51,7 @@ export default function JourneyPage() {
 function Telling({ data }: { data: Journey }) {
   const link = useTreeUrl();
   const still = usePrefersReducedMotion();
-  const [wantsTree] = useJourneyTreePreference();
+  const [wantsTree, setWantsTree] = useJourneyTreePreference();
   const asTree = wantsTree && data.focus !== null;
   const { people } = data;
   // The years run backwards, so the latest chapter is told first.
@@ -185,9 +185,21 @@ function Telling({ data }: { data: Journey }) {
 
   return (
     <div className="space-y-2 pb-10">
-      <div className="flex flex-wrap items-baseline gap-x-4">
-        <h1 className="text-lg font-semibold">{t('journey.title')}</h1>
-        <p className="text-sm text-muted-foreground">{tf(asTree ? 'journey.introTree' : 'journey.intro', { name })}</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:flex-nowrap">
+        <h1 className="shrink-0 text-lg font-semibold">{t('journey.title')}</h1>
+        <p className="order-last w-full text-sm leading-tight text-muted-foreground lg:order-none lg:w-auto lg:min-w-0 lg:flex-1">{tf(asTree ? 'journey.introTree' : 'journey.intro', { name })}</p>
+        {data.focus !== null && drawable && (
+          <div role="group" aria-label={t('journey.shape')} className="ml-auto flex rounded-md border p-0.5">
+            {([['journey.map', MapIcon, false], ['journey.tree', TreeDeciduous, true]] as const).map(([label, Icon, value]) => (
+              <Button
+                key={label} size="sm" variant={asTree === value ? 'secondary' : 'ghost'} className="h-7"
+                aria-pressed={asTree === value} onClick={() => setWantsTree(value)}
+              >
+                <Icon aria-hidden="true" />{t(label)}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
 
       {drawable ? (

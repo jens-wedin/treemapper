@@ -123,7 +123,8 @@ the years run backwards from one person. A light appears on the place where each
 person was born, and threads in the four grandparents' colours bow over the map
 from child to parent. Anybody born after that person is left out.
 
-Under **Settings** the journey can be drawn as a tree instead: the person at the
+The **Map / Tree** switch above the picture (also under **Settings**) draws the
+journey as a tree instead: the person at the
 bottom, in the middle, and the ancestors growing upwards, farther out the earlier
 they were born. It shows the direct line only. The browser remembers the choice.
 

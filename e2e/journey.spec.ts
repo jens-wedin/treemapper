@@ -37,4 +37,9 @@ test('is drawn as a tree when the settings say so, and remembers it', async ({ p
   await page.getByRole('radio', { name: en.journey.asTree }).click();
   await page.goto('/wedin/journey/I500003');
   await expect(page.getByRole('img', { name: en.journey.sceneLabelTree })).toBeVisible();
+
+  // The same choice sits on the page itself.
+  await page.getByRole('button', { name: en.journey.map, exact: true }).click();
+  await expect(page.getByRole('img', { name: en.journey.sceneLabel })).toBeVisible();
+  await expect(page.getByRole('button', { name: en.journey.map, exact: true })).toHaveAttribute('aria-pressed', 'true');
 });

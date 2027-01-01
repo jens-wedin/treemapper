@@ -14,6 +14,15 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 42 (2027-01-01): Erik Nilsson in Nyland really is two lines' ancestor
+
+Sources S501081-S501086. Indal C/3 (C0033076) names Erik Nilsson I500702 and Karin Månsdotter I500703 as parents of both Nils I500685
+(27 Aug 1753, img 53) and Kristina I500704 (24 Dec 1763, img 83); married 20 Oct 1751 (img 12), added. Nils as father of Erik 1775 is
+probable only. Daughter Sara, 6 Aug 1756 (img 61), NOT added (ask).
+Margit's tree, NOT changed yet (ask): Anna Lisa Ågren I500066 is the daughter of day labourer Gustaf Ågren and Anna Jansdotter, Svartnäs
+(Svärdsjö C/4, C0014073 img 152; son's birth C/5, C0014074 img 82). "Siller." = Sillerud (C0038783 img 38, 61), "Gbga." = Gillberga
+(C0037319 img 109). The archive began answering scripted image requests with 403: use the viewer.
+
 ## Round 41 (2027-01-01): 14 people added with Jens's yes
 
 I505187-I505200, families F501275-F501278: the nine certain parents from rounds 38-39 and Jonas Tjärman's five other children (mother

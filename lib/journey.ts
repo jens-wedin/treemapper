@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Db } from '../db/client';
 import type { Branch } from '../src/lib/ahnentafel';
+import { MONTH_TAGS } from './gedcomDate';
 import { relatives } from './birthplaces';
 import { yearRange } from './dates';
 import type { Geocoder } from './geocode';
@@ -57,6 +58,22 @@ export function readStory(file: string): Story | null {
 
 interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean; latest: number | null }
 
+const DATE = String.raw`(?:(?:\d{1,2} )?(?:${MONTH_TAGS.join('|')}) )?\d{4}`;
+/** Only the forms that say where they end. */
+const CLOSED = new RegExp(`^(?:(?:ABT|CAL|EST|BEF|TO) )?${DATE}$|^BET ${DATE} AND ${DATE}$|^FROM ${DATE} TO ${DATE}$`);
+
+/**
+ * The latest year a birth date allows. Anything open or unfamiliar ("AFT 1900",
+ * "1900-talet") gets a century on top of its last year, so that a spelling nobody
+ * thought of hides a name rather than showing one.
+ */
+function latestYear(raw: string, now: number): number {
+  const s = raw.trim().toUpperCase().replace(/\s+/g, ' ');
+  if (CLOSED.test(s)) return yearRange(s).end ?? now;
+  const years = (s.match(/\d{4}/g) ?? []).map(Number);
+  return years.length ? Math.min(now, Math.max(...years) + 100) : now;
+}
+
 /** Everybody as a light in time and space, and the lines that lead to one of them. */
 export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
   if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
@@ -79,8 +96,7 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
       // `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137.
       row.year ??= start !== null && end !== null && end - start > 20 ? null : e.year;
       row.place ||= e.place || null;
-      // A date with no end to it, or one that cannot be read, rules nobody out from being alive.
-      const latest = !e.raw ? e.year : /\bAFT\b/i.test(e.raw) ? now : end ?? now;
+      const latest = e.raw ? latestYear(e.raw, now) : e.year;
       if (latest !== null) row.latest = Math.max(row.latest ?? latest, latest);
     }
   }

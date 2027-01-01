@@ -69,6 +69,12 @@ describe('getJourney', () => {
     dated('from', 1900, 'FROM 1900');
     dated('spelled', 1910, ' bet 1910 and 1925');
     dated('nested', 1900, 'BET 1900 AND AFT 1910');
+    dated('typed-range', 1910, '1910-1925');
+    dated('century', 1900, '1900-talet');
+    dated('swedish', 1900, 'efter 1900');
+    dated('cut-short', 1910, 'BET 1910 AND 25');
+    dated('old-century', 1700, '1700-talet');
+    dated('after-old', 1700, 'AFT 1700');
     dated('long-ago', 1800, 'BET 1800 AND 1810');
     person('child', 1945, 'Forsa');
     dated('parent', 1900, 'BET 1900 AND 1999');
@@ -76,8 +82,9 @@ describe('getJourney', () => {
     family('F4', null, 'parent', 'child');
     person('undated', null, null, false);
     db.run(sql`UPDATE families SET husband_id = 'undated' WHERE id = 'F4'`);
-    expect(names()).toContain('long-ago Test');
-    for (const id of ['between', 'after', 'from-to', 'from', 'spelled', 'nested', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
+    for (const id of ['long-ago', 'old-century', 'after-old']) expect(names()).toContain(`${id} Test`);
+    for (const id of ['between', 'after', 'from-to', 'from', 'spelled', 'nested', 'typed-range', 'century',
+      'swedish', 'cut-short', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
   });
 
   it('threads each ancestor to their child', () => {

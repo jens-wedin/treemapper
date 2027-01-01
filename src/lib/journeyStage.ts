@@ -1,5 +1,5 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, Group, LinearFilter, Mesh,
+  AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, LinearFilter, Mesh,
   MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
@@ -74,8 +74,7 @@ const threadFragment = /* glsl */`
     gl_FragColor = vec4(mix(vColour, vec3(1.0), tip * 0.7), vAlpha * (smoothstep(0.5, 0.1, d) + 0.3 * (1.0 - d)));
   }`;
 
-/** `towns` only on the sheet that rises; twice, they read as two Stockholms. */
-async function mapSheet(towns: boolean): Promise<{ texture: CanvasTexture; geometry: PlaneGeometry; x: number; z: number }> {
+async function mapSheet(): Promise<{ texture: CanvasTexture; geometry: PlaneGeometry; x: number; z: number }> {
   const [x0, y0] = project(SHEET.west, SHEET.north);
   const [x1, y1] = project(SHEET.east, SHEET.south);
   const canvas = document.createElement('canvas');
@@ -90,7 +89,7 @@ async function mapSheet(towns: boolean): Promise<{ texture: CanvasTexture; geome
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.font = '500 34px "Public Sans Variable", sans-serif';
   ctx.fillStyle = '#9db4d3';
-  for (const [name, lon, lat] of towns ? TOWNS : []) {
+  for (const [name, lon, lat] of TOWNS) {
     const [x, y] = project(lon, lat);
     const [px, py] = [(x - x0) * k, (y - y0) * k];
     ctx.beginPath(); ctx.arc(px, py, 6, 0, 7); ctx.fill();
@@ -125,8 +124,7 @@ export class JourneyStage {
   private readonly pointMaterial: ShaderMaterial;
   private readonly threadMaterial: ShaderMaterial;
   private readonly threadGeometry: BufferGeometry;
-  private readonly sheets = new Group();
-  private nowSheet: Mesh | null = null;
+  private sheet: Mesh | null = null;
   private year = 0;
   private flight: { from: [Vector3, Vector3]; to: [Vector3, Vector3]; t: number; seconds: number } | null = null;
   private gone = false;
@@ -185,20 +183,17 @@ export class JourneyStage {
     lights.frustumCulled = threads.frustumCulled = false;
     threads.renderOrder = 2;
     lights.renderOrder = 3;
-    this.scene.add(this.sheets, threads, lights);
+    this.scene.add(threads, lights);
 
-    void Promise.all([mapSheet(false), mapSheet(true)]).then(made => {
-      const [ground, now] = made.map(({ texture, geometry, x, z }, i) => {
-        const mesh = new Mesh(geometry, new MeshBasicMaterial({
-          map: texture, transparent: true, opacity: i ? 0.85 : 0.5, depthWrite: false, side: DoubleSide,
-        }));
-        mesh.rotation.x = -Math.PI / 2;
-        mesh.position.set(x, heightOf(1600) - 0.3, z);
-        return mesh;
-      });
-      this.sheets.add(ground!, now!);
-      // The second one rises with the years: whoever is born lights up on it.
-      this.nowSheet = now!;
+    void mapSheet().then(({ texture, geometry, x, z }) => {
+      // One map only, rising with the years: whoever is born lights up on it. A second
+      // one left behind at the start looked like the same map printed twice.
+      this.sheet = new Mesh(geometry, new MeshBasicMaterial({
+        map: texture, transparent: true, opacity: 0.85, depthWrite: false, side: DoubleSide,
+      }));
+      this.sheet.rotation.x = -Math.PI / 2;
+      this.sheet.position.set(x, 0, z);
+      this.scene.add(this.sheet);
       if (this.gone) this.release(); else this.setYear(this.year);
     }).catch(() => { /* the lights still tell the story without a map */ });
   }
@@ -218,7 +213,7 @@ export class JourneyStage {
     this.year = year;
     this.pointMaterial.uniforms.year!.value = year;
     this.threadMaterial.uniforms.top!.value = heightOf(year);
-    if (this.nowSheet) this.nowSheet.position.y = heightOf(Math.max(year, 1600)) - 0.15;
+    if (this.sheet) this.sheet.position.y = heightOf(Math.max(year, 1600)) - 0.15;
   }
 
   /** Brings out some of the threads; an empty list treats them all alike. */

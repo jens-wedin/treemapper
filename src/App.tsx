@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { t, useLanguage, setLanguage, LANGUAGES, type Lang } from './lib/i18n';
 import {
@@ -20,6 +20,9 @@ import SourcesPage from './pages/SourcesPage';
 import SourcePage from './pages/SourcePage';
 import SettingsPage from './pages/SettingsPage';
 
+// On its own because of three.js, which nothing else needs.
+const JourneyPage = lazy(() => import('./pages/JourneyPage'));
+
 /**
  * One width for every page, so nothing shifts when you change tab. The chart is
  * the single exception — it is worth the whole window — and it earns it without
@@ -34,7 +37,7 @@ const PAGE_WIDTH = 'mx-auto w-full max-w-6xl px-4';
 const pageOf = (pathname: string): string => pathname.split('/')[2] ?? '';
 
 const containerClass = (pathname: string): string =>
-  (pageOf(pathname) === 'tree' ? 'w-full px-4' : PAGE_WIDTH);
+  (['tree', 'journey'].includes(pageOf(pathname)) ? 'w-full px-4' : PAGE_WIDTH);
 
 /**
  * The pages of one tree. Everything below renders knowing which database it is
@@ -73,6 +76,8 @@ function TreeScope() {
       <Route path="person/:id" element={<PersonPage />} />
       <Route path="tree" element={<TreePage />} />
       <Route path="tree/:id" element={<TreePage />} />
+      <Route path="journey" element={<Suspense><JourneyPage /></Suspense>} />
+      <Route path="journey/:id" element={<Suspense><JourneyPage /></Suspense>} />
       <Route path="statistics" element={<StatisticsPage />} />
       <Route path="countries" element={<CountriesPage />} />
       <Route path="issues" element={<IssuesPage />} />
@@ -130,6 +135,7 @@ export default function App() {
               ['/', t('nav.home')],
               ['/people', t('nav.persons')],
               ['/tree', t('nav.tree')],
+              ['/journey', t('nav.journey')],
               ['/statistics', t('nav.statistics')],
               ['/issues', t('nav.issues')],
               ['/sources', t('nav.sources')],

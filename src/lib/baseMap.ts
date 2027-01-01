@@ -29,6 +29,21 @@ function shape(rings: Position[][], close: boolean): Shape {
   return s;
 }
 
+/** The same shapes for the journey, which paints them once onto a sheet of its own. */
+export function paintShapes(
+  ctx: CanvasRenderingContext2D, map: BaseMap, k: number, colours: { land: string; coast: string; border: string },
+) {
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = colours.land;
+  ctx.strokeStyle = colours.coast;
+  ctx.lineWidth = 2.5 / k;
+  for (const s of map.land) ctx.stroke(s.path);
+  for (const s of map.land) ctx.fill(s.path, 'evenodd');
+  ctx.strokeStyle = colours.border;
+  ctx.lineWidth = 1.5 / k;
+  for (const s of map.borders) ctx.stroke(s.path);
+}
+
 const loaded: Partial<Record<'coarse' | 'fine', Promise<BaseMap>>> = {};
 
 /** Natural Earth outlines, by way of world-atlas; fetched when first needed. */

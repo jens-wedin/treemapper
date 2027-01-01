@@ -22,7 +22,7 @@ import { getActiveTree } from './activeTree';
  */
 export const PAGE_SEGMENTS = [
   'people', 'person', 'tree', 'statistics', 'issues', 'history', 'sources', 'source', 'settings',
-  'countries',
+  'countries', 'journey',
 ] as const;
 
 /** `/wedin` + `/people` → `/wedin/people`. */

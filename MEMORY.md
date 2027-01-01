@@ -14,6 +14,15 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Journey through time (2027-01-01, branch `feat/time-journey`, not merged)
+
+three.js page at `/wedin/journey`. `lib/journey.ts` (data, living people lose name and id), `src/lib/journeyScene.ts` (pure geometry and
+the clock that stops at chapters), `src/lib/journeyStage.ts` (three.js), `src/pages/JourneyPage.tsx`. Eight chapters, in Swedish, in
+`trees/wedin.journey.json`: git-ignored, so back it up with the database. Screenshots need a real GPU flag in Playwright
+(`--use-angle=metal`). Ideas left: sound, editing chapters in the app, video export. Impossible parent ages it showed:
+Olof Olofsson and Karin Larsdotter b. 1600 as parents of Sven Olofsson b. 1737; Mats Pärsson b. 1600, father of Erik Mattsson b. 1730;
+Erik Björnsson b. 1618, father of Johan Eriksson b. 1630.
+
 ## Birthplace map (2026-12-31)
 
 Sixth tab on the tree page, `?view=map`, `&only=line` for the direct line. `lib/geocode.ts` finds a birthplace in a list

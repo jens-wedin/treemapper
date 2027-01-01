@@ -21,6 +21,8 @@ export interface JourneyData {
   threads: [parent: number, child: number][];
   /** Position of the person it is about. */
   focus: number | null;
+  /** The four the colours stand for; a living one without a name is left out. */
+  grandparents: { branch: Branch; name: string }[];
 }
 
 const chapterSchema = z.object({
@@ -55,7 +57,7 @@ interface Row { id: string; name: string; year: number | null; place: string | n
 /** Everybody as a light in time and space, and the lines that lead to one of them. */
 export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
   if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
-  const { line, branch } = relatives(db, focus);
+  const { line, branch, grandparents } = relatives(db, focus);
 
   // One pass over the events: asking per person took twelve seconds.
   const rows = new Map<string, Row>();
@@ -116,5 +118,9 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
     threads: links.flatMap(([a, b]): [number, number][] =>
       (index.has(a) && index.has(b) ? [[index.get(a)!, index.get(b)!]] : [])).sort((a, b) => a[0] - b[0]),
     focus: index.get(focus) ?? null,
+    grandparents: grandparents.flatMap(g => {
+      const name = spots.get(g.id)?.name;
+      return name ? [{ branch: g.branch, name }] : [];
+    }),
   };
 }

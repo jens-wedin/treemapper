@@ -116,6 +116,26 @@ reserved.
   block declaring every extension tag. GEDZIP is the only export that carries the
   photo files themselves — a plain GEDCOM holds just the links.
 
+### A journey through time
+
+**Journey** draws the family in three dimensions: the map lies flat and height is
+time. Press play and a light appears where and when each person was born, while
+threads in the four grandparents' colours lead from parent to child up to one
+person. `/<tree>/journey/<person>` shows anybody's. People who may be alive are
+shown without a name, apart from the person it is about.
+
+The chapters it stops at are family history, so they sit beside the database in
+`trees/<tree>.journey.json` (git-ignored) and not in the code:
+
+```json
+{ "person": "I500001", "chapters": [
+  { "year": 1780, "title": "…", "text": "…", "lat": 61.7, "lon": 16.9,
+    "person": "I500002", "media": 12, "caption": "…" } ] }
+```
+
+`person`, `media` (a photo's id) and `caption` are optional in a chapter. The same
+story is on the page as text, and with reduced motion nothing moves by itself.
+
 ## Languages
 
 The interface is available in **English, Swedish, German and Spanish**, picked in

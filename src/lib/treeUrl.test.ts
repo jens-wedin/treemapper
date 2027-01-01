@@ -72,7 +72,7 @@ describe('rescueUrl', () => {
 describe('PAGE_SEGMENTS', () => {
   it('names every first segment a tree may not be confused with', () => {
     expect([...PAGE_SEGMENTS].sort()).toEqual(
-      ['countries', 'history', 'issues', 'people', 'person', 'settings', 'source', 'sources',
+      ['countries', 'history', 'issues', 'journey', 'people', 'person', 'settings', 'source', 'sources',
         'statistics', 'tree'],
     );
   });

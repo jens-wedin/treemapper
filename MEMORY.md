@@ -713,9 +713,10 @@ under the parent.
     volumes: C/2 C0030755 (1737-1774), C/3 C0030756, E I/1 C0030761, A I/8 C0030729, A I/9 C0030730. Pehr 1789 not in Forsa's
     1789 births. Riksarkivet's search page asks for a robot check after heavy use: only the user may complete it. 
     Their dates (backup `before-night-21`, S500993-S500999): Lars, from Harmånger, m. 5 Apr 1752 Gölin (2 Apr 1733 - 17 Dec 1784); Pär
-    m. 15 Jun 1746, d. 6 Jul 1753; Gölin Larsdotter b. Nov 1702, from Medelpad, moved to Bjuråker 1791. To ask, not in the tree: Gölin
-    Pålsdotter's parents Pål Jansson (1704-1782) + Karin Larsdotter (1697-1782), his parents Jan Olsson + Karin Pålsdotter in Glimsta, Hög,
-    hers Lars Olsson + Gölin Olofsdotter in Lund (death book C/3 C0030756 img 226), and Olof's brothers Jan (1754) and Lars (1760).
+    m. 15 Jun 1746, d. 6 Jul 1753; Gölin Larsdotter b. Nov 1702, from Medelpad, moved to Bjuråker 1791. Added (backup `before-night-22`, S501000-S501001):
+    Gölin Pålsdotter's parents Pål Jansson I505114 (1704-1782) + Karin Larsdotter I505115 (1697-1782); his parents Jan Olsson I505116 +
+    Karin Pålsdotter I505117 in Glimsta, Hög; hers Lars Olsson I505118 + Gölin Olofsdotter I505119 in Lund; Olof's brothers Jan I505120
+    and Lars I505121.
     Unread: Harmånger births 1731 (Lars), Hög births 1704, Bjuråker deaths (Gölin Larsdotter after 1791, Olof, Kjerstin). Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)

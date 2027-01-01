@@ -14,6 +14,16 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 37 (2027-01-01): 44 ancestors added with Jens's yes
+
+I505143-I505186, families F501251-F501274: the certain parents from rounds 33-36, plus Jan Jansson I505185 and Anna Jansdotter I505186 as
+parents of Hans Jansson I505135. Direct line 485 -> 528. Anders Pihl I500599 now has only Hans as parent (F501273); Märta I505136 stays
+Hans's wife and mother of the other six. Corrected: birthplaces of I504378 (Näs, Säbrå) and I505053 (Västansjö), death of I503576
+(22 Dec 1819), births of I503039 (24 July 1753) and I504185 (1756), surname of I502571 (Jonsdotter), exact births of I505137-I505141, and
+I505139 is Anna Lisa. Sources S501059-S501063. 38 of the new people have no birth date, so the consistency page lists them.
+Still only probable, NOT added: parents of I502055, I504379, I503163, and Samuel I504184's mother Maja Jansdotter.
+Live counts: persons 4394, families 1012, family_children 3429, events 14389, sources 1063, citations 7174, media 2201. Backup `-37`.
+
 ## Round 36 (2027-01-01): five more line ends, parents NOT added yet (ask)
 
 Sources S501049-S501058. Certain: Pher Mårtensson Gren I504212 <- farmer Mårten Persson and Carin Larsdotter, Slättäng, Delsbo (marriage book;

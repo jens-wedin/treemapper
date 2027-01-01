@@ -93,6 +93,11 @@ Ask: I500071 Pehr Eric's 12 Feb 1853 -> 13 Feb (twin of Carl Vilhelm). Johanna M
 Svärdsjö Sept 1847 nor Njutånger 1847-1849. Carl Gustaf Petersson I500102 ran away to America 1880 (Sundsvall A I/8a p. 144); Brita
 Kristina goes on to p. 82 of the next book.
 
+**Night round 5** (S500071-S500073, backup `-m9`): Maria Pärsdotter I500108 d. 20 July 1862 (filled in); Hulda I500033 was born before her
+parents' wedding, Sven Larsson is her father, no "Sander" in the book; Jakob Edvard I500057 moved to Arbrå 1878. Missing from the tree:
+I500072's wife Maja Lisa Åsberg (b. 31 May 1850 Film, m. 30 Nov 1875). Not found: Svartnäs in Svärdsjö A I/18 (C0014046), a Njutånger
+death book for 1852, Sundsvall's books after 1891.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

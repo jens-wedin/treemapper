@@ -14,6 +14,16 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 46 (2027-01-01): more of the nameless, and a doubt about Per Ersson
+
+Sources S501092-S501103. NOT entered or merged yet (ask): I503637 = Catharina; I500946 and I500948 = one Karin, Jonsdotter (1868) or
+Johansdotter (1872); merge I501657 -> I501622 (Margareta Larsdotter, certain), I500587 -> I502825 (certain), I502095 + I502097 + I502099
+-> I501651 (probable: the Sundborn book names only the father); I501456 was stillborn, no name or sex.
+No father named: I501009, I501011, I501013 (Hudiksvall).
+**Per Ersson I500266, in the direct line:** Hassela's birth book for his birthday has Per, son of Greta Olofsdotter Mackia in Kölsjön, not of
+Karin Persdotter Valkoinen I500330. If that is him, 14 ancestors leave the line and the journey's 1814 chapter (Finnskogen) is about
+somebody else. A helper is reading Hassela's household books.
+
 ## Round 44 (2027-01-01): people without a name (83)
 
 Sources S501088-S501091. Entered in round 45 with the user's yes: I503152 = Catharina; I501622 = Margareta, probably Larsdotter.
@@ -21,8 +31,7 @@ The book names no father: I501013 (household book p. 492 is next), I500308. Brit
 26 Apr 1839 (C0030704 img 137-139).
 Empty copies merged in round 45 (user's yes; backup `before-night-45`): I503256 + I503257 -> I501159; I501556 -> I501082; I501140 -> I500606. Probable, check a book first:
 I500587 -> I502825 (Tuna 1858); I502095, I502097, I502099 -> I501651 (Sundborn 1735-43).
-Left when the archive showed its robot check (passed since, a helper is reading these): Hudiksvall 1871-72, Undersvik 1868 and 1872, Tuna 1858, Söderala 1825, Hässjö 1854, Alnö
-1893, Arnäs 1766-67, Väddö 1806, Gudmundrå 1817, Flistad Feb 1805 (C0050145 after img 79), Hassela Feb 1834 (C0031180 about img 128).
+Still unread: Söderala 1825, Väddö 1806, Gudmundrå 1817, Alnö 1893 (images 110-114 of A0010751 seen at page size), Arnäs Jan 1766 (next img 75 of C0032642).
 
 ## Round 42 (2027-01-01): Erik Nilsson in Nyland really is two lines' ancestor
 

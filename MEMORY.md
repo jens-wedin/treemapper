@@ -14,6 +14,17 @@ English, GEDCOM 7.0 export, per-person research links to the external archives �
 and the project is now published open-source on GitHub._
 
 
+## Round 36 (2027-01-01): five more line ends, parents NOT added yet (ask)
+
+Sources S501049-S501058. Certain: Pher Mårtensson Gren I504212 <- farmer Mårten Persson and Carin Larsdotter, Slättäng, Delsbo (marriage book;
+the birth 20 Dec 1768 in Långede is only very probable). Margta I502571 <- Jon Olofsson and Margta Hindriksdotter, Wi, Delsbo: she is
+JONSDOTTER, "Ersson" is her husband's name (ask); probably not born 1765. Carin Jonsdotter I505053: mother Karin Olofsdotter; born in
+Västansjö, the tree says Näset. Samuel Eriksson I504184 <- charcoal burner Eric Samuelsson b. 1735, Finnstuga, Voxna; mother Maja
+Jansdotter probable (his 1759 birth is in Ovanåker). Probable: Annika Gulliksdotter I503163 <- Gullik Svensson [?] and Anna Olsdotter,
+Steneby, 29 Oct 1758. Brita Matsdotter I504185 was born 1756, not 1747 (ask); mother perhaps Lisa Nilsdotter b. 1719 Malung.
+Marriage dates filled in: F500983 25 Oct 1778, F500993 11 Nov 1792. Live counts: persons 4350, events 14330, sources 1058,
+citations 7120, media 2196. Backup `-36`.
+
 ## Round 35 (2027-01-01): six more line ends, parents NOT added yet (ask)
 
 Sources S501040-S501048 on the children. Brita Mårtensdotter I503039 <- Mårten Abramsson and Märta Ersdotter, Mo, Dal; born 24 JULY 1753 in

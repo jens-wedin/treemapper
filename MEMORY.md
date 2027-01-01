@@ -679,6 +679,13 @@ under the parent.
     1701-18 Aug 1777 (C/3 img 165), marriages F500899, F500740, F500490. I500441 Olof Jönsson d. 10 Mar 1712 (C/2 img 125).
   - **Not in those pages:** I502260-I502262, I500561, I504960-I504963, I502760, I502762, I503170-I503172, I500959, I500964, I500490,
     I500960, I500986, I500443, I500444. Next: F/1 C0030710 from img 15 (1806-1861) for those born after 1740; C/2 before img 125.
+  - **Round 8** (backup `before-night-8`, S500957-S500961). I500490 Lars Westrin d. 28 Mar 1823 (Enånger F/1 C0030710 img 57). I501945 Eric
+    Werme's birth 19 Feb 1717 is right (C/2 C0030702 img 41). **Salomon Fernlund's wife I500104 is probably two women mixed up:** Enånger
+    F/1 img 38 (1812 no. 6) says b. 1 May 1752 at Långvind, parents Eric Jonsson and Margta Larsdotter (I504941/I504943?), d. 25 Mar 1812.
+    The tree's b. 1761, m. 1792 and d. 1834 are from Sundborn. Nothing moved: the user decides.
+  - **Read without result, round 8:** Enånger F/1 C0030710 img 15-98 (1806 to Oct 1856) for I500959, I500960, I500964, I500986, I501961,
+    I501963, I502760, I502762, I503170-I503172. Voxna C/1 C0032443 img 79-81 has no Anders Pihl in 1783. Folkärna F/1 C0012513 img 9-38.
+    Anders Pihl moved from Moviken to Frisbo about 1823 (Bjuråker A I/8c C0030507 img 68); A I/10 to A I/12 are unread for him.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

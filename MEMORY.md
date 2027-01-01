@@ -722,10 +722,11 @@ under the parent.
     F/1 C0030535 read Jan 1793-Feb 1800 without Gölin Larsdotter, Olof or Kjerstin; Apr-Dec 1792 seems missing. The Forss family is not
     on the pages read of Änga 1800-1810 (A I/5a pp. 18, 23, 25-29; 19-22 and 24 unread). 
     Harmånger C I/2 C0031146 and Forsa C/1 C0030754 (backup `before-night-25`, S501004-S501006): Olof Larsson Flygare, boatswain, b. about
-    Jan 1691, d. 15 Oct 1737, m. 3rd 7 Jan 1728 Margeta Jonsdotter (from Fräne, Forsa). To ask, not in the tree: his parents Lars Larsson
-    Flygare (1655 - 13 Jun 1723, C0031146 img 109) + Malin Olsdotter (d. 13 Jun 1739, img 127; that entry alone says Jonsdotter and names
-    parents Jon Olsson + Sigrid Olsdotter), Lars's parents Lars Pehrsson Wattrangius + Kerstin Olofsdotter, Olof's sister Kerstin, his
-    wives Karin and Brita Svensdotter and son Sven (1722). Screenshots in the session scratchpad. Unread: Harmånger deaths after 15 Mar
+    Jan 1691, d. 15 Oct 1737, m. 3rd 7 Jan 1728 Margeta Jonsdotter (from Fräne, Forsa). Added (backup
+    `before-night-26`, S501007-S501010): his parents Lars Larsson Flygare I505124 (1655-1723) + Malin Olsdotter I505125 (d. 1739; her own
+    burial entry alone says Jonsdotter and names parents Jon Olsson + Sigrid Olsdotter, left out on purpose), Lars's parents Lars
+    Pehrsson Wattrangius I505129 + Kerstin Olofsdotter I505130, Olof's sister Kerstin I505128, wives Karin I505126 and Brita I505131
+    Svensdotter, son Sven I505127. Unread: Harmånger deaths after 15 Mar
     1742 (Margeta), Bjuråker deaths from F/1 img 43 (Aug 1800; Olof Forss, Kjerstin: not in Änga pp. 18-29). Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)

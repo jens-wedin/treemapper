@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { Db } from '../db/client';
 import type { Branch } from '../src/lib/ahnentafel';
 import { relatives } from './birthplaces';
+import { yearRange } from './dates';
 import type { Geocoder } from './geocode';
 
 export interface JourneyPerson {
@@ -56,12 +57,6 @@ export function readStory(file: string): Story | null {
 
 interface Row { id: string; name: string; year: number | null; place: string | null; dead: boolean; latest: number | null }
 
-/** `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137. */
-function between(raw: string | null): [number, number] | null {
-  const range = /^BET\b.*?(\d{4})\s+AND\b.*?(\d{4})/.exec(raw ?? '');
-  return range && [Number(range[1]), Number(range[2])];
-}
-
 /** Everybody as a light in time and space, and the lines that lead to one of them. */
 export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new Date().getFullYear()): JourneyData | null {
   if (!db.get(sql`SELECT 1 FROM persons WHERE id = ${focus}`)) return null;
@@ -80,10 +75,12 @@ export function getJourney(db: Db, geocode: Geocoder, focus: string, now = new D
     if (!row) continue;
     if (e.type === 'DEAT') row.dead = true;
     else {
-      const range = between(e.raw);
-      row.year ??= range && range[1] - range[0] > 20 ? null : e.year;
+      const { start, end } = yearRange(e.raw);
+      // `BET 1600 AND 1699` says which century, not which year; 1600 would make a mother of 137.
+      row.year ??= start !== null && end !== null && end - start > 20 ? null : e.year;
       row.place ||= e.place || null;
-      const latest = range?.[1] ?? (/^AFT\b/.test(e.raw ?? '') ? now : e.year);
+      // A date with no end to it, or one that cannot be read, rules nobody out from being alive.
+      const latest = !e.raw ? e.year : /\bAFT\b/i.test(e.raw) ? now : end ?? now;
       if (latest !== null) row.latest = Math.max(row.latest ?? latest, latest);
     }
   }

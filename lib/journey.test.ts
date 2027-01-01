@@ -65,6 +65,10 @@ describe('getJourney', () => {
     };
     dated('between', 1910, 'BET 1910 AND 1925');
     dated('after', 1900, 'AFT 1900');
+    dated('from-to', 1910, 'FROM 1910 TO 1925');
+    dated('from', 1900, 'FROM 1900');
+    dated('spelled', 1910, ' bet 1910 and 1925');
+    dated('nested', 1900, 'BET 1900 AND AFT 1910');
     dated('long-ago', 1800, 'BET 1800 AND 1810');
     person('child', 1945, 'Forsa');
     dated('parent', 1900, 'BET 1900 AND 1999');
@@ -73,7 +77,7 @@ describe('getJourney', () => {
     person('undated', null, null, false);
     db.run(sql`UPDATE families SET husband_id = 'undated' WHERE id = 'F4'`);
     expect(names()).toContain('long-ago Test');
-    for (const id of ['between', 'after', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
+    for (const id of ['between', 'after', 'from-to', 'from', 'spelled', 'nested', 'parent', 'undated']) expect(names()).not.toContain(`${id} Test`);
   });
 
   it('threads each ancestor to their child', () => {

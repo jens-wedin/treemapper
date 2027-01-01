@@ -55,7 +55,18 @@ media 2233; direct line 537. Backup `-41`.
 
 `trees/marget-och-hjalmar.journey.json` (git-ignored, copy in `backups/`) makes Ulla I500008 the person its journey, direct line and map
 open with: `about` in `/api/trees` is the story's `person`. `lib/gazetteer/extra.ts` adds Vörå and its villages and some old spellings.
-Wrong in that tree, NOT changed: Erik Gustav Ågren I500076 (born 1861) is the father of Anna Elisabeth Ågren, born 1820.
+
+**Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
+backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
+1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per
+   Lundqvist I500115 (Tensta 1837) and Maria Pärsdotter I500108 (Sillerud 1807).
+2. Births that cannot all be right: Södergren 1847 and 1853, Nils/Johanna 1833 and August/Stina 1844-45 (Gillberga, Långserud), Anna
+   Karolina Sundgren I500129 (dies before she is born), Olof Jansson I500175 (13 or 15 July 1807).
+3. Vörå: Maria Jakobsdotter Stenman I500266 died as a baby in 1775, so she is not the mother of the Signal children (1803-1821).
+4. Lycksele: Pehr Fjellström's children by Margareta Burman (d. 1733) and by Catharina Sjöberg (m. 1735) are mixed up, some twice;
+   Erik Burman I500245 d. 1725 has children born 1730-1738.
+5. Missing death dates and birthplaces in the direct line, then the other line ends, then the side branches.
+Done without asking: empty dates and places, sources, transcriptions, pictures, notes. Everything else is collected for the morning.
 
 ## Round 40 (2027-01-01): batch 7 of the line ends, no new parents
 

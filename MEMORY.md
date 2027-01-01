@@ -673,6 +673,12 @@ under the parent.
     I504176 Samuel Pihl d. 23 Dec 1890 (Bjuråker F/3 A0014562 img 100).
   - **Read without result, round 6:** Bjuråker F/3 A0014562 img 72-110 (Apr 1885 to Nov 1892) for I500156 and I502603. Sundborn for
     I500919/I500920: A I/4 C0013987, samples only; Folkärna F/1 C0012513 (1749-1776) unread.
+  - **Round 7** (backup `before-night-7`, S500947-S500956). Enånger obituaries, C/2 C0030702 and C/3 C0030703, read as overviews
+    for 1712-1800 (C/2 img 125-191, C/3 img 134-204). Filled: I503831 Måns Jönsson d. 17 Oct 1800 (C/3 img 204), I504964 Karin Werme
+    d. 2 Aug 1732 and I504958 Magdalena 1655-23 Sep 1732 (C/2 img 154), I504965 Daniel Werme d. 26 Feb 1761 (C/3 img 140), I504959 Karin
+    1701-18 Aug 1777 (C/3 img 165), marriages F500899, F500740, F500490. I500441 Olof Jönsson d. 10 Mar 1712 (C/2 img 125).
+  - **Not in those pages:** I502260-I502262, I500561, I504960-I504963, I502760, I502762, I503170-I503172, I500959, I500964, I500490,
+    I500960, I500986, I500443, I500444. Next: F/1 C0030710 from img 15 (1806-1861) for those born after 1740; C/2 before img 125.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

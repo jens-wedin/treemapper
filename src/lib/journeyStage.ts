@@ -59,7 +59,7 @@ const threadVertex = /* glsl */`
     vec2 along = (b.xy / b.w - a.xy / a.w) * view;
     float len = length(along);
     vec2 across = len > 1e-6 ? vec2(-along.y, along.x) / len : vec2(1.0, 0.0);
-    a.xy += across * side * width * thick * (1.0 + 1.4 * lit) / view * a.w;
+    a.xy += across * side * width * (thick + 1.4 * lit) / view * a.w;
     gl_Position = a;
     vColour = mix(colour, vec3(1.0), lit * 0.35);
     vAlpha = mix(0.6, mix(0.1, 1.0, lit), dimmed);
@@ -206,7 +206,7 @@ export class JourneyStage {
         const [a, b] = [curve[Math.max(0, i - 1)]!, curve[Math.min(STEPS, i + 1)]!];
         const dir = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize().toArray();
         const n = at.length / 3;
-        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); thick.push(tree?.get(parent)?.thick ?? 1); tint.push(...c); when.push(older + (younger - older) * i / STEPS); }
+        for (const s of [-1, 1]) { at.push(...p); tangent.push(...dir); side.push(s); thick.push(tree ? tree.get(parent)!.thick + (tree.get(child)!.thick - tree.get(parent)!.thick) * i / STEPS : 1); tint.push(...c); when.push(older + (younger - older) * i / STEPS); }
         if (i < STEPS) faces.push(n, n + 1, n + 2, n + 1, n + 3, n + 2);
       });
     }

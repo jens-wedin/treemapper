@@ -88,6 +88,11 @@ Ockelbo's archive burned 1904; only the yearly SCB extracts can settle I500129.
 - I500115 Per Lundqvist's parents are now certain: Mats Andersson (b. 1803, probably Dannemora) and Anna Stina Berg (b. 1804 Tierp).
 Vörå's books open without login at digihakemisto.net; HisKi and SSHY's member pages do not.
 
+**Night round 4** (S500063-S500070, backup `-m8`): the Södergren children from 1850 on were born at Iggesund, Njutånger (birthplaces filled in).
+Ask: I500071 Pehr Eric's 12 Feb 1853 -> 13 Feb (twin of Carl Vilhelm). Johanna Maria I500068: 14 Sep 1847 is impossible, she is not in
+Svärdsjö Sept 1847 nor Njutånger 1847-1849. Carl Gustaf Petersson I500102 ran away to America 1880 (Sundsvall A I/8a p. 144); Brita
+Kristina goes on to p. 82 of the next book.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

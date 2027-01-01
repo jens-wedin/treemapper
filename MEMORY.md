@@ -708,10 +708,15 @@ under the parent.
     I505069 Kjerstin b. 1748. Galtström has its own books (C/1 C0032800; births 1781 img 75), household books only from 1807. Lars I504932
     corrected to 9 Dec 1781 (birth book; later books say 5 Dec), siblings Juliana I505107 and Pehr I505108 added (backup `before-night-18`). 
     Forsa (backup `before-night-19`, S500988-S500990): Olof b. 8 Aug 1752 in Lund, Kjerstin b. 4 Dec 1748 in Långbyn, m. 5 Nov 1780.
-    Parents added (backup `before-night-20`): I505109 Lars Olsson (probably b. 7 Feb 1731) + I505110 Gölin Pålsdotter, with Olof's
+    Parents added (backup `before-night-20`): I505109 Lars Olsson (b. 7 Feb 1731) + I505110 Gölin Pålsdotter, with Olof's
     brother Pål I505113; I505111 Pär Jonsson + I505112 Gölin Larsdotter. Forsa
-    volumes: C/2 C0030755 (1737-1774), C/3 C0030756, E I/1 C0030761, A I/8 C0030729 (unread), A I/9 C0030730. Pehr 1789 not in Forsa's
-    1789 births. Riksarkivet's search page asks for a robot check after heavy use: only the user may complete it. Unread: Bjuråker deaths. Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
+    volumes: C/2 C0030755 (1737-1774), C/3 C0030756, E I/1 C0030761, A I/8 C0030729, A I/9 C0030730. Pehr 1789 not in Forsa's
+    1789 births. Riksarkivet's search page asks for a robot check after heavy use: only the user may complete it. 
+    Their dates (backup `before-night-21`, S500993-S500999): Lars, from Harmånger, m. 5 Apr 1752 Gölin (2 Apr 1733 - 17 Dec 1784); Pär
+    m. 15 Jun 1746, d. 6 Jul 1753; Gölin Larsdotter b. Nov 1702, from Medelpad, moved to Bjuråker 1791. To ask, not in the tree: Gölin
+    Pålsdotter's parents Pål Jansson (1704-1782) + Karin Larsdotter (1697-1782), his parents Jan Olsson + Karin Pålsdotter in Glimsta, Hög,
+    hers Lars Olsson + Gölin Olofsdotter in Lund (death book C/3 C0030756 img 226), and Olof's brothers Jan (1754) and Lars (1760).
+    Unread: Harmånger births 1731 (Lars), Hög births 1704, Bjuråker deaths (Gölin Larsdotter after 1791, Olof, Kjerstin). Still to ask: a few birthplaces. Riksarkivet took about a minute to load; `curl` gets 403 there.
 
 ## The Jernkrok/Fernlund family (2026-12-28)
 

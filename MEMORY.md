@@ -317,6 +317,10 @@ d. 27 Aug 1882. I500009 is not among 1907 nos. 1-48 in C I/5 (00205207 img 261-2
 I500101 d. 20 May 1882 Sundsvall; I500059 b. 22 Mar 1880; I500061 b. 22 Jul 1883. Ask: I500064's birth date and second name, a sister b. 1899 in
 S500266, and the family link F500012 (read the source texts first).
 
+**Day round 54** (backup `-m62`): S500268-S500270 (Sundsvall C I/4 1901, F/1 1882 no. 88, Alnö A II a/1 p. 294). I500101 bur. 22 May 1882;
+I500062 b. 25 Aug 1885. Next: Alnö A II a/4 fol. 1480 (from Nov 1896). Sundsvall A II a/7 (1912-) needs a login: left. Not saved, waiting for the
+user: Sundsvall A II a/1 (00207982) img 91 p. 82, pictures in the scratch folder g90shots.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

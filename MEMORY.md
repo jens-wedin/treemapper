@@ -313,6 +313,10 @@ also said yes to go on reading books for those without a source, closest to Marg
 (C0030444 img 209) saved; they moved to Alnö 5 Dec 1882. I500059 b. 1880 Ljusdal (22 Mar or 22 Jul). Ask: daughter Anna Charlotta, b. 25 Dec 1881,
 d. 27 Aug 1882. I500009 is not among 1907 nos. 1-48 in C I/5 (00205207 img 261-266).
 
+**Day round 53** (backup `-m61`): S500263-S500267 (Alnö A I/10b p. 673, Långserud B I/6, Sundsvall A I/8a p. 150, A II a/1 p. 86, C I/5 1907 no. 125).
+I500101 d. 20 May 1882 Sundsvall; I500059 b. 22 Mar 1880; I500061 b. 22 Jul 1883. Ask: I500064's birth date and second name, a sister b. 1899 in
+S500266, and the family link F500012 (read the source texts first).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

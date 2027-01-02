@@ -192,6 +192,11 @@ books write both Segelberg (1802) and Segerberg (1830, 1835), so leave the name.
 Jan 1799 (tree: years only), <- Jan Olsson, Hebo. I500077 Anna <- probably Jon Persson the younger + Gölin Jonsdotter, Njutånger. I500073's
 death in Fläckebo fits but the leaf is burnt. Njutånger F/2 (deaths 1900) needs a login: leave it.
 
+**Night round 26** (S500162-S500165, backup `-m30`). Ask: I500077 is Anna Juliana Jonsdotter (not Jansdotter), <- Jon Persson the younger, d.
+about 1869, + Gölin Jonsdotter b. 9 June 1828 Berg, Jämtland: certain, the household books follow her to the wedding of 24 Dec 1882, which
+the tree has. Sisters Greta 1854, Stina Lisa 1857, Inga Brita 1867; first child Julia Wilhelmina 3 Nov 1882-1883, not in the tree. I500079
+b. 18 Jan 1772 now in two books; drowned 13 Apr 1827.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

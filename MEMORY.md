@@ -281,6 +281,15 @@ in. Doubt: I500463 Nils Jansson Bruse 1744-1845 is implausible. Not read: A I/8 
 from SvenskaGravar.se and Gravar.se, matched on full name and birth date. I500013 not found in either (married name unknown). I500113 cannot
 be a child of I500013 (born seven months earlier); possibly a husband entered as a child: ask the user.
 
+**Day round 46** (backups `-m50`, `-m51`, `-m52`; Wedin `-n52`), with the user's yes. Done: parents added for I500077 (and both pairs of
+grandparents), I500365, I500453, I500115, I500102, I500108, I500098, I500405, I500501, I500387 (new I500516-I500541); I500081 merged into
+I500074; I500105 removed; I500138 and I500162 moved to the other Nils Nilsson I500516 + Margareta Svensdotter I500517; I500411 is the wife in
+F500072; I500113 unlinked from F500007 (he had his own wife, I500486); I500400 renamed Stina Jonsdotter; 19 dates corrected, one double birth
+and three wrong death dates removed. Wedin: I505203 + I505204 parents and I505205 husband of I505202. Errors on the issues page: 16 -> 6.
+Still to ask, NOT done: the Fjellstrom pairs (list shown), the 1869 wedding on F500048, I500089's nameless mother I500090, year-only dates
+of I500086, I500278 and I500407, birthplaces of I500155 and I500073, I500140's mother, great-grandparents of I500077.
+Possible lead for I500112: a Per Arne Andersson b. 5 May 1927, d. 28 Feb 1970, Sköns Norra kyrkogård (one day off, not proved).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

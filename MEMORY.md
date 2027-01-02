@@ -353,8 +353,8 @@ Umeå landsförsamling Oct 1878 not read). I500602: the man in Gränja is Pär M
 Ösmo deaths 1827 to Aug 1831 have no Anna Persdotter of Ottinge (go on from img 230). Own scripts must send an `Origin` header to upload pictures.
 
 **Day round 63** (backup `-m75`): I500605 d. 13 Oct 1833 in Stora Ottinge. I500593 is the daughter of Hans Petter Pettersson (b. 1830 Umeå) and Anna
-Brita Sjöblom (b. 1840 Skön) in Korsta, Skön A I/8a p. 313; no such birth in Umeå landsförsamling Oct 1878. Ask: birthplace to Skön, add parents and four
-siblings. Gränja 1752-57 always has Pär Matsson. I500602's death not found 1827-1837: go on in Ösmo C I/6 from img 244, or the household book after 1830.
+Brita Sjöblom (b. 1840 Skön) in Korsta, Skön A I/8a p. 313; no such birth in Umeå landsförsamling Oct 1878. Then (`-m76`, user's yes): birthplace
+Korsta, Skön; parents I500612 + I500613 (F500161), siblings I500614-I500617. Gränja 1752-57 always has Pär Matsson. I500602's death not found 1827-1837: go on in Ösmo C I/6 from img 244, or the household book after 1830.
 
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.

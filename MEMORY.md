@@ -201,6 +201,10 @@ b. 18 Jan 1772 now in two books; drowned 13 Apr 1827.
 book (tree: 14th). Jon Persson the younger, father of I500077: b. 19 Sept 1826, d. 19 Sept 1869; also a son Per Olof 1862. Probable, not
 saved: he is Jonas, son of Per Ersson + Margareta Olofsdotter (Njutånger C/3 img 143), m. 19 Nov 1854 "Juliana" Jönsdotter (img 38).
 
+**Night round 28** (S500169-S500173, backup `-m32`). Ask: I500360 b. 17 Nov 1838 (tree: 14th; birth, wedding and death books agree). Gölin
+<- Jöns Jönsson, crofter, + Märta Olofsdotter, Bergsviken, Berg: certain. Jon Persson the younger <- probably Per Ersson b. 28 Apr 1785, d.
+Feb 1827, + Margareta Olofsdotter b. 18 May 1790. I500361 and her parents confirmed.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

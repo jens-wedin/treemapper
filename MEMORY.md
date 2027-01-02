@@ -222,6 +222,11 @@ I500179's death confirmed. Not found: Sundsvall deaths 1831 and 1846.
 not found, so the family's date is left empty. Härnösand has no weddings 12 Feb 1762-Dec 1765 (gap), so F500062's 1762 can't be checked.
 I500156's birth confirmed, but she is doubtful as I500140's mother (48 at his birth; the baptism says Marit Olsdotter). Ask.
 
+**Night round 33** (S500193-S500197, backup `-m37`). Per Ersson's home: Eric Nilsson b. Jan 1740, d. 4 Apr 1789 Mörtsjö (parents Nils Jöransson +
+Margareta [?]) + Kerstin Johansdotter b. 1742 Vik; the couple's son Per b. 1785 is certain, that he is the Per in S. Kyrkbyn is strong but the
+move isn't read. Ask: I500156 is not the wife in Södra Högsäter, she is Marit Olsdotter b. 1727, daughter of Olof Persson b. 1692 + Marit
+b. 1698; Olof b. 1727 (tree: 1731). Open: the 1759 son is written Pär there, so I500140's link is only probable. I500301 and I500302 confirmed.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

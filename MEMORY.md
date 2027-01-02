@@ -344,6 +344,10 @@ I500604 d. 1810; I500602 alive 1826 (deaths: Ösmo C I/6, C0029793, from img 216
 Skön F/4 (00204729, page N at about img N+5) is open: deaths 1912-14 not read, no name register. I500609 + I500610: wedding before 1761 not
 searched; Ösmo A I/4a = C0029746, A I/4b = C0029747. I500604 + I500605: no wedding in Utö 1781-1802; try Muskö C I/1 (C0029498).
 
+**Day round 61** (backup `-m73`): I500059's family in Avesta, A II a/3a p. 741 and 762 (kv. Pilen 3 from 1910; goes on at p. 1550 in a later
+volume). I500593 born in Skön by this book, Umeå in the tree: ask. Skön F/4 read to the end of 1914: no death of I500057 or I500058.
+Gränja in Ösmo A I/5 (1766-80) has no Per Månsson; next A I/4a and A I/4b (1752-65).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

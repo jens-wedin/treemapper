@@ -261,6 +261,9 @@ Charlotta Segerberg (F500025), then remove I500081: three birth entries in Ramn�
 Eric Hammarsten + Brita Helena Ersdotter, and Anders b. 23 July 1785 Skarftorpet <- Anders Persson + Anna Andersdotter (both probable).
 Christina Cathrina Ågren 25 Mar-14 May 1837, child of I500364/I500365 (certain). Not found: Stina Jonsdotter's death 1841-42.
 
+**Night round 41** (S500237-S500247, backup `-m45`), Vörå. Seven Stenman siblings' births and four deaths all match the tree, same parents
+I500293/I500294 throughout. I500412 Brita was 5 months old on 13 May 1781, so b. about Dec 1780 (tree: 1781); birth entry not found.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

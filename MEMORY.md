@@ -162,6 +162,12 @@ Westman buried 7 Apr 1743 aged 69, councillor. I500277 Sara Höök buried Sept 1
 doubtful. I500241 Margareta Hubert buried 29 Dec 1765 aged 95, so b. about 1670, not 1676. I500513 Anna buried 26 June 1791. Still not
 found: I500512 Anders Mattsson and the Bromans' deaths (Svärdsjö F/3 unread).
 
+**Night round 20** (S500137-S500142, backup `-m24`): more Härnösand burials. I500186, I500189, I500185 confirmed, I500191 probable; the tree's
+"death" days are burial days. I500243 Ingrid: an unmarried Ingrid Söderberg, 63, was buried 18 Dec 1760, which fits her age; the tree has
+Mar 1744 in Solna (Solna unread). I500278 Olof Westman, postmaster: wife Catharina Hornæa[?] buried 23 Apr 1751 with a stillborn son, not in
+the tree. To check: F500063 is dated 4 Aug 1772 but its children were born from 1732. I500512 Anders Mattsson not in the deaths Jan
+1794-May 1796.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

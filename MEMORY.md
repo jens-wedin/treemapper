@@ -242,6 +242,11 @@ I500318 Henrik d. 3 Aug[?] 1750 (tree: 8 Mar); no birth on 5 June 1698 in the bo
 confirmed in Hille C/4; empty birthplaces filled in for I500395 and I500396. Not in Hille: I500398 on 24 June 1849. I500365's mother is
 probably Anna Hammarsten b. ~1792, wife of Anders Wästberg.
 
+**Night round 37** (S500214-S500222, backup `-m41`). Six Lundqvist siblings confirmed in Sundsvall; ask: I500225 Carl Peter b. 16 Aug 1879
+(tree: 18 Aug, his baptism). I500365 Anna Westberg <- Anders Wästberg + Anna Hammarsten b. ~1792 (certain); her empty birthplace filled in,
+Oslättsfors. I500128 and I500129 Sundgren: birth dates right, so their death dates (before birth) are wrong. Ockelbo's own books burned in
+1904; the yearly SCB extracts SE/RA/420401/01 "Ugglebo" replace them.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

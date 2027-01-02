@@ -157,6 +157,11 @@ I500084 confirmed (b. 3 Jan 1720, d. 13 Apr 1811, regimental provost).
 other 1757 boy with a father Olof is Johan b. 12 Sept, son of the marksman Olof Lindman and Anna Bovin: possible, not proved. I500352 Eric
 b. 1724 in the household book, so the Ramsberg birth of 2 Feb 1723 is probable again.
 
+**Night round 19** (S500133-S500136, backup `-m23`): Härnösand burials (C I/1, C0032988, gives burial dates, not deaths). I500276 Lars
+Westman buried 7 Apr 1743 aged 69, councillor. I500277 Sara Höök buried Sept 1761 aged 96, no day, before the 20th: the tree's 30 Sept is
+doubtful. I500241 Margareta Hubert buried 29 Dec 1765 aged 95, so b. about 1670, not 1676. I500513 Anna buried 26 June 1791. Still not
+found: I500512 Anders Mattsson and the Bromans' deaths (Svärdsjö F/3 unread).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

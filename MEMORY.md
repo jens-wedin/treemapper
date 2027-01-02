@@ -231,6 +231,12 @@ b. 1698; Olof b. 1727 (tree: 1731). Open: the 1759 son is written Pär there, so
 parents, all confirmed. Ask: I500319 Beata b. 19 June 1701 (tree: 19 July; baptised 1st Sunday after Trinity). Not found: I500318 Henrik's
 death on 8 Mar 1750. Not checkable: I500317's birth, Feb 1688 (the book starts in May).
 
+**Night round 35** (S500205-S500208, backup `-m39`; five older notes of mine corrected, see audit_log). I500140 Nils Olsson SOLVED: father
+I500155 Olof Olsson, b. 1731 in Stavnäs (tree: Gillberga), alderman; mother almost certainly his first wife Elin Andersdotter b. ~1732, d.
+1785. I500156 is the second wife (after 1785), a stepmother, so I500157/I500158 are not ancestors. The Oct 1759 baptism (S500085) and the
+couple b. 1727 (S500195) are another family. Ask: Elin as mother; Olof's birthplace; siblings Kerstin 1761, Marit 1764, Olof 1767, Cajsa 1770.
+I500318 Henrik d. 3 Aug[?] 1750 (tree: 8 Mar); no birth on 5 June 1698 in the book.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

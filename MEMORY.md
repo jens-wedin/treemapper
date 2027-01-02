@@ -300,11 +300,11 @@ No errors left on the issues page.
 
 **Day round 49** (backup `-m56`), with the user's yes: I500402-I500404 renamed Modin; 39 certain siblings, children and spouses added
 (I500549-I500587). Left out as uncertain: Anna Erica[?] Ågren 1841, Catharina Hornæa[?], Eric Stiernberg[?], Adolph (I500501), Stina 1775.
-I500091 "Sara Ersson" is Sara Larsdotter in the books (ask).
 
 **Day round 50** (backup `-m57`), with the user's yes: I500401 moved to I500364 + I500365 (b. 25 Mar 1837); I500350 Johan Segelberg unlinked from F500097, so he
-has no parents now; Hans Aronsson I500588 added as I500097's father in F500039, where his mother I500099 already stood. Ask: I500386's first name Olof
-(Olof Olofsson, b. 26 Jan 1732), his mother Christina Olofsdotter b. 3 Mar 1704, and I500097's brother Aron, bapt. 23 Feb 1772.
+has no parents now; Hans Aronsson I500588 added as I500097's father in F500039, where his mother I500099 already stood. Then (backup
+`-m58`): I500386 renamed Olof Olofsson, b. 26 Jan 1732, m. 1757, mother Christina Olofsdotter I500589; Aron Hansson I500590, bapt. 23 Feb 1772, added;
+I500091 renamed Sara Larsdotter.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

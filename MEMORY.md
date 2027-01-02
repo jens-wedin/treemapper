@@ -218,6 +218,10 @@ parents Jöns Jönsson b. 1773 + Gölin Andersdotter b. 30 June 1768 (certain). 
 (certain). Ask: I500179 Kristina Söderberg b. 18 Oct 1738 (tree: 11 Sept, which is another Christina on the page). I500176's birth and
 I500179's death confirmed. Not found: Sundsvall deaths 1831 and 1846.
 
+**Night round 32** (S500190-S500192, backup `-m36`). I500176 + I500177: banns 5 May 1811 Sundsvall (kept in Selånger C/3, C0033350); wedding day
+not found, so the family's date is left empty. Härnösand has no weddings 12 Feb 1762-Dec 1765 (gap), so F500062's 1762 can't be checked.
+I500156's birth confirmed, but she is doubtful as I500140's mother (48 at his birth; the baptism says Marit Olsdotter). Ask.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

@@ -264,6 +264,11 @@ Christina Cathrina Ågren 25 Mar-14 May 1837, child of I500364/I500365 (certain)
 **Night round 41** (S500237-S500247, backup `-m45`), Vörå. Seven Stenman siblings' births and four deaths all match the tree, same parents
 I500293/I500294 throughout. I500412 Brita was 5 months old on 13 May 1781, so b. about Dec 1780 (tree: 1781); birth entry not found.
 
+**Night round 42** (S500248-S500251, backup `-m46`). Ask: I500068 Johanna Maria b. 14 Sep 1848, not 1847 (certain; empty birthplace Svartnäs
+filled in, my own note rewritten); Lars I500402 and his children are written Modin, not Modig, in 1854 and 1858. I500364 d. 5 June 1849, I500403
+(born outside marriage) and I500404 confirmed. Lars and Anna Westberg married between Oct 1854 and Oct 1858: wedding not looked for. Not found:
+I500068's death in Svärdsjö F/5 1850 nos. 1-80, Stina Jonsdotter's death 1841-49.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

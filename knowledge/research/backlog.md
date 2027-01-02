@@ -4,8 +4,9 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 
 ## Reading
 
-- [ ] I500602 Anna Persdotter, b. 1 Nov 1756 Gränja, widow in Stora Ottinge 1826: last seen when? Ösmo A I/13a (C0029759), A I/14a (C0029761); deaths 1827-37 read, none
-- [ ] I500612 + I500613, Korsta in Skön: where after 1882? A I/9a p. 268-278 read
+- [ ] I500612 + I500613: Alnö from 13 Dec 1895, perhaps Alvik: moving-in list nr 290-292, parish book, deaths
+- [ ] I500530 + I500531: Stora Ottinge after 1850, deaths (Ösmo A I/17a C0029770, A I/18a C0029772)
+- [ ] I500614: Skön A II a/1 (00204629) p. 305, the husband's surname
 - [ ] I500057 and I500058: deaths after 1914, not in Skön F/4
 - [ ] I500059: Avesta after 1912, p. 1550 in a later volume
 - [ ] I500609 + I500610: household and wedding before 1761, Ösmo A I/4a (C0029746), A I/4b (C0029747)
@@ -22,7 +23,8 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 
 ## To ask the owner, when there are facts
 
-- [ ] I500602's parents: Pär Matsson + Karin Persdotter in Gränja (probable: farm, year and mother fit, the birth day differs)
+- [ ] I500602's parents: Pär Matsson + Karin Persdotter in Gränja (very likely: her age at death gives 13 Oct 1756, the birth entry says the 14th); her birth day is then 14 Oct, not 1 Nov
+- [ ] I500614's husband and three children, b. 1887-90
 - [ ] I500605's parents: Per Olofsson + Karin Nilsdotter, Mälby on Muskö (possible)
 - [ ] I500077: the name Anna Juliana Jonsdotter
 - [ ] I500520's parents: Eric Nilsson + Kerstin Johansdotter

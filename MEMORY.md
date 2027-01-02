@@ -356,6 +356,10 @@ Umeå landsförsamling Oct 1878 not read). I500602: the man in Gränja is Pär M
 Brita Sjöblom (b. 1840 Skön) in Korsta, Skön A I/8a p. 313; no such birth in Umeå landsförsamling Oct 1878. Then (`-m76`, user's yes): birthplace
 Korsta, Skön; parents I500612 + I500613 (F500161), siblings I500614-I500617. Gränja 1752-57 always has Pär Matsson. I500602's death not found 1827-1837: go on in Ösmo C I/6 from img 244, or the household book after 1830.
 
+**Round 64** (backup `-round-64`, first with the skill's scripts): S500302-S500307. I500602 d. 7 Feb 1838, and the age in days gives 13 Oct 1756: she is
+the Anna of Gränja b. 14 Oct. Korsta: I500612 + I500613 m. 29 Dec 1863, to Alnö 13 Dec 1895 (Alvik[?]); I500615 to the USA 20 Sep 1895; I500617 d. 31 Mar 1884;
+I500614 m. 24 Jun 1886 the teacher Lars August Rudling[?], b. 5 Mar 1858 Härnösand, three children. Ask: I500602's birth day and parents, I500614's family.
+
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.
 

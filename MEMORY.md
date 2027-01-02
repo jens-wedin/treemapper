@@ -306,6 +306,9 @@ has no parents now; Hans Aronsson I500588 added as I500097's father in F500039, 
 `-m58`): I500386 renamed Olof Olofsson, b. 26 Jan 1732, m. 1757, mother Christina Olofsdotter I500589; Aron Hansson I500590, bapt. 23 Feb 1772, added;
 I500091 renamed Sara Larsdotter.
 
+**Day round 51** (backup `-m59`), with the user's yes: the 71 people on the alive-too-old list (born 1673-1900) marked dead, no date. The user
+also said yes to go on reading books for those without a source, closest to Margit and Hjalmar first.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

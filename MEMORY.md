@@ -112,6 +112,11 @@ smith at Smedjebacken, Vika; brother Aron bapt. 23 Feb 1772. I500281 <- Anders M
 Henriksson Yrjas + Maria Mårtensdotter. I500140 Nils probably b. 20 Oct 1759 to Olof Olsson + Marit Olsdotter. I500173 Jan Olsson: no Jan
 on 17 Jan 1769 in Sillerud C I/7. Confirmed: I500174, I500116.
 
+**Night round 9** (S500089-S500093, backup `-m13`), NOT changed (ask): Burman, Piteå: I500249 Catharina b. 1738 has mother Maria Högberg, not
+Anna Tornaeus; she and I500247 Elias (bapt. 3 Dec 1730), probably I500248 Jöns 1735, belong to a younger Erik Burman (the tree's father
+I500245 d. 1725). I500141 Karin b. 4 Sept 1774 (tree: 2 Sept). I500140 Nils Olsson lived in NORRA Högsäter in 1799, and the Nils of 20 Oct
+1759 was from SÖDRA, so that link is open. Confirmed: I500134, I500230. Not found yet: deaths of I500230 and I500231.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

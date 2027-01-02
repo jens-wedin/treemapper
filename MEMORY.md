@@ -197,6 +197,10 @@ about 1869, + Gölin Jonsdotter b. 9 June 1828 Berg, Jämtland: certain, the hou
 the tree has. Sisters Greta 1854, Stina Lisa 1857, Inga Brita 1867; first child Julia Wilhelmina 3 Nov 1882-1883, not in the tree. I500079
 b. 18 Jan 1772 now in two books; drowned 13 Apr 1827.
 
+**Night round 27** (S500166-S500168, backup `-m31`): filled in F500088 m. 1 May 1864 Ovansjö (was empty). I500360 b. 17 Nov 1838 in the wedding
+book (tree: 14th). Jon Persson the younger, father of I500077: b. 19 Sept 1826, d. 19 Sept 1869; also a son Per Olof 1862. Probable, not
+saved: he is Jonas, son of Per Ersson + Margareta Olofsdotter (Njutånger C/3 img 143), m. 19 Nov 1854 "Juliana" Jönsdotter (img 38).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

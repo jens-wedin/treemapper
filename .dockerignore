@@ -1,0 +1,20 @@
+# The family's data must never end up in an image, so everything that can hold it is named here too.
+.git
+node_modules
+dist
+trees
+media
+backups
+data
+.e2e
+.first-run
+.superpowers
+.claude
+.venv
+test-results
+playwright-report
+*.db
+*.db.*
+*.db-wal
+*.db-shm
+*.ged

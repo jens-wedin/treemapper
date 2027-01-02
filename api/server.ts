@@ -16,6 +16,7 @@ import { createBirthplacesApi } from './birthplaces';
 import { createJourneyApi } from './journey';
 import { createCountriesApi } from './countries';
 import { createHistoryApi } from './history';
+import { createSite } from './site';
 
 // Every request names the tree it is about (`?tree=`); the resolver opens that
 // database and caches the handle. Nothing here holds "the current tree".
@@ -45,6 +46,16 @@ app.route('/', createHistoryApi(tree));
  */
 app.get('/api/health', c => c.json({ db: path.resolve(process.env.TREEMAPPER_DB ?? 'trees/wedin.db') }));
 
-const port = Number(process.env.API_PORT ?? 3001);
-serve({ fetch: app.fetch, port });
+// Set on a server, where no Vite stands in front. Last, so that the API goes first.
+if (process.env.TREEMAPPER_SITE_DIR) app.route('/', createSite(process.env.TREEMAPPER_SITE_DIR));
+
+const port = Number(process.env.API_PORT ?? process.env.PORT ?? 3001);
+const server = serve({ fetch: app.fetch, port });
 console.log(`API listening on http://localhost:${port}`);
+
+// A container's first process gets no default handling of SIGTERM: without this,
+// every deploy and backup would wait for the program to be killed.
+process.on('SIGTERM', () => {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 3000).unref();
+});

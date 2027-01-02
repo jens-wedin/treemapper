@@ -247,6 +247,17 @@ place (`merge-duplicates`, `repair-conc`) back the database up first.
 `CLAUDE.md` holds the conventions and traps; `MEMORY.md` holds current state and
 open threads.
 
+## Running it on a server
+
+The `Dockerfile` builds one image with the app and its API in a single program. `TREEMAPPER_SITE_DIR` is what makes the
+API serve the built app as well; without it, as during development, Vite does that.
+
+- It listens on `PORT` (3001 in the image).
+- The trees and pictures are never in the image. They live in `/data/trees` and `/data/media`, so keep `/data` between versions.
+- Run only one copy at a time on the same `/data`: SQLite files are not meant to be shared between two containers.
+- **Treemapper has no login of its own.** Whoever reaches it can read, change and delete everything. Never put it on
+  the internet without something in front that asks for a password.
+
 ## Releasing
 
 Versions follow [SemVer](https://semver.org), the changelog is [Keep a

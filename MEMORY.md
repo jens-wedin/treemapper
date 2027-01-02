@@ -269,6 +269,10 @@ filled in, my own note rewritten); Lars I500402 and his children are written Mod
 (born outside marriage) and I500404 confirmed. Lars and Anna Westberg married between Oct 1854 and Oct 1858: wedding not looked for. Not found:
 I500068's death in Svärdsjö F/5 1850 nos. 1-80, Stina Jonsdotter's death 1841-49.
 
+**Night round 43** (S500252-S500255, backup `-m47`), Säfsnäs. The whole Bång household (I500453/I500454 and nine children) matches the tree;
+both 17 September birthdays (I500452 1842, I500455 1846) are right. Nine empty places and the empty wedding year 1834 (F500116) filled in. Ask:
+add I500453's parents, juryman Mats Matsson in Säfsbyn + Greta Zachrisdotter (named in his 1853 death entry, certain).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

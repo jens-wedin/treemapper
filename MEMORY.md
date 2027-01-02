@@ -135,6 +135,10 @@ Eric Ericsson + Sara Larsdotter; Anna Jansdotter b. 20 Jan 1768 Backabro <- Jan 
 I500093's deaths. I500174 moved to Egenäs in 1830. Doubt: no Per b. 17 Apr 1769 in Svärdsjö C/3 (I500405); that day has an Eric, son of Jan
 Ersson and Karin Samuelsdotter at Svartnäs bruk.
 
+**Night round 14** (S500113-S500116, backup `-m18`): filled in I500406 Elisabeth d. 26 July 1802, F500101 m. 1791. Ask: I500405 Per b. 16 June
+1769 (tree: 17 Apr), <- Jan (Johan) Broman + Anna Nilsdotter, Västra Svartnäs: certain. I500407 Anders d. 25 Dec 1804, b. 13 Jan 1795. Not
+found: I500408 Eric Örn's death in Bollnäs on 23 June 1822, I500289 Daniel Olsson's in Sillerud 1814.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

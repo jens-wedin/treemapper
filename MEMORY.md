@@ -318,8 +318,10 @@ I500101 d. 20 May 1882 Sundsvall; I500059 b. 22 Mar 1880; I500061 b. 22 Jul 1883
 S500266, and the family link F500012 (read the source texts first).
 
 **Day round 54** (backup `-m62`): S500268-S500270 (Sundsvall C I/4 1901, F/1 1882 no. 88, Alnö A II a/1 p. 294). I500101 bur. 22 May 1882;
-I500062 b. 25 Aug 1885. Next: Alnö A II a/4 fol. 1480 (from Nov 1896). Sundsvall A II a/7 (1912-) needs a login: left. Not saved, waiting for the
-user: Sundsvall A II a/1 (00207982) img 91 p. 82, pictures in the scratch folder g90shots.
+I500062 b. 25 Aug 1885. Next: Alnö A II a/4 fol. 1480 (from Nov 1896). Sundsvall A II a/7 (1912-) needs a login: left.
+
+**Day round 55** (backup `-m63`), with the user's yes: S500271 (Sundsvall A II a/1 p. 82) saved; I500591 and I500592 added; I500064 b. 30 Jan 1911.
+`addRelation` type `child` joins a parent's only family without asking: for a child with one known parent, use type `parent` from the child.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

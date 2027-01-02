@@ -107,6 +107,11 @@ Ersson (b. 1762) and Anna Jansdotter (b. 1768, d. 1820), Gallsjön/Skuggarvet: c
 Stina 1818, Anders 1822, Brita 1825. I500097 Göran: 26 Dec 1774 in the household book, 26 Feb in the tree; father probably Hans Aronsson.
 Ockelbo SCB extracts, Strand (Alnö) and Brita Lidvall: looked for, not found.
 
+**Night round 8** (S500082-S500088, backup `-m12`), NOT changed (ask): I500097 Göran b. 26 Dec 1774 (tree: 26 Feb), <- Hans Aronsson, mine
+smith at Smedjebacken, Vika; brother Aron bapt. 23 Feb 1772. I500281 <- Anders Mårtensson Heinul + Maria Johansdotter. I500282 <- Erik
+Henriksson Yrjas + Maria Mårtensdotter. I500140 Nils probably b. 20 Oct 1759 to Olof Olsson + Marit Olsdotter. I500173 Jan Olsson: no Jan
+on 17 Jan 1769 in Sillerud C I/7. Confirmed: I500174, I500116.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

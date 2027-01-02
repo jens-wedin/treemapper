@@ -209,6 +209,11 @@ Feb 1827, + Margareta Olofsdotter b. 18 May 1790. I500361 and her parents confir
 Jonas moved "infra" and Jon came from "supra". Ask: F500090 m. 4 Apr 1831 (tree: 7 Apr); I500365 Anna Westberg <- Anders Wästberg, charcoal
 burner, Lundbo. I500011 and I500094 confirmed with parents. Not found: I500369/I500370 in the Svärdsjö household book A I/27 (C0014055).
 
+**Night round 30** (S500178-S500185, backup `-m34`), all on I500077's line or confirmations. Per Ersson b. 28 Apr 1785 <- Eric Nilsson +
+Kjerstin Johansdotter, Mårtsjö[?] (probable: page has no year); Margareta b. 18 May 1790 <- Olof Ersson + [first name unread] Persdotter
+(certain); they m. 25 Oct 1811, Per d. 16 Feb 1827. Jöns Jönsson b. 28 Feb 1802 + Märta Olofsdotter b. Jan 1805, m. 17 Feb 1828; his
+parents Jöns Jönsson b. 1773 + Gölin Andersdotter b. 30 June 1768 (certain). I500012 and F500023's wedding confirmed.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

@@ -168,6 +168,10 @@ Mar 1744 in Solna (Solna unread). I500278 Olof Westman, postmaster: wife Cathari
 the tree. To check: F500063 is dated 4 Aug 1772 but its children were born from 1732. I500512 Anders Mattsson not in the deaths Jan
 1794-May 1796.
 
+**Night round 21** (S500143-S500144, backup `-m25`). Ask: parents of I500405 are now proved by three books: Jan Broman b. 1743 Fellingsbro,
+came 1766, and Anna Nilsdotter b. 1739; siblings Jacob b. 27 Dec 1773 and Greta Stina b. Sept 1777. Both alive in the early 1790s. I500187
+Carl buried 30 Dec 1735, probable. Klockarnäs was not found in Svärdsjö A I/9-11.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

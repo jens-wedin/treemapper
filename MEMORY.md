@@ -348,6 +348,9 @@ searched; Ösmo A I/4a = C0029746, A I/4b = C0029747. I500604 + I500605: no wedd
 volume). I500593 born in Skön by this book, Umeå in the tree: ask. Skön F/4 read to the end of 1914: no death of I500057 or I500058.
 Gränja in Ösmo A I/5 (1766-80) has no Per Månsson; next A I/4a and A I/4b (1752-65).
 
+**The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
+pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

@@ -29,12 +29,14 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 - [ ] Dates: I500412 b. about Dec 1780, I500318 d. 3 Aug[?] 1750, I500277
 - [ ] Wedin: Greta Mackia's children Lisa 1838 and Jonas 1848[?]
 
-## Needs a login or a visit
+## Needs the owner signed in at Riksarkivet, or a visit
+
+The owner signed in on 2 January 2027, so these can be tried now. Tick them off as they are read.
 
 - I500530's death entry, 6 Jul 1868: nos. 1-37 are missing in the scan of Ösmo C I/10 (between img 163 and 164). Ask Riksarkivet to look in the book
-- I500612's death entry, 13 Dec 1902: Alnö F/4 (00173797)
-- Sundsvall A II a/7 (1912 on), Njutånger F/2 (deaths 1900), Steninge C I/6, Fryksande C I/1 (1707-32)
-- Skön F/5 (1915-33) and Avesta after 1912 are expected to
+- [ ] I500612's death entry, 13 Dec 1902: Alnö F/4 (00173797)
+- [ ] Sundsvall A II a/7 (F0013969, 1912 on), Njutånger F/2 (deaths 1900), Steninge C I/6, Fryksande C I/1 (1707-32)
+- [ ] Skön F/5 (1915-33) and Avesta after 1912, if they ask for a login
 
 ## The app
 

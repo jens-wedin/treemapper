@@ -4,7 +4,7 @@ The owner decides about the family. The researcher reads, judges and proposes. J
 numbered questions; most answers are "yes", so each question has to say exactly what a yes does.
 
 1. **Pick** from the [backlog](backlog.md), the people closest to the couple the tree is about first.
-2. **Read** with the skill `church-books`: about 40 page views a round. What needs a login is left.
+2. **Read** with the skill `church-books`: about 40 page views a round. What needs a login is read while the owner is signed in, otherwise left.
 3. **Save** what is certain and only fills a gap. The rest becomes a source and a note.
 4. **Ask** about people to add and facts to change, with the candidates shown.
 5. **Save** the approved ones in a second, small round.

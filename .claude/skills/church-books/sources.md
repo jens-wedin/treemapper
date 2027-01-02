@@ -2,7 +2,8 @@
 
 ## Riksarkivet
 
-Free to read without login up to about 110 years back; newer volumes ask for one.
+Free to read without login up to about 110 years back; some volumes, mostly newer ones, ask for one. The owner has an account and signs in
+themselves in Chrome; see SKILL.md.
 
 **Find the archive code and the volume** (the search page has a captcha, the catalogue hasn't):
 

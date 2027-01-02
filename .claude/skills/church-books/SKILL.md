@@ -21,7 +21,10 @@ Keep the three apart. Most mistakes so far came from a right reading put on the 
 
 Ask with the candidates shown: who, from which page, what speaks against it.
 
-**Never:** log in, pass a captcha or robot check, or read a login volume's microfilm copy under another id. Leave the volume, write it down, go on.
+**Never:** sign in yourself, type or fill in a password, accept terms, pass a captcha or robot check, or get round a login by reading the volume's microfilm copy under another id.
+
+**Volumes that need a login:** the owner has an account at Riksarkivet and signs in themselves, in their own Chrome. While they are signed in, read those volumes like any other.
+If a login page appears, skip the volume, write it down, go on, and ask the owner to sign in again at the end of the round.
 At a robot check: stop, leave the tab open, tell the owner.
 
 **The repo is public.** Living people, adoptions, crimes and doubts about who someone's father was go in the tree only, never in the repo, a commit

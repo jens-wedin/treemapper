@@ -277,6 +277,10 @@ add I500453's parents, juryman Mats Matsson in Säfsbyn + Greta Zachrisdotter (n
 Zachrisdotter; I500454 b. 24 Jan 1813 Västansjö confirmed, mother "Stina Jansdotter" (tree: Kristina Johansdotter); F500116 m. 31 Dec 1834 filled
 in. Doubt: I500463 Nils Jansson Bruse 1744-1845 is implausible. Not read: A I/8 (C0014094) p. 100 and from p. 106, Västansjö; A I/7.
 
+**Day round 45** (S500259-S500260, backup `-m49`), grave registers, asked for by the user. Deaths and burials filled in for I500019 and I500027
+from SvenskaGravar.se and Gravar.se, matched on full name and birth date. I500013 not found in either (married name unknown). I500113 cannot
+be a child of I500013 (born seven months earlier); possibly a husband entered as a child: ask the user.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

@@ -131,6 +131,10 @@ the book's "29/2" is no real date). Ask: I500096 Anna Greta Örn d. 11 Oct 1843 
 I500174 Annika married again, Nils Andersson b. 1776, alive 1826. Probable, one step further back: Anders Ersson b. 29 Mar 1762 Övertänger <-
 Eric Ericsson + Sara Larsdotter; Anna Jansdotter b. 20 Jan 1768 Backabro <- Jan Olsson + Anna Hansdotter (days differ from Sundborn's book).
 
+**Night round 13** (S500109-S500112, backup `-m17`): confirmed I500096's birth (30 Apr 1790, so the year in the tree stands), I500092's and
+I500093's deaths. I500174 moved to Egenäs in 1830. Doubt: no Per b. 17 Apr 1769 in Svärdsjö C/3 (I500405); that day has an Eric, son of Jan
+Ersson and Karin Samuelsdotter at Svartnäs bruk.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

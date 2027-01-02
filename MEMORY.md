@@ -286,7 +286,6 @@ grandparents), I500365, I500453, I500115, I500102, I500108, I500098, I500405, I5
 I500074; I500105 removed; I500138 and I500162 moved to the other Nils Nilsson I500516 + Margareta Svensdotter I500517; I500411 is the wife in
 F500072; I500113 unlinked from F500007 (he had his own wife, I500486); I500400 renamed Stina Jonsdotter; 19 dates corrected, one double birth
 and three wrong death dates removed. Wedin: I505203 + I505204 parents and I505205 husband of I505202. Errors on the issues page: 16 -> 6.
-Still to ask: the Burman children (see round 48).
 Possible lead for I500112: a Per Arne Andersson b. 5 May 1927, d. 28 Feb 1970, Sköns Norra kyrkogård (one day off, not proved).
 
 **Day round 47** (backup `-m53`), with the user's yes. Fjellstrom twins merged: I500256 -> I500214, I500264 -> I500215 (a girl), I500260 ->
@@ -295,7 +294,9 @@ F500066. The 1869 wedding moved from F500048 to I500516 + I500135. I500090 merge
 (I500542-I500545). Only certain ones; Eric Nilsson + Kerstin Johansdotter, parents of I500520, are very probable and not added.
 
 **Day round 48** (backup `-m54`), with the user's yes: I500546 Elin Andersdotter added as I500140's mother (F500146); full dates on I500086,
-I500278, I500407; birthplaces of I500155 (Stavnäs) and I500073 (Sör Gersbo). Burman I500247-I500249: evidence shown to the user, waits for yes.
+I500278, I500407; birthplaces of I500155 (Stavnäs) and I500073 (Sör Gersbo). Then (backup `-m55`) I500247-I500249
+moved to the new couple I500547 Erik Jönsson Burman + I500548 Maria Högberg, m. 12 Dec 1727; Elias I500247 is only probable, noted on him.
+No errors left on the issues page.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

@@ -187,6 +187,11 @@ Elizabet 1781. Jan Broman's birth is open: Johan b. 27 Aug 1742 Rockhammar (Ande
 books write both Segelberg (1802) and Segerberg (1830, 1835), so leave the name. Not found on the tree's dates: I500078 Per's birth 19 Oct
 1769 and death 13 May 1838 in Västerfärnebo; the wedding in Ramnäs 1825-1826.
 
+**Night round 25** (S500157-S500161, backup `-m29`). Ask: I500078 Per d. 4 May 1838, drowned (tree: 13 May, the burial), b. 21 Dec 1769 at Ösby
+(tree: 19 Oct, which the priest struck out); third wife Cathrina Jonsdotter Stenbäck not in the tree. I500086 Catharina b. 21 Sept 1748, d. 24
+Jan 1799 (tree: years only), <- Jan Olsson, Hebo. I500077 Anna <- probably Jon Persson the younger + Gölin Jonsdotter, Njutånger. I500073's
+death in Fläckebo fits but the leaf is burnt. Njutånger F/2 (deaths 1900) needs a login: leave it.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

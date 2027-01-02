@@ -11,7 +11,7 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 - [ ] I500059: Avesta after 1912, p. 1550 in a later volume
 - [ ] I500609 + I500610: household and wedding before 1761, Ösmo A I/4a (C0029746), A I/4b (C0029747)
 - [ ] I500604 + I500605: wedding, Muskö C I/1 (C0029498); not in Utö 1781-1802
-- [ ] I500602's father in Gränja, Pär Matsson 1752-57: where did the family go in 1758?
+- [ ] I500618 + I500619, Per Matsson and Karin Persdotter in Gränja 1752-57: where did the family go in 1758?
 - [ ] Brita Kristina Näslund's death: Sundsvall F/5 (00205233), F/6
 - [ ] Gillberga F I/2: cause of death, Nils Nilsson I500134
 - [ ] Säfsnäs A I/8 from p. 106, and A I/7
@@ -23,8 +23,6 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 
 ## To ask the owner, when there are facts
 
-- [ ] I500602's parents: Pär Matsson + Karin Persdotter in Gränja (very likely: her age at death gives 13 Oct 1756, the birth entry says the 14th); her birth day is then 14 Oct, not 1 Nov
-- [ ] I500614's husband and three children, b. 1887-90
 - [ ] I500605's parents: Per Olofsson + Karin Nilsdotter, Mälby on Muskö (possible)
 - [ ] I500077: the name Anna Juliana Jonsdotter
 - [ ] I500520's parents: Eric Nilsson + Kerstin Johansdotter

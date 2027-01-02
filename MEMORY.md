@@ -358,7 +358,9 @@ Korsta, Skön; parents I500612 + I500613 (F500161), siblings I500614-I500617. Gr
 
 **Round 64** (backup `-round-64`, first with the skill's scripts): S500302-S500307. I500602 d. 7 Feb 1838, and the age in days gives 13 Oct 1756: she is
 the Anna of Gränja b. 14 Oct. Korsta: I500612 + I500613 m. 29 Dec 1863, to Alnö 13 Dec 1895 (Alvik[?]); I500615 to the USA 20 Sep 1895; I500617 d. 31 Mar 1884;
-I500614 m. 24 Jun 1886 the teacher Lars August Rudling[?], b. 5 Mar 1858 Härnösand, three children. Ask: I500602's birth day and parents, I500614's family.
+I500614 m. 24 Jun 1886 the teacher Lars August Rudling[?], b. 5 Mar 1858 Härnösand, three children.
+**Round 65** (backup `-round-65`): I500602 b. 14 Oct 1756 (S500308), parents I500618 Per Matsson + I500619 Karin Persdotter. I500614's husband I500620 and
+children I500621-I500623 added. 587 persons, 151 families.
 
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.

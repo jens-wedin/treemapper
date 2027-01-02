@@ -309,6 +309,10 @@ I500091 renamed Sara Larsdotter.
 **Day round 51** (backup `-m59`), with the user's yes: the 71 people on the alive-too-old list (born 1673-1900) marked dead, no date. The user
 also said yes to go on reading books for those without a source, closest to Margit and Hjalmar first.
 
+**Day round 52** (backup `-m60`): I500010's birth entry (Sundsvall C I/6, 00205208 img 238) and the household of I500057 + I500058 in Arbrå A I/20b
+(C0030444 img 209) saved; they moved to Alnö 5 Dec 1882. I500059 b. 1880 Ljusdal (22 Mar or 22 Jul). Ask: daughter Anna Charlotta, b. 25 Dec 1881,
+d. 27 Aug 1882. I500009 is not among 1907 nos. 1-48 in C I/5 (00205207 img 261-266).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

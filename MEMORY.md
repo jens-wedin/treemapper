@@ -172,6 +172,11 @@ the tree. To check: F500063 is dated 4 Aug 1772 but its children were born from 
 came 1766, and Anna Nilsdotter b. 1739; siblings Jacob b. 27 Dec 1773 and Greta Stina b. Sept 1777. Both alive in the early 1790s. I500187
 Carl buried 30 Dec 1735, probable. Klockarnäs was not found in Svärdsjö A I/9-11.
 
+**Night round 22** (S500145-S500147, backup `-m26`). Ask: F500063 (Veit Söderberg + Kristina Westman) m. 21 Nov 1728; its 4 Aug 1772 belongs
+to his second marriage, F500070, where it is right. I500501 Daniel <- Pehr Clason, hammersmith at Finnåker, + Anna Andersdotter (born to
+them 23 Mar 1738); probable brother Adolph b. 21 Oct 1743. That makes a brother Jan b. 1743 impossible unless his year is off. Jan
+Broman's birth not found in Fellingsbro 1743.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

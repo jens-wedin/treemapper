@@ -247,6 +247,10 @@ probably Anna Hammarsten b. ~1792, wife of Anders Wästberg.
 Oslättsfors. I500128 and I500129 Sundgren: birth dates right, so their death dates (before birth) are wrong. Ockelbo's own books burned in
 1904; the yearly SCB extracts SE/RA/420401/01 "Ugglebo" replace them.
 
+**Night round 38** (S500223-S500226, backup `-m42`). I500125 and I500126 confirmed (SCB extracts 1872, 1874). I500364 Erik Ågren b. 20 Aug 1806
+confirmed, empty birthplace filled in (Skarftorpet); his mother is "Stina Jonsdotter" (b. ~1773) in 1806 and 1813, the tree has Christina
+Chatarina Hellman I500400: open. Not found: I500127 on 14 Jan 1877 (nos. 1-42), the deaths of I500128 (Åmot 1880) and I500129 (16 Sep 1882).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

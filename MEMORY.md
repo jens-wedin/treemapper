@@ -126,6 +126,11 @@ birth year 1759[?]. I500230 and I500231 alive in 1862, next book p. 246; daughte
 15 Feb 1719; the tree has 25 Mar 1735 on F500064, which is the date of his second marriage F500066. Dead ends: Vörå communion books stop at
 1862 online, Sundsvall death books only from 1860, no adult Nils Olsson in Gillberga's or Sillerud's deaths for 1809 (I500140).
 
+**Night round 12** (S500103-S500108, backup `-m16`): I500095 confirmed (birth, parents, death). Göran and Brita F500038 m. 1818 (filled in;
+the book's "29/2" is no real date). Ask: I500096 Anna Greta Örn d. 11 Oct 1843 (tree: 12 Nov), b. 1791 in the death book (tree: 1790).
+I500174 Annika married again, Nils Andersson b. 1776, alive 1826. Probable, one step further back: Anders Ersson b. 29 Mar 1762 Övertänger <-
+Eric Ericsson + Sara Larsdotter; Anna Jansdotter b. 20 Jan 1768 Backabro <- Jan Olsson + Anna Hansdotter (days differ from Sundborn's book).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

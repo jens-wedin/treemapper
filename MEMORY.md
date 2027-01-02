@@ -237,6 +237,11 @@ I500155 Olof Olsson, b. 1731 in Stavnäs (tree: Gillberga), alderman; mother alm
 couple b. 1727 (S500195) are another family. Ask: Elin as mother; Olof's birthplace; siblings Kerstin 1761, Marit 1764, Olof 1767, Cajsa 1770.
 I500318 Henrik d. 3 Aug[?] 1750 (tree: 8 Mar); no birth on 5 June 1698 in the book.
 
+**Night round 36** (S500209-S500213, backup `-m40`). Elin Andersdotter d. 18 Feb 1785, aged 47[?]. Nils's baptism is not in Stavnäs around 4 Sep
+1759 and he is not among Gillberga's deaths of 1809 as far as read (tree: d. 1809). Ågren children I500366, I500395, I500396, I500397
+confirmed in Hille C/4; empty birthplaces filled in for I500395 and I500396. Not in Hille: I500398 on 24 June 1849. I500365's mother is
+probably Anna Hammarsten b. ~1792, wife of Anders Wästberg.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

@@ -4,8 +4,7 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 
 ## Reading
 
-- [ ] I500531 Catrina Andersdotter: death after 1877, last in Grönsta. Ösmo C I/10 (00029723), C I/11 (00029724), C I/12 1881-89 (00029725), household book after 1880
-- [ ] I500530 Per Persson d. 6 Jul 1868: the entry. Deaths 1868 nos. 1-37 are missing at C I/10 img 163-164; look elsewhere in the volume
+- [ ] I500599 + I500626, Maria Carolina and Ida Adamina: one or both to Sorunda Oct 1890 (Ösmo A I/29 p. 147)
 - [ ] I500614: Skön A II a/1 (00204629) p. 305, the husband's surname
 - [ ] I500057 and I500058: deaths after 1914, not in Skön F/4
 - [ ] I500059: Avesta after 1912, p. 1550 in a later volume
@@ -29,11 +28,10 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 - [ ] Parents found for I500281, I500282, I500086, I500093
 - [ ] Dates: I500412 b. about Dec 1780, I500318 d. 3 Aug[?] 1750, I500277
 - [ ] Wedin: Greta Mackia's children Lisa 1838 and Jonas 1848[?]
-- [ ] I500616's husband Johan Hilmer[?] Forsberg, b. 12 Jul 1869, Brunne in Gudmundrå, m. Härnösand 16 Aug 1896
-- [ ] I500599's husband Jan Petter Lindgren, b. 1831 Ösmo, m. 1862, and their daughter Ida Adamina, b. Mar 1871
 
 ## Needs a login or a visit
 
+- I500530's death entry, 6 Jul 1868: nos. 1-37 are missing in the scan of Ösmo C I/10 (between img 163 and 164). Ask Riksarkivet to look in the book
 - I500612's death entry, 13 Dec 1902: Alnö F/4 (00173797)
 - Sundsvall A II a/7 (1912 on), Njutånger F/2 (deaths 1900), Steninge C I/6, Fryksande C I/1 (1707-32)
 - Skön F/5 (1915-33) and Avesta after 1912 are expected to

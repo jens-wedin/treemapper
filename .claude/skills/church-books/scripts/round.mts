@@ -78,12 +78,12 @@ const kit = {
     need(!o.place || !e.place, `${person} ${type} without a place, has ${e.place}`);
     done(M.updateEvent(db, e.id, o));
   },
-  /** Changes a fact the owner has said yes to. `was` has to be what stands there now. */
-  change(person: string, type: string, was: { dateRaw?: string; place?: string }, o: { dateRaw?: string; place?: string }) {
-    const e = only(person, type);
-    if ('dateRaw' in was) need(e.date_raw === was.dateRaw, `${person} ${type} dated ${was.dateRaw}, has ${e.date_raw}`);
-    if ('place' in was) need(e.place === was.place, `${person} ${type} in ${was.place}, has ${e.place}`);
-    done(M.updateEvent(db, e.id, o));
+  /** Changes a fact the owner has said yes to. `was` is what stands there now, and exactly one event must match it. */
+  change(owner: string, type: string, was: { dateRaw?: string; place?: string }, o: { dateRaw?: string; place?: string | null }) {
+    const hit = (sql.prepare('select id, date_raw, place from events where owner_id=? and type=?').all(owner, type) as any[])
+      .filter(e => (!('dateRaw' in was) || e.date_raw === was.dateRaw) && (!('place' in was) || e.place === was.place));
+    need(hit.length === 1, `exactly one ${type} on ${owner} with ${JSON.stringify(was)}, found ${hit.length}`);
+    done(M.updateEvent(db, hit[0].id, o));
   },
   add: (owner: string, type: string, o: object) =>
     done(M.createEvent(db, { ownerType: owner.startsWith('F') ? 'family' : 'person', ownerId: owner, type, ...o })),

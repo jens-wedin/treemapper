@@ -348,6 +348,10 @@ searched; Ösmo A I/4a = C0029746, A I/4b = C0029747. I500604 + I500605: no wedd
 volume). I500593 born in Skön by this book, Umeå in the tree: ask. Skön F/4 read to the end of 1914: no death of I500057 or I500058.
 Gränja in Ösmo A I/5 (1766-80) has no Per Månsson; next A I/4a and A I/4b (1752-65).
 
+**Day round 62** (backup `-m74`, the first on the server): S500295-S500297. I500593: Skön C/4 has an Olga Augusta b. 6 Nov 1878 in Korsta (possible only;
+Umeå landsförsamling Oct 1878 not read). I500602: the man in Gränja is Pär Matsson in A I/4a (1755, 1757), Månsson in the birth book; gone by 1758.
+Ösmo deaths 1827 to Aug 1831 have no Anna Persdotter of Ottinge (go on from img 230). Own scripts must send an `Origin` header to upload pictures.
+
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.
 

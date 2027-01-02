@@ -30,3 +30,7 @@ docs/superpowers/
 docs/GEDCOM-7.0.18/
 # Subagent-driven-development scratch: ledger, briefs, review packages.
 .superpowers/
+
+# Claude Code: the skills are shared, its own state is not.
+.claude/*
+!.claude/skills/

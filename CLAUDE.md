@@ -75,6 +75,11 @@ npx tsx scripts/dedupe-events.ts <tree> [--apply]
    what makes a repair reversible. Keep it that way.
 5. **Show the user candidates before merging anything.** It is his family and
    he has asked to see them.
+6. **The master is on a server since 2027-01-02.** The laptop's `trees/` is an old copy. Look things up in a fresh copy and save through
+   the skill's scripts, never into the laptop's files.
+
+**Researching the family** (church books, archives, graves): use the skill `church-books` and start in `knowledge/INDEX.md`. It has the
+method, the lessons and the backlog. Update the backlog and the lessons when you finish a round.
 
 ## Testing
 

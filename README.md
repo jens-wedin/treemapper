@@ -247,6 +247,12 @@ place (`merge-duplicates`, `repair-conc`) back the database up first.
 `CLAUDE.md` holds the conventions and traps; `MEMORY.md` holds current state and
 open threads.
 
+## Researching the family
+
+`knowledge/` has how the research is done, the lessons so far and what to read next. `.claude/skills/church-books/` is a skill for Claude Code
+with the method, a guide to the archives, and scripts. `volumes.py` works for anyone: it finds a Swedish parish archive's volumes at Riksarkivet
+and the ids its image viewer needs.
+
 ## Running it on a server
 
 The `Dockerfile` builds one image with the app and its API in a single program. `TREEMAPPER_SITE_DIR` is what makes the

@@ -337,7 +337,7 @@ user's yes): I500530's parents I500601 + I500602 and sister I500603; I500531's p
 
 **Day round 59** (backup `-m70`): S500284-S500288. I500059 at Johannedal, Skön, 1907-1909, then Avesta 21 May 1909 (A II a/3 p. 1618). I500057
 probably at plot 3, Valknyt. I500601 b. 3 Sept 1761, m. 6 Nov 1785; I500604 b. 23 Mar 1757 Utö; I500605 b. 1764 Muskö, possible parents only in a note.
-Ask: I500059's son Carl[?] b. and d. May 1909; I500601's parents Lars Persson + Karin Larsdotter. Next: Avesta from May 1909; I500602's birth Nov 1756
+Then (`-m71`, user's yes): I500601's parents I500609 + I500610, and I500059's son I500611. Next: Avesta from May 1909; I500602's birth Nov 1756
 (Ösmo C I/4, C0029791, img 113-115); deaths after 1817 (A I/11a p. 223, C I/5, C I/6); Utö A I/2 p. 179; Anders 1757 in Utö C I/4 (C0049163).
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;

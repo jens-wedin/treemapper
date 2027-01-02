@@ -153,6 +153,10 @@ Jansson + Kerstin Hansdotter. I500352 Eric <- probably Jacob Mårtensson + Kerst
 I500386 = Olof Olofsson b. 26 Jan 1732. I500352 Eric was 53 in 1771, so b. about 1718: the Ramsberg birth of 1723 is now doubtful.
 I500084 confirmed (b. 3 Jan 1720, d. 13 Apr 1811, regimental provost).
 
+**Night round 18** (S500130-S500132, backup `-m22`): I500350's parents still unknown. The Johan b. 22 Aug 1757 died the next day; the only
+other 1757 boy with a father Olof is Johan b. 12 Sept, son of the marksman Olof Lindman and Anna Bovin: possible, not proved. I500352 Eric
+b. 1724 in the household book, so the Ramsberg birth of 2 Feb 1723 is probable again.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

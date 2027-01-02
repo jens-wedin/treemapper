@@ -182,6 +182,11 @@ C0032994). Ask: I500278 Olof Westman d. 26 May 1779 (tree: year only). Not on th
 Elizabet 1781. Jan Broman's birth is open: Johan b. 27 Aug 1742 Rockhammar (Anders Johansson, smith + Brita Andersdotter) or Johan b. 30 Mar
 1742 Söderbyhammar (Nils Lutsson[?] + Anna Persdotter); nothing chooses between them.
 
+**Night round 24** (S500153-S500156, backup `-m28`). Ask: I500089 Gabriel belongs to I500084 + I500085 (F500030), not to the nameless I500090
+(F500034), who can then go. I500073 Johan b. in Sör Gersbo, Västerfärnebo (tree: Fermanbo, Ramnäs). I500074 birth and death confirmed; the
+books write both Segelberg (1802) and Segerberg (1830, 1835), so leave the name. Not found on the tree's dates: I500078 Per's birth 19 Oct
+1769 and death 13 May 1838 in Västerfärnebo; the wedding in Ramnäs 1825-1826.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

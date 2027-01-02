@@ -273,6 +273,10 @@ I500068's death in Svärdsjö F/5 1850 nos. 1-80, Stina Jonsdotter's death 1841-
 both 17 September birthdays (I500452 1842, I500455 1846) are right. Nine empty places and the empty wedding year 1834 (F500116) filled in. Ask:
 add I500453's parents, juryman Mats Matsson in Säfsbyn + Greta Zachrisdotter (named in his 1853 death entry, certain).
 
+**Night round 44** (S500256-S500258, backup `-m48`), Säfsnäs. I500453's birth entry (29 Mar 1808) confirms the parents Mats Matsson + Greta
+Zachrisdotter; I500454 b. 24 Jan 1813 Västansjö confirmed, mother "Stina Jansdotter" (tree: Kristina Johansdotter); F500116 m. 31 Dec 1834 filled
+in. Doubt: I500463 Nils Jansson Bruse 1744-1845 is implausible. Not read: A I/8 (C0014094) p. 100 and from p. 106, Västansjö; A I/7.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

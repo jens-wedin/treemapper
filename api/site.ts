@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Hono, type MiddlewareHandler } from 'hono';
+import { csrf } from 'hono/csrf';
 import { serveStatic } from '@hono/node-server/serve-static';
 
 /**
@@ -28,3 +29,16 @@ export function createSite(dir: string) {
   site.get('*', c => c.html(fs.readFileSync(path.join(root, 'index.html'), 'utf8')));
   return site;
 }
+
+/**
+ * Refuses changes that a page on another site sends through a signed-in
+ * visitor's browser. The password in front cannot tell them apart: its cookie
+ * goes along from every neighbour under the same domain. Only the host is
+ * compared, because https ends at the proxy and the app itself sees http.
+ *
+ * Sending JSON as JSON, or DELETE, needs the browser to ask first, and this
+ * API never says yes, so what is left to stop here is what a plain form can send.
+ */
+export const ownPagesOnly = () => csrf({
+  origin: (origin, c) => URL.canParse(origin) && new URL(origin).host === (c.req.header('host') ?? new URL(c.req.url).host),
+});

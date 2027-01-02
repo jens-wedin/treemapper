@@ -16,12 +16,14 @@ import { createBirthplacesApi } from './birthplaces';
 import { createJourneyApi } from './journey';
 import { createCountriesApi } from './countries';
 import { createHistoryApi } from './history';
-import { createSite } from './site';
+import { createSite, ownPagesOnly } from './site';
 
 // Every request names the tree it is about (`?tree=`); the resolver opens that
 // database and caches the handle. Nothing here holds "the current tree".
 const tree = treeResolver();
 const app = new Hono();
+// Only on a server: during development Vite's proxy changes the host.
+if (process.env.TREEMAPPER_SITE_DIR) app.use('/api/*', ownPagesOnly());
 app.route('/', createTreesApi());
 app.route('/', createApi(tree));
 app.route('/', createPersonsApi(tree));

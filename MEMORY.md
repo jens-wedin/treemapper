@@ -298,6 +298,11 @@ I500278, I500407; birthplaces of I500155 (Stavnäs) and I500073 (Sör Gersbo). T
 moved to the new couple I500547 Erik Jönsson Burman + I500548 Maria Högberg, m. 12 Dec 1727; Elias I500247 is only probable, noted on him.
 No errors left on the issues page.
 
+**Day round 49** (backup `-m56`), with the user's yes: I500402-I500404 renamed Modin; 39 certain siblings, children and spouses added
+(I500549-I500587). Left out as uncertain: Anna Erica[?] Ågren 1841, Catharina Hornæa[?], Eric Stiernberg[?], Adolph (I500501), Aron b. 1772 (I500097 has no
+parents in the tree), Stina 1775. Ask: I500401 Christina Chatarina, d. 14 May 1837, is a child of I500364 + I500365, not of I500399 + I500400;
+I500350 is not a son of I500386 + I500387 (F500097); parents of I500097; I500091 "Sara Ersson" is Sara Larsdotter in the books.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

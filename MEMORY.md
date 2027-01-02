@@ -142,6 +142,11 @@ found: I500408 Eric Örn's death in Bollnäs on 23 June 1822, I500289 Daniel Ols
 **Night round 15** (S500117-S500119, backup `-m19`): confirmed I500097's death (the death book too has b. 26 Dec 1774) and the 1788
 marriage of I500408 and I500409. Not found: I500098 after 1830, I500408's birth in Bollnäs in 1764, I500289 in Blomskog's deaths for 1814.
 
+**Night round 16** (S500120-S500124, backup `-m20`). Ask: I500079 Christina b. 18 Jan 1772 (tree: 15th, which is another Christina one row
+up). I500387 Anna d. 19 May 1796 (tree: 19 June), b. 11 Nov 1740 (tree: 24th), <- Eric Nilsson + Anna Jonsdotter; her husband I500386 was
+Olof Olsson. But whether I500350 Johan Segerberg (b. 1757) is their son is NOT proved: a Johan b. 22 Aug 1757 in the same village has Olof
+Jansson + Kerstin Hansdotter. I500352 Eric <- probably Jacob Mårtensson + Kerstin Olsdotter, Ramsberg.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

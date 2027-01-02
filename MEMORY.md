@@ -337,8 +337,12 @@ user's yes): I500530's parents I500601 + I500602 and sister I500603; I500531's p
 
 **Day round 59** (backup `-m70`): S500284-S500288. I500059 at Johannedal, Skön, 1907-1909, then Avesta 21 May 1909 (A II a/3 p. 1618). I500057
 probably at plot 3, Valknyt. I500601 b. 3 Sept 1761, m. 6 Nov 1785; I500604 b. 23 Mar 1757 Utö; I500605 b. 1764 Muskö, possible parents only in a note.
-Then (`-m71`, user's yes): I500601's parents I500609 + I500610, and I500059's son I500611. Next: Avesta from May 1909; I500602's birth Nov 1756
-(Ösmo C I/4, C0029791, img 113-115); deaths after 1817 (A I/11a p. 223, C I/5, C I/6); Utö A I/2 p. 179; Anders 1757 in Utö C I/4 (C0049163).
+Then (`-m71`, user's yes): I500601's parents I500609 + I500610, and I500059's son I500611.
+
+**Day round 60** (backup `-m72`): S500289-S500292. I500059 to Avesta 25 Jun 1909 (next: A II a/3a, 00187212, img 57, p. 741); I500601 d. 9 Feb 1825;
+I500604 d. 1810; I500602 alive 1826 (deaths: Ösmo C I/6, C0029793, from img 216), probable parents Per Månsson + Karin Persdotter in a note, ask.
+Skön F/4 (00204729, page N at about img N+5) is open: deaths 1912-14 not read, no name register. I500609 + I500610: wedding before 1761 not
+searched; Ösmo A I/4a = C0029746, A I/4b = C0029747. I500604 + I500605: no wedding in Utö 1781-1802; try Muskö C I/1 (C0029498).
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

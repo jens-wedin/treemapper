@@ -251,6 +251,11 @@ Oslättsfors. I500128 and I500129 Sundgren: birth dates right, so their death da
 confirmed, empty birthplace filled in (Skarftorpet); his mother is "Stina Jonsdotter" (b. ~1773) in 1806 and 1813, the tree has Christina
 Chatarina Hellman I500400: open. Not found: I500127 on 14 Jan 1877 (nos. 1-42), the deaths of I500128 (Åmot 1880) and I500129 (16 Sep 1882).
 
+**Night round 39** (S500227-S500230, backup `-m43`), Hille. I500399 Eric Gustaf Ågren d. 13 May 1837 confirmed; empty places filled in (b.
+Gävle, d. Mårdäng). Ask: I500400 is "Stina Jonsdotter" b. 1773 in four entries, alive as a widow in 1840, so the name Hellman and d. 1837 are
+wrong; an infant granddaughter Christina Cathrina d. 14 May 1837. Add: Anders Wästberg b. 23 July[?] 1785 + Anna Hammarsten b. 21 Apr[?] 1792
+(certain), m. 25 Oct 1812 (probable), her father master smith Eric Hammarsten; Ågren children Jan Olof 1835-36, Anna Erica[?] 1841.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

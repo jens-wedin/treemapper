@@ -147,6 +147,12 @@ up). I500387 Anna d. 19 May 1796 (tree: 19 June), b. 11 Nov 1740 (tree: 24th), <
 Olof Olsson. But whether I500350 Johan Segerberg (b. 1757) is their son is NOT proved: a Johan b. 22 Aug 1757 in the same village has Olof
 Jansson + Kerstin Hansdotter. I500352 Eric <- probably Jacob Mårtensson + Kerstin Olsdotter, Ramsberg.
 
+**Night round 17** (S500125-S500129, backup `-m21`). Ask: I500350 Johan Segerberg is NOT a son of I500386 and I500387 (their household
+1767-1774 has no Johan, and only Daniel and Stina lived in 1796), so F500097 should lose him; real parents not found. CORRECTION to round
+16: I500387's birth in the tree, 24 Nov 1740, is right; her mother is Anna Andersdotter in the birth book, Jonsdotter in the death book.
+I500386 = Olof Olofsson b. 26 Jan 1732. I500352 Eric was 53 in 1771, so b. about 1718: the Ramsberg birth of 1723 is now doubtful.
+I500084 confirmed (b. 3 Jan 1720, d. 13 Apr 1811, regimental provost).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

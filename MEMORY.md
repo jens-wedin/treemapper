@@ -328,9 +328,8 @@ I500062 b. 25 Aug 1885. Next: Alnö A II a/4 fol. 1480 (from Nov 1896). Sundsval
 the old RESI Strand of I500057 now 1898-1908; I500059's wife I500593 and daughter I500594 added. I500046 b. 1932 cannot be I500033's child; the user does not know the parents.
 
 **Day round 57** (backup `-m66`): S500277-S500280. I500134 d. 4 Dec 1861 Norra Högsäter (Gillberga A I/20 p. 186; cause not looked up, F I/2);
-I500530 b. 5 Feb 1794 Södertälje, I500531 b. 30 Jun 1803 Utö (Ösmo A I/16a p. 56). Ask: I500102's birthday 8 -> 5 Sept 1842; six siblings (Anders
-Petter 20 Mar 1824, Anna Sofia 11 Jun 1826, Johan Olof 22 Mar 1830, Catrina Charlotta 7 Oct 1832, Maria Carolina 14 Apr 1837, Clara Lovisa 8 May
-1845); Catrina's probable mother Catharina Persdotter b. 1764 Muskö[?]. Skön A II b/1 S pages: I500057 not found; try A II b/2 and A II a/4.
+I500530 b. 5 Feb 1794 Södertälje, I500531 b. 30 Jun 1803 Utö (Ösmo A I/16a p. 56). Then (`-m67`, user's yes):
+I500102 b. 5 Sept 1842; six siblings I500595-I500600; the RESI Esbjörbyn 1866-70 moved from I500134 to I500516. Ask: Catrina's probable mother Catharina Persdotter b. 1764 Muskö[?]. Skön A II b/1 S pages: I500057 not found; try A II b/2 and A II a/4.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

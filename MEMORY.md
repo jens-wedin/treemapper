@@ -122,6 +122,10 @@ Högberg, m. 12 Dec 1727 (certain for Jöns and Catharina, probable for Elias); 
 d. 2 March 1725 (tree: 3 March), customs officer. I500173 Jan Olsson b. 17 Jan 1769 in the household book, died about 1812. I500140's
 birth year 1759[?]. I500230 and I500231 alive in 1862, next book p. 246; daughter Maria b. 25 Dec 1833 is missing from the tree.
 
+**Night round 11** (S500100-S500102, backup `-m15`): I500173 Jan Olsson d. 25 Feb 1813, Tobyn (filled in). Ask: I500193 and I500194 married
+15 Feb 1719; the tree has 25 Mar 1735 on F500064, which is the date of his second marriage F500066. Dead ends: Vörå communion books stop at
+1862 online, Sundsvall death books only from 1860, no adult Nils Olsson in Gillberga's or Sillerud's deaths for 1809 (I500140).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

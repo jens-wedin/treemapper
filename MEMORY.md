@@ -227,6 +227,10 @@ Margareta [?]) + Kerstin Johansdotter b. 1742 Vik; the couple's son Per b. 1785 
 move isn't read. Ask: I500156 is not the wife in Södra Högsäter, she is Marit Olsdotter b. 1727, daughter of Olof Persson b. 1692 + Marit
 b. 1698; Olof b. 1727 (tree: 1731). Open: the 1759 son is written Pär there, so I500140's link is only probable. I500301 and I500302 confirmed.
 
+**Night round 34** (S500198-S500204, backup `-m38`), Vörå. Deaths of I500301, I500302, I500316, I500317 and I500319, and I500316's birth with
+parents, all confirmed. Ask: I500319 Beata b. 19 June 1701 (tree: 19 July; baptised 1st Sunday after Trinity). Not found: I500318 Henrik's
+death on 8 Mar 1750. Not checkable: I500317's birth, Feb 1688 (the book starts in May).
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

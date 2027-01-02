@@ -8,6 +8,8 @@ Each is a rule with the case behind it. Add one when something surprises you; re
   before you read the death book.
 - **Count back from the age at death.** A household book had 1 November for years. 81 years, 3 months and 25 days at death pointed to the birth entry of
   14 October, and so to the parents. The priest had looked in the birth book.
+- **Read the whole page, not only the line.** A widow stood last on a farm's page. Her married daughter stood first on it.
+- **Where the book lists someone is not where they died.** Leave the place of death empty until the death book gives it.
 - **The same name in the same parish is common.** A residence, a wedding and a death have each been on the wrong namesake. Look for the rival first.
 - **Index hits mislead.** Parents taken from an index belonged to a girl in another parish. Open the page.
 - **Two right books can disagree.** One birth book had 6 November, the household book 6 October. Cite both and say so.

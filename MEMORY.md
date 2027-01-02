@@ -362,6 +362,10 @@ I500614 m. 24 Jun 1886 the teacher Lars August Rudling[?], b. 5 Mar 1858 Härnö
 **Round 65** (backup `-round-65`): I500602 b. 14 Oct 1756 (S500308), parents I500618 Per Matsson + I500619 Karin Persdotter. I500614's husband I500620 and
 children I500621-I500623 added. 587 persons, 151 families.
 
+**Rounds 66-68** (backups `-round-66` to `-round-68`): the Korsta family lived in Öde, Alnö, from 16 Dec 1895: I500613 d. 6 Oct 1900 (probably in Sundsvall), I500612
+d. 13 Dec 1902. I500530 d. 6 Jul 1868 Klövsta; Sjöängen 1851-62. I500531 in Lund 1871, Grönsta 1872-77 with the daughter I500599, no death found (birth book 30 Jun,
+later books 30 Aug: left). Gudmundrå E I/2 1896 img 13, 14, 16: I500616 not there, the wedding is in Alnö E I/3. Ask: the two husbands and the daughter in the backlog.
+
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.
 

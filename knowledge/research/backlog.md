@@ -11,7 +11,8 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 - [ ] I500609 + I500610: household and wedding before 1761, Ösmo A I/4a (C0029746), A I/4b (C0029747)
 - [ ] I500604 + I500605: wedding, Muskö C I/1 (C0029498); not in Utö 1781-1802
 - [ ] I500618 + I500619, Per Matsson and Karin Persdotter in Gränja 1752-57: where did the family go in 1758?
-- [ ] Brita Kristina Näslund's death: Sundsvall F/5 (00205233), F/6
+- [ ] I500032: to Skönsmon (SE/HLA/1010181) 28 Mar 1924, death after that
+- [ ] I500104: Sundsvall 1912-37 fol. 1026 (A II a/9, 00205118) from 25 Nov 1918: wife and death
 - [ ] Gillberga F I/2: cause of death, Nils Nilsson I500134
 - [ ] Säfsnäs A I/8 from p. 106, and A I/7
 - [ ] Wedding of Lars Modin and Anna Westberg, 1854-58
@@ -34,8 +35,7 @@ Ids are in the tree "Margit och Hjalmar" unless it says Wedin. Only people long 
 The owner signed in on 2 January 2027, so these can be tried now. Tick them off as they are read.
 
 - I500530's death entry, 6 Jul 1868: nos. 1-37 are missing in the scan of Ösmo C I/10 (between img 163 and 164). Ask Riksarkivet to look in the book
-- [ ] I500612's death entry, 13 Dec 1902: Alnö F/4 (00173797)
-- [ ] Sundsvall A II a/7 (F0013969, 1912 on), Njutånger F/2 (deaths 1900), Steninge C I/6, Fryksande C I/1 (1707-32)
+- [ ] Njutånger F/2 (deaths 1900), Steninge C I/6, Fryksande C I/1 (1707-32)
 - [ ] Skön F/5 (1915-33) and Avesta after 1912, if they ask for a login
 
 ## The app

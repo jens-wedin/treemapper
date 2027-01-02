@@ -368,6 +368,9 @@ later books 30 Aug: left). Gudmundrå E I/2 1896 img 13, 14, 16: I500616 not the
 **Rounds 69-70** (backups `-round-69`, `-round-70`): added I500624 Johan Hilmer Forsberg, I500625 Jan Petter Lindgren (d. 1 Apr 1886), I500626 Ida Adamina. I500531
 d. 10 Oct 1887 Grönsta, blind, in the daughter's household. Her birth stays 30 Jun 1803 (christened 1 Jul). 590 persons, 153 families.
 
+**Round 71** (backup `-round-71`), the first with the owner signed in at Riksarkivet, which opened Sundsvall A II a/7 and Alnö F/4: I500103 d. 10 Jan 1916
+at the Sundsvall workhouse. I500612's entry gives no cause. I500104 m. 24 Nov 1918. I500032 moved to Skönsmon 28 Mar 1924.
+
 **The master moved to a server on 2 January 2027** (Mackie, branch `feat/mackie`, data folder `/data`, one container at a time). The trees and
 pictures on the laptop are a copy from that day: save new finds on the server. Files copied there must belong to user 1000, or the app can read but not save.
 

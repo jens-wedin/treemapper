@@ -51,3 +51,5 @@ the better witness, though not proof: a month written as a ditto mark can be off
 | ArkivDigital, Sveriges dödbok | Later deaths | Needs a subscription: ask the owner to look |
 
 Type a living person's name into none of them.
+
+Sundsvall has a register of the women in its parish books, A II b/4 (F0013984, 1914-29), with the folio and the date of death or move.

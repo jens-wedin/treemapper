@@ -324,8 +324,8 @@ I500062 b. 25 Aug 1885. Next: Alnö A II a/4 fol. 1480 (from Nov 1896). Sundsval
 `addRelation` type `child` joins a parent's only family without asking: for a child with one known parent, use type `parent` from the child.
 
 **Day round 56** (backup `-m64`): S500272-S500276, the Alnö pages of I500057 + I500058: Gustafsberg 1882-1898 (page headed Alvik 1896-98), Strand
-2 Nov 1898-1908, then Skön 4 Dec 1908. Ask: I500057's old RESI "Strand 1895-1908" -> 1898; I500059's wife Olga Augusta Petersson b. 6 Oct 1878,
-m. 15 Sept 1901, daughter Anna Margareta b. 15 Nov 1902. I500046 b. 1932 cannot be I500033's child; the user does not know the parents.
+2 Nov 1898-1908, then Skön 4 Dec 1908. Then (`-m65`, user's yes):
+the old RESI Strand of I500057 now 1898-1908; I500059's wife I500593 and daughter I500594 added. I500046 b. 1932 cannot be I500033's child; the user does not know the parents.
 
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:

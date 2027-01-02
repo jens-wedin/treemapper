@@ -177,6 +177,11 @@ to his second marriage, F500070, where it is right. I500501 Daniel <- Pehr Claso
 them 23 Mar 1738); probable brother Adolph b. 21 Oct 1743. That makes a brother Jan b. 1743 impossible unless his year is off. Jan
 Broman's birth not found in Fellingsbro 1743.
 
+**Night round 23** (S500148-S500152, backup `-m27`): Härnösand deaths confirmed for I500182, I500181, I500192, I500183 (1788-1860 is in E I/1,
+C0032994). Ask: I500278 Olof Westman d. 26 May 1779 (tree: year only). Not on the tree's dates: I500279 Sara Westman 1778, I500244 Maria
+Elizabet 1781. Jan Broman's birth is open: Johan b. 27 Aug 1742 Rockhammar (Anders Johansson, smith + Brita Andersdotter) or Johan b. 30 Mar
+1742 Söderbyhammar (Nils Lutsson[?] + Anna Persdotter); nothing chooses between them.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

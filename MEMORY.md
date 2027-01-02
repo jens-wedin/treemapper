@@ -214,6 +214,10 @@ Kjerstin Johansdotter, Mårtsjö[?] (probable: page has no year); Margareta b. 1
 (certain); they m. 25 Oct 1811, Per d. 16 Feb 1827. Jöns Jönsson b. 28 Feb 1802 + Märta Olofsdotter b. Jan 1805, m. 17 Feb 1828; his
 parents Jöns Jönsson b. 1773 + Gölin Andersdotter b. 30 June 1768 (certain). I500012 and F500023's wedding confirmed.
 
+**Night round 31** (S500186-S500189, backup `-m35`). Margareta's mother is Ingrid Persdotter b. 1748[?], her father Olof Ersson b. 1756
+(certain). Ask: I500179 Kristina Söderberg b. 18 Oct 1738 (tree: 11 Sept, which is another Christina on the page). I500176's birth and
+I500179's death confirmed. Not found: Sundsvall deaths 1831 and 1846.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per

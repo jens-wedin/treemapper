@@ -256,6 +256,11 @@ Gävle, d. Mårdäng). Ask: I500400 is "Stina Jonsdotter" b. 1773 in four entrie
 wrong; an infant granddaughter Christina Cathrina d. 14 May 1837. Add: Anders Wästberg b. 23 July[?] 1785 + Anna Hammarsten b. 21 Apr[?] 1792
 (certain), m. 25 Oct 1812 (probable), her father master smith Eric Hammarsten; Ågren children Jan Olof 1835-36, Anna Erica[?] 1841.
 
+**Night round 40** (S500231-S500236, backup `-m44`). Ask: I500080, I500082, I500083 move from nameless I500081 (F500028) to I500074 Maria
+Charlotta Segerberg (F500025), then remove I500081: three birth entries in Ramnäs C/2 name her (certain). Anna Hammarsten b. 21 Apr 1792 <-
+Eric Hammarsten + Brita Helena Ersdotter, and Anders b. 23 July 1785 Skarftorpet <- Anders Persson + Anna Andersdotter (both probable).
+Christina Cathrina Ågren 25 Mar-14 May 1837, child of I500364/I500365 (certain). Not found: Stina Jonsdotter's death 1841-42.
+
 **Plan for the night of 1-2 January 2027** (488 people, 120 in Ulla's direct line, 9 with a church book as source at the start;
 backup `marget-och-hjalmar.db.before-the-night`). One book helper at a time, in this order:
 1. Youngest gaps in the direct line: Näslund I500105 has no first name; parents of Carl Gustaf Petersson I500102 (Ösmo 1842), Per
